@@ -128,7 +128,7 @@ const filteredItems = computed(() => {
       sublabel: 'PDF Document',
       icon: Download,
       action: () => {
-        window.open('/cv.pdf', '_blank')
+        window.open('/CV_FaridEkaAprilian_ITDeveloper.pdf', '_blank')
         emit('close')
       }
     },

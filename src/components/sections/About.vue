@@ -29,7 +29,7 @@ defineProps({
         </div>
         
         <div class="pt-2">
-          <a href="/cv.pdf" download="Farid_Eka_Aprilian_CV.pdf" class="btn-comic-primary inline-flex">
+          <a href="/CV_FaridEkaAprilian_ITDeveloper.pdf" download="CV_FaridEkaAprilian_ITDeveloper.pdf" class="btn-comic-primary inline-flex">
             <span>{{ c.ctaDownloadCv }}</span>
             <Download class="w-4 h-4 ml-1.5" aria-hidden="true" />
           </a>

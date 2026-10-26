@@ -251,6 +251,57 @@ const projectSource = [
       }
     },
     tags: ['Go', 'Networking', 'OpenWrt', 'Linux Kernel']
+  },
+  {
+    title: 'Neuro-Symbolic AI Trading',
+    year: '2026',
+    plateCode: 'PR.0626',
+    type: 'standard',
+    accent: 'copper',
+    link: 'https://github.com/fatidaprilian/NeuroSymbolicAITrading',
+    role: {
+      id: 'Researcher & Developer',
+      en: 'Researcher & Developer'
+    },
+    summary: {
+      id: 'Framework trading kripto neuro-simbolik: model Hybrid LR–LSTM memprediksi harga, agen DQN memutuskan aksi beli/jual, dan lapisan aturan simbolik (ATR, RSI, SMA) memveto pembelian berisiko tinggi.',
+      en: 'A neuro-symbolic crypto trading framework: a Hybrid LR–LSTM model forecasts prices, a DQN agent decides buy/sell actions, and a symbolic rules layer (ATR, RSI, SMA) vetoes high-risk buys.'
+    },
+    keyPoints: {
+      id: [
+        'Prediksi harga Hybrid LR–LSTM dengan agen DQN 5 aksi (beli/jual 50–100%, hold)',
+        'Safety net deterministik memblokir pembelian berisiko saat pasar sedang stress',
+        'Drawdown turun 9,3 poin di ETH & 10,5 poin di XRP pada data uji tak terlihat'
+      ],
+      en: [
+        'Hybrid LR–LSTM price forecasting with a 5-action DQN agent (buy/sell 50–100%, hold)',
+        'Deterministic safety net vetoes risky buys during market stress',
+        'Cut max drawdown by 9.3 points on ETH & 10.5 on XRP using unseen test data'
+      ]
+    },
+    caseStudy: {
+      id: {
+        constraint: 'Agen DQN murni sensitif terhadap desain reward dan cenderung overtrading saat pasar bearish berkepanjangan.',
+        decision: 'Menggabungkan prediksi Hybrid LR–LSTM, agen DQN, dan safety net simbolik berbasis ATR, RSI, serta SMA sebagai mekanisme veto yang tidak bisa di-override.',
+        outcome: 'Menekan maximum drawdown 9,3 poin di ETH dan 10,5 poin di XRP dibanding baseline DQN murni; riset diterima di JTIIK (SINTA 2).'
+      },
+      en: {
+        constraint: 'Pure DQN agents are sensitive to reward design and tend to overtrade during prolonged bearish markets.',
+        decision: 'Combined Hybrid LR–LSTM forecasting, a DQN agent, and a symbolic safety net built on ATR, RSI, and SMA as an un-overrideable veto layer.',
+        outcome: 'Reduced maximum drawdown by 9.3 points on ETH and 10.5 on XRP versus the pure DQN baseline; paper accepted in JTIIK (SINTA 2).'
+      }
+    },
+    preview: {
+      id: {
+        eyebrow: 'Neuro-Symbolic AI Research',
+        headline: 'Prediksi LR–LSTM, keputusan DQN, dan safety net simbolik dalam satu simulator trading.'
+      },
+      en: {
+        eyebrow: 'Neuro-Symbolic AI Research',
+        headline: 'LR–LSTM forecasting, DQN decisions, and a symbolic safety net in one trading simulator.'
+      }
+    },
+    tags: ['Python', 'Hybrid LR–LSTM', 'DQN', 'Reinforcement Learning', 'Research']
   }
 ]
 
