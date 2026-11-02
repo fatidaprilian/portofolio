@@ -155,7 +155,7 @@ const onProjectLeave = () => {
           </div>
 
           <!-- Role Label -->
-          <p class="font-mono text-xs font-bold text-[var(--brand-mint)] uppercase tracking-wider mb-3">
+          <p class="font-mono text-xs font-bold text-[var(--brand-mint-text)] uppercase tracking-wider mb-3">
             {{ project.role }}
           </p>
 
@@ -219,10 +219,10 @@ const onProjectLeave = () => {
           </div>
 
           <!-- Role Label -->
-          <p class="font-mono text-xs font-bold text-[var(--brand-mint)] uppercase tracking-wider mb-3">
+          <p class="font-mono text-xs font-bold text-[var(--brand-mint-text)] uppercase tracking-wider mb-3">
             {{ c.moreProjectsRole || 'Open-Source & Code Sandbox' }}
           </p>
-
+          
           <!-- Summary -->
           <p class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed mb-6">
             {{ c.moreProjectsSubtitle || 'Eksplorasi eksperimen kode, script automasi, library, dan modul open-source lainnya di profil GitHub saya.' }}
@@ -235,7 +235,7 @@ const onProjectLeave = () => {
             <span class="comic-tag text-[10px] sm:text-[11px]">Git Repositories</span>
             <span class="comic-tag text-[10px] sm:text-[11px]">Open Source</span>
           </div>
-          <span class="font-mono text-xs font-bold text-[var(--brand-coral)] flex items-center gap-1 group-hover:underline">
+          <span class="font-mono text-xs font-bold text-[var(--brand-coral-text)] flex items-center gap-1 group-hover:underline">
             {{ c.moreProjectsCta || 'Buka GitHub' }}
             <ArrowUpRight class="w-3.5 h-3.5" />
           </span>
@@ -356,7 +356,7 @@ const onProjectLeave = () => {
             {{ project.title.substring(0, 2).toUpperCase() }}
           </div>
           <p class="font-black text-base text-[var(--ink-primary)] tracking-tight">{{ project.title }}</p>
-          <span class="font-mono text-xs font-bold text-[var(--brand-mint)] mt-0.5">{{ project.role }}</span>
+          <span class="font-mono text-xs font-bold text-[var(--brand-mint-text)] mt-0.5">{{ project.role }}</span>
         </div>
       </div>
 

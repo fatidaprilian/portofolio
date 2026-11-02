@@ -5,9 +5,9 @@ export const copy = {
     eyebrow: 'Web & Systems Engineer',
     coverHeadline: ['Farid Eka;', 'Software & Systems Engineer'],
     coverBody:
-      'Halo! Saya Farid, software engineer yang berfokus membangun sistem web skala produksi, integrasi backend yang kokoh, dan tooling arsitektur AI. Senang merancang aplikasi yang cepat, rapi, dan nyaman digunakan.',
-    ctaView: 'Lihat Proyek Saya',
-    ctaContact: 'Hubungi Saya',
+      'Software engineer yang berfokus membangun sistem web skala produksi, integrasi backend yang kokoh, dan tooling arsitektur AI.',
+    ctaView: 'Lihat Proyek',
+    ctaContact: 'Hubungi',
     ctaDownloadCv: 'Unduh CV Lengkap',
 
     homeLabel: 'Beranda',
@@ -17,9 +17,9 @@ export const copy = {
     experienceLabel: 'Pengalaman',
     contactLabel: 'Kontak',
     
-    availabilityStatus: 'Halo! Terbuka untuk diskusi proyek baru & tawaran kerja',
-    viewModeList: 'Tampilan List',
-    viewModeGrid: 'Tampilan Grid',
+    availabilityStatus: 'Terbuka untuk diskusi proyek baru & peluang kerja',
+    viewModeList: 'Tampilan Daftar',
+    viewModeGrid: 'Tampilan Kisi',
     cmdPrompt: 'Cari proyek, keahlian, atau halaman...',
     cmdBadge: 'Menu Cepat',
     cmdCopyEmail: 'Salin Email',
@@ -31,24 +31,24 @@ export const copy = {
     quickStatsPkg: 'Creator @ryuenn3123/agentic-senior-core',
     quickStatsRole: 'Full-Stack & Systems Engineer',
 
-    aboutTitle: 'Mengenal saya lebih dekat.',
+    aboutTitle: 'Latar Belakang & Prinsip Rekayasa',
     aboutBodyP1:
       'Saya seorang software engineer dari Depok/Jakarta. Keseharian saya banyak berkutat dengan perancangan arsitektur backend, optimasi database, integrasi sistem pihak ketiga (seperti ERP dan webhook), hingga pembuatan antarmuka web yang bersih dan responsif.',
     aboutBodyP2:
       'Saya juga mengembangkan package open-source @ryuenn3123/agentic-senior-core yang digunakan oleh komunitas pengembang AI coding. Bagi saya, kode yang baik adalah kode yang sederhana, mudah dirawat tim, dan benar-benar menyelesaikan masalah nyata.',
     aboutPullQuote: '“Kode terbaik adalah yang sederhana, mudah dipahami rekan tim, dan tidak berlebihan.”',
     
-    highlightsTitle: 'Sekilas Tentang Saya',
+    highlightsTitle: 'Sekilas Profil',
     highlightsBadge: 'PROFIL',
     highlights: [
       { label: 'Domisili', value: 'Depok / Jakarta, Indonesia' },
-      { label: 'Pendidikan', value: 'S1 Sistem Informasi — UBSI Depok (IPK 3.98)' },
+      { label: 'Pendidikan', value: 'S1 Teknologi Informasi — UBSI Depok (IPK 3.98)' },
       { label: 'Fokus Utama', value: 'Full-Stack Web, Distributed Backend & AI Tooling' },
       { label: 'Open Source', value: 'Author @ryuenn3123/agentic-senior-core' }
     ],
 
-    worksTitle: 'Beberapa Proyek yang Pernah Saya Buat',
-    worksMeta: 'Karya & Portofolio',
+    worksTitle: 'Proyek Pilihan',
+    worksMeta: 'Portofolio Proyek',
     ctaDetails: 'Lihat Detail Proyek',
     moreProjectsTitle: 'Lihat Proyek Lainnya di GitHub',
     moreProjectsSubtitle: 'Eksplorasi eksperimen kode, script automasi, library, dan modul open-source lainnya di profil GitHub saya.',
@@ -143,6 +143,7 @@ export const copy = {
     formSend: 'Kirim Pesan',
     formSending: 'Mengirim...',
     formSuccess: 'Pesan berhasil terkirim! Terima kasih.',
+    formMailtoNotice: 'Membuka aplikasi email untuk mengirim pesan...',
     formError: 'Gagal mengirim pesan. Silakan coba kirim email langsung.'
   },
   en: {
@@ -151,9 +152,9 @@ export const copy = {
     eyebrow: 'Web & Systems Engineer',
     coverHeadline: ['Farid Eka;', 'Software & Systems Engineer'],
     coverBody:
-      'Hi! I\'m Farid, a software engineer focused on building production-grade web systems, resilient backend integrations, and AI architecture tooling. I love creating fast, clean, and accessible applications.',
-    ctaView: 'View My Projects',
-    ctaContact: 'Get in Touch',
+      'Software engineer focused on building production-grade web systems, resilient backend integrations, and AI architecture tooling.',
+    ctaView: 'View Projects',
+    ctaContact: 'Contact',
     ctaDownloadCv: 'Download Full CV',
 
     homeLabel: 'Home',
@@ -163,7 +164,7 @@ export const copy = {
     experienceLabel: 'Experience',
     contactLabel: 'Contact',
 
-    availabilityStatus: 'Hi! Open for new project discussions & engineering roles',
+    availabilityStatus: 'Open for project discussions & engineering roles',
     viewModeList: 'List View',
     viewModeGrid: 'Grid View',
     cmdPrompt: 'Search projects, skills, or pages...',
@@ -177,23 +178,23 @@ export const copy = {
     quickStatsPkg: 'Creator @ryuenn3123/agentic-senior-core',
     quickStatsRole: 'Full-Stack & Systems Engineer',
 
-    aboutTitle: 'A little bit about me.',
+    aboutTitle: 'Background & Engineering Principles',
     aboutBodyP1:
       'I am a software engineer based in Depok/Jakarta. Most of my daily work involves designing backend architectures, database modeling, enterprise webhook integrations (such as ERP workflows), and building clean, responsive user interfaces.',
     aboutBodyP2:
       'I also author the open-source package @ryuenn3123/agentic-senior-core adopted across AI coding tools. I believe good engineering is simple, easy for teams to maintain, and strictly focused on solving real problems.',
     aboutPullQuote: '“The best code is simple, clear to the team, and free of unnecessary complexity.”',
     
-    highlightsTitle: 'Quick Highlights',
+    highlightsTitle: 'Quick Profile',
     highlightsBadge: 'PROFILE',
     highlights: [
       { label: 'Location', value: 'Depok / Jakarta, Indonesia' },
-      { label: 'Education', value: 'B.S. Information Systems — UBSI Depok (GPA 3.98)' },
+      { label: 'Education', value: 'B.S. Information Technology — UBSI Depok (GPA 3.98)' },
       { label: 'Core Focus', value: 'Full-Stack Web, Distributed Backend & AI Tooling' },
       { label: 'Open Source', value: 'Author @ryuenn3123/agentic-senior-core' }
     ],
 
-    worksTitle: 'Selected Projects I\'ve Built',
+    worksTitle: 'Selected Projects',
     worksMeta: 'Featured Works',
     ctaDetails: 'View Project Details',
     moreProjectsTitle: 'Explore More Projects on GitHub',
@@ -289,6 +290,7 @@ export const copy = {
     formSend: 'Send Message',
     formSending: 'Sending...',
     formSuccess: 'Message sent successfully! Thank you.',
+    formMailtoNotice: 'Opening email client to send message...',
     formError: 'Failed to send message. Please send an email directly.'
   }
 }

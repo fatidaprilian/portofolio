@@ -44,35 +44,35 @@ const emit = defineEmits(['goToSection', 'applyTheme', 'toggleLang', 'openCmdPal
     <nav class="hidden lg:flex items-center gap-7" role="navigation" aria-label="Main Navigation">
       <button 
         type="button" 
-        :class="['nav-link', { 'is-active text-[var(--brand-coral)]': activeSection === 'home' }]" 
+        :class="['nav-link', { 'is-active': activeSection === 'home' }]" 
         @click="emit('goToSection', 'home')"
       >
         {{ c.homeLabel }}
       </button>
       <button 
         type="button" 
-        :class="['nav-link', { 'is-active text-[var(--brand-coral)]': activeSection === 'about' }]" 
+        :class="['nav-link', { 'is-active': activeSection === 'about' }]" 
         @click="emit('goToSection', 'about')"
       >
         {{ c.aboutLabel }}
       </button>
       <button 
         type="button" 
-        :class="['nav-link', { 'is-active text-[var(--brand-coral)]': activeSection === 'works' }]" 
+        :class="['nav-link', { 'is-active': activeSection === 'works' }]" 
         @click="emit('goToSection', 'works')"
       >
         {{ c.worksLabel }}
       </button>
       <button 
         type="button" 
-        :class="['nav-link', { 'is-active text-[var(--brand-coral)]': activeSection === 'skills' }]" 
+        :class="['nav-link', { 'is-active': activeSection === 'skills' }]" 
         @click="emit('goToSection', 'skills')"
       >
         {{ c.skillsLabel }}
       </button>
       <button 
         type="button" 
-        :class="['nav-link', { 'is-active text-[var(--brand-coral)]': activeSection === 'experience' }]" 
+        :class="['nav-link', { 'is-active': activeSection === 'experience' }]" 
         @click="emit('goToSection', 'experience')"
       >
         {{ c.experienceLabel }}

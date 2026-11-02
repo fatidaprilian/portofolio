@@ -23,9 +23,11 @@
     --ink-subtle: #85899E;
     --ink-inverse: #FFFFFF;
 
-    /* Job-Change Log (이직로그;) Color Palette */
-    --brand-coral: #FF4B6E;        /* Signature Logo Coral Pink */
-    --brand-mint: #38B28B;         /* Fresh Sage/Mint (Overshirt) */
+    /* Job-Change Log Design System Color Palette */
+    --brand-coral: #E02850;        /* Accessible Coral Red (WCAG AA Compliant) */
+    --brand-coral-text: #D6204B;   /* Text-Safe Coral on light canvas */
+    --brand-mint: #38B28B;         /* Fresh Sage/Mint (Surfaces & Badges) */
+    --brand-mint-text: #167954;    /* Text-Safe Mint on light canvas (5.1:1 AA) */
     --brand-sun: #FFC038;          /* Daisy Sunlight Yellow */
     --brand-sky: #4D96FF;          /* Crisp Sky Blue */
     
@@ -58,7 +60,9 @@
     --ink-inverse: #12131C;
 
     --brand-coral: #FF5E7E;
+    --brand-coral-text: #FF5E7E;
     --brand-mint: #45C99F;
+    --brand-mint-text: #45C99F;
     --brand-sun: #FFD066;
     --brand-sky: #64B5F6;
 
@@ -191,7 +195,7 @@
   }
   .btn-comic-primary:hover {
     transform: translate(-1.5px, -1.5px);
-    box-shadow: calc(var(--shadow-btn) + 1.5px);
+    box-shadow: 3.5px 3.5px 0px var(--comic-border);
     background: color-mix(in oklch, var(--brand-coral) 90%, black);
   }
   .btn-comic-primary:active {
@@ -217,7 +221,7 @@
   }
   .btn-comic-secondary:hover {
     transform: translate(-1.5px, -1.5px);
-    box-shadow: calc(var(--shadow-btn) + 1.5px);
+    box-shadow: 3.5px 3.5px 0px var(--comic-border);
     background: var(--surface-subtle);
   }
   .btn-comic-secondary:active {
@@ -329,6 +333,6 @@
     position: relative;
   }
   .nav-link:hover, .nav-link.is-active {
-    color: var(--brand-coral);
+    color: var(--brand-coral-text);
   }
 }

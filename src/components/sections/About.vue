@@ -44,7 +44,7 @@ defineProps({
           <p class="font-editorial text-lg md:text-xl italic leading-relaxed text-[var(--ink-primary)]">
             {{ c.aboutPullQuote }}
           </p>
-          <div class="mt-3 flex items-center justify-end gap-2 font-mono text-xs text-[var(--brand-coral)] font-bold">
+          <div class="mt-3 flex items-center justify-end gap-2 font-mono text-xs text-[var(--brand-coral-text)] font-bold">
             <span>— Farid Eka Aprilian</span>
           </div>
         </div>

@@ -55,9 +55,6 @@ const capabilities = computed(() => {
         </span>
         <h2 id="skills-heading" class="display-section">{{ c.skillsTitle }}</h2>
       </div>
-      <p class="text-[var(--ink-muted)] text-xs sm:text-sm font-mono mt-4 md:mt-0 font-medium">
-        {{ c.skillsSub || 'Keahlian & Bidang Utama' }}
-      </p>
     </div>
 
     <!-- Clean Panel Grid -->

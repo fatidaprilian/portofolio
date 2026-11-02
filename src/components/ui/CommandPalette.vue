@@ -117,7 +117,7 @@ const filteredItems = computed(() => {
       sublabel: '30 Min Technical Discussion',
       icon: Video,
       action: () => {
-        window.open('https://calendar.app.google/yND5q1Mz91fp9CP8A', '_blank')
+        window.open('https://calendar.app.google/yND5q1Mz91fp9CP8A', '_blank', 'noopener,noreferrer')
         emit('close')
       }
     },
@@ -128,7 +128,7 @@ const filteredItems = computed(() => {
       sublabel: 'PDF Document',
       icon: Download,
       action: () => {
-        window.open('/CV_FaridEkaAprilian_ITDeveloper.pdf', '_blank')
+        window.open('/CV_FaridEkaAprilian_ITDeveloper.pdf', '_blank', 'noopener,noreferrer')
         emit('close')
       }
     },

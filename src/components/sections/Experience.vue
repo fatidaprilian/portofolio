@@ -18,9 +18,6 @@ defineProps({
         </span>
         <h2 id="experience-heading" class="display-section">{{ c.experienceTitle }}</h2>
       </div>
-      <p class="text-[var(--ink-muted)] text-xs sm:text-sm font-medium mt-4 md:mt-0">
-        {{ c.experienceSub || 'Perjalanan Karir & Profesional' }}
-      </p>
     </div>
 
     <!-- Career Timeline Items as Comic Panels -->
@@ -95,7 +92,7 @@ defineProps({
               <h4 class="text-base sm:text-lg font-black text-[var(--ink-primary)] leading-snug">{{ edu.institution }}</h4>
               <span class="font-mono text-xs font-bold text-[var(--ink-muted)] bg-[var(--surface-subtle)] border border-[var(--comic-border)] px-2.5 py-0.5 rounded shrink-0 self-start">{{ edu.period }}</span>
             </div>
-            <p class="text-[var(--brand-mint)] text-xs sm:text-sm font-bold">{{ edu.degree }}</p>
+            <p class="text-[var(--brand-mint-text)] text-xs sm:text-sm font-bold">{{ edu.degree }}</p>
             <p v-if="edu.details" class="text-[var(--ink-muted)] text-xs leading-relaxed mt-1">{{ edu.details }}</p>
           </div>
         </div>

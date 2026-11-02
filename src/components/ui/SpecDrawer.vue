@@ -45,7 +45,7 @@ const monogramFor = (title) => {
         <!-- Header -->
         <div class="flex justify-between items-center p-6 md:p-8 border-b-2 border-[var(--comic-border)] bg-[var(--canvas-bg)] shrink-0">
           <div>
-            <span class="font-mono text-xs font-black text-[var(--brand-coral)] uppercase tracking-wider block mb-1">
+            <span class="font-mono text-xs font-black text-[var(--brand-coral-text)] uppercase tracking-wider block mb-1">
               // PROJECT ARCHIVE LOG
             </span>
             <h2 id="drawer-title" class="text-2xl sm:text-3xl font-black tracking-tight text-[var(--ink-primary)]">
@@ -88,7 +88,7 @@ const monogramFor = (title) => {
             </div>
             <div class="flex flex-col gap-0.5 col-span-2">
               <span class="font-mono text-[11px] font-black uppercase tracking-wider text-[var(--ink-muted)]">{{ c.drawerRole || 'Role' }}</span>
-              <span class="text-sm font-black text-[var(--brand-coral)]">{{ activeProject.role }}</span>
+              <span class="text-sm font-black text-[var(--brand-coral-text)]">{{ activeProject.role }}</span>
             </div>
           </div>
 
@@ -139,7 +139,7 @@ const monogramFor = (title) => {
               v-if="activeProject.liveUrl"
               :href="activeProject.liveUrl"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               class="btn-comic-primary flex-1 py-3 text-center"
             >
               <span>{{ c.drawerLiveSite || 'Live Site' }}</span>
@@ -149,7 +149,7 @@ const monogramFor = (title) => {
               v-if="activeProject.link && activeProject.link !== activeProject.liveUrl"
               :href="activeProject.link"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               class="btn-comic-secondary flex-1 py-3 text-center"
             >
               <span>{{ c.drawerViewSource || 'View Source' }}</span>

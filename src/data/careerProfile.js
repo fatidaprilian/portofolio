@@ -3,7 +3,7 @@ const careerProfileSource = {
     heroLabel: 'Perjalanan Karir',
     heroTitle: 'Perjalanan profesional yang dibangun lewat produk nyata.',
     heroSummary:
-      'Mahasiswa Teknologi Informasi semester akhir (IPK 3.98/4.00) di UBSI Depok yang membangun proyek lengkap end-to-end: frontend di Next.js dan React, backend di NestJS dan Laravel, data di PostgreSQL, dan dideploy dengan Docker. Maintainer package open-source npm (@ryuenn3123/agentic-senior-core) yang digunakan di 20+ alat AI coding dengan pengguna nyata. Terbiasa membaca kode orang lain, mengintegrasikannya ke API, dan mengubah database kosong menjadi demo yang berfungsi.',
+      'Mahasiswa Teknologi Informasi semester akhir (IPK 3.98/4.00) di UBSI Depok yang membangun proyek lengkap end-to-end: frontend di Next.js dan React, backend di NestJS dan Laravel, data di PostgreSQL, dan dijalankan dengan Docker. Maintainer package open-source npm (@ryuenn3123/agentic-senior-core) yang digunakan di 20+ alat AI coding dengan pengguna nyata. Terbiasa membaca kode orang lain, mengintegrasikannya ke API, dan mengubah database kosong menjadi demo yang berfungsi.',
     quickFactsLabel: 'Fakta Singkat',
     quickFacts: [
       'S1 Teknologi Informasi, UBSI Depok (Semester 7 | IPK 3.98/4.00)',

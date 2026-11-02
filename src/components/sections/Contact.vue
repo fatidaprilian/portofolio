@@ -84,7 +84,7 @@ const fallbackToMailto = () => {
   const subject = encodeURIComponent(`Inquiry from ${formState.value.name}`)
   const body = encodeURIComponent(`Name: ${formState.value.name}\nEmail: ${formState.value.email}\n\nMessage:\n${formState.value.message}`)
   window.location.href = `mailto:faridaprilian214@gmail.com?subject=${subject}&body=${body}`
-  formStatus.value = 'success'
+  formStatus.value = 'mailto'
   formState.value = { name: '', email: '', message: '' }
 }
 
@@ -169,7 +169,7 @@ onUnmounted(() => {
           <a
             :href="profile.contactActions.meetingUrl || 'https://calendar.app.google/yND5q1Mz91fp9CP8A'"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="comic-panel p-3 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] hover:border-[var(--brand-coral)] flex items-center justify-between transition-all"
           >
             <div class="flex items-center gap-3">
@@ -188,7 +188,7 @@ onUnmounted(() => {
           <a
             :href="`https://${profile.contactActions.githubValue || 'github.com/fatidaprilian'}`"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="comic-panel p-3 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] hover:border-[var(--brand-coral)] flex items-center justify-between transition-all"
           >
             <div class="flex items-center gap-3">
@@ -204,7 +204,7 @@ onUnmounted(() => {
           <a
             href="https://linkedin.com/in/farid-aprilian"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="comic-panel p-3 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] hover:border-[var(--brand-coral)] flex items-center justify-between transition-all"
           >
             <div class="flex items-center gap-3">
@@ -274,6 +274,9 @@ onUnmounted(() => {
 
           <div v-if="formStatus === 'success'" class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-500 text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-200 text-center" role="status">
             {{ c.formSuccess }}
+          </div>
+          <div v-if="formStatus === 'mailto'" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/80 border border-amber-500 text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-200 text-center" role="status">
+            {{ c.formMailtoNotice }}
           </div>
           <div v-if="formStatus === 'error'" class="p-3 rounded-xl bg-red-50 dark:bg-red-950/80 border border-red-500 text-xs sm:text-sm font-bold text-red-900 dark:text-red-200 text-center" role="status">
             {{ c.formError }}

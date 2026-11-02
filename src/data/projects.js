@@ -31,7 +31,7 @@ const projectSource = [
     caseStudy: {
       id: {
         constraint: 'AI coding agent sering memproduksi kode berlebihan (over-building) dan memboroskan token pada instruksi sederhana.',
-        decision: 'Menyusun set aturan engineering terstruktur (Agentic Senior Core) yang dapat di-load oleh 20+ host AI coding tool.',
+        decision: 'Menyusun set aturan engineering terstruktur (Agentic Senior Core) yang dapat dimuat dan dijalankan oleh 20+ host AI coding tool.',
         outcome: 'Mengurangi konsumsi token hingga 30% dan menghemat biaya hingga 42% pada tugas pengkodean kompleks.'
       },
       en: {
@@ -66,7 +66,7 @@ const projectSource = [
       en: 'Fullstack E-commerce & ERP Integration'
     },
     summary: {
-      id: 'Platform e-commerce dibangun dengan NestJS dan Next.js, mensinkronkan stok dan harga secara real-time dengan Accurate ERP client menggunakan reservasi atomik dan validasi webhook.',
+      id: 'Platform e-commerce dibangun dengan NestJS dan Next.js, menyinkronkan stok dan harga secara real-time dengan Accurate ERP client menggunakan reservasi atomik dan validasi webhook.',
       en: 'Built with NestJS and Next.js, synced stock and pricing in real time with client’s Accurate ERP using atomic reservations and webhook validation to prevent overselling.'
     },
     keyPoints: {
@@ -170,14 +170,14 @@ const projectSource = [
       en: 'Freelance Web App / Legal & Financial Suite'
     },
     summary: {
-      id: 'Aplikasi web yang dirancang khusus untuk freelancer Indonesia untuk mengelola dokumen hukum dan keuangan (Faktur, Penawaran, dan Kontrak) secara mulus dengan dukungan mata uang ganda (IDR & USD) serta pembuatan PDF profesional yang siap cetak langsung di browser.',
-      en: 'A web application designed specifically for Indonesian freelancers to manage their legal and financial documents (Invoices, Quotations, and Contracts) seamlessly with dual currency (IDR & USD) and print-ready PDF generation directly in the browser.'
+      id: 'Aplikasi web untuk freelancer Indonesia untuk mengelola dokumen hukum dan keuangan (Faktur, Penawaran, dan Kontrak) dengan dukungan mata uang ganda (IDR & USD) serta ekspor PDF profesional siap cetak langsung di browser.',
+      en: 'A web application for Indonesian freelancers to manage legal and financial documents (Invoices, Quotations, and Contracts) with dual currency support (IDR & USD) and print-ready PDF export directly in the browser.'
     },
     keyPoints: {
       id: [
         'Manajemen Invoice, Quotation, & Kontrak Freelancer',
         'Dukungan Multi-Mata Uang Ganda (IDR & USD)',
-        'Generasi dokumen PDF profesional langsung di browser'
+        'Pembuatan dokumen PDF profesional langsung di browser'
       ],
       en: [
         'Freelancer Invoice, Quotation & Contract Management',
@@ -188,11 +188,11 @@ const projectSource = [
     caseStudy: {
       id: {
         constraint: 'Freelancer di Indonesia sering kesulitan mengelola dokumen legal & finansial yang rapi dan profesional tanpa biaya berlangganan software mahal.',
-        decision: 'Membangun aplikasi web Serba Serbi untuk mengelola Faktur, Penawaran, dan Kontrak secara mulus dengan dukungan IDR & USD serta penyerahan PDF langsung di browser.',
-        outcome: 'Memudahkan freelancer menerbitkan dokumen legal & keuangan siap cetak dengan alur kerja yang sangat cepat.'
+        decision: 'Membangun aplikasi web Serba Serbi untuk mengelola Faktur, Penawaran, dan Kontrak dengan dukungan IDR & USD serta ekspor PDF langsung di browser.',
+        outcome: 'Memudahkan freelancer menerbitkan dokumen legal & keuangan siap cetak dengan alur kerja dokumen yang ringkas.'
       },
       en: {
-        constraint: 'A web application designed specifically for Indonesian freelancers to manage their legal and financial documents (Invoices, Quotations, and Contracts) seamlessly.',
+        constraint: 'Freelancers needed an affordable, structured way to issue professional invoices and legal contracts.',
         decision: 'Built Serba Serbi to support dual currency (IDR & USD) and generate professional, print-ready PDF documents directly in the browser.',
         outcome: 'Streamlined invoice and contract management for freelancers with client-side PDF export.'
       }
@@ -231,23 +231,23 @@ const projectSource = [
     caseStudy: {
       id: {
         constraint: 'Perangkat embedded OpenWrt memiliki keterbatasan CPU/RAM untuk menjalankan logika kontrol traffic.',
-        decision: 'Mengembangkan daemon ultra-ringan berbasis Go yang berinteraksi langsung dengan subsistem tc kernel Linux.',
+        decision: 'Mengembangkan daemon Go dengan overhead rendah yang berinteraksi langsung dengan subsistem tc kernel Linux.',
         outcome: 'Mengurangi latensi jaringan secara signifikan tanpa beban overhead pada CPU router.'
       },
       en: {
         constraint: 'Embedded OpenWrt hardware has limited CPU/RAM resources for executing traffic control logic.',
-        decision: 'Developed an ultra-lightweight Go-based daemon interacting directly with the Linux kernel tc subsystem.',
+        decision: 'Developed a low-overhead Go-based daemon interacting directly with the Linux kernel tc subsystem.',
         outcome: 'Significantly reduced network latency and bufferbloat without router CPU overhead.'
       }
     },
     preview: {
       id: {
         eyebrow: 'System Daemon Snapshot',
-        headline: 'Kontrol lalu lintas jaringan tingkat kernel yang ultra-efisien.'
+        headline: 'Kontrol lalu lintas jaringan tingkat kernel yang efisien dan deterministik.'
       },
       en: {
         eyebrow: 'System Daemon Snapshot',
-        headline: 'Ultra-efficient, kernel-level network traffic management.'
+        headline: 'Efficient, deterministic kernel-level network traffic management.'
       }
     },
     tags: ['Go', 'Networking', 'OpenWrt', 'Linux Kernel']
@@ -282,7 +282,7 @@ const projectSource = [
     caseStudy: {
       id: {
         constraint: 'Agen DQN murni sensitif terhadap desain reward dan cenderung overtrading saat pasar bearish berkepanjangan.',
-        decision: 'Menggabungkan prediksi Hybrid LR–LSTM, agen DQN, dan safety net simbolik berbasis ATR, RSI, serta SMA sebagai mekanisme veto yang tidak bisa di-override.',
+        decision: 'Menggabungkan prediksi Hybrid LR–LSTM, agen DQN, dan safety net simbolik berbasis ATR, RSI, serta SMA sebagai mekanisme veto yang tidak dapat dibatalkan atau ditimpa.',
         outcome: 'Menekan maximum drawdown 9,3 poin di ETH dan 10,5 poin di XRP dibanding baseline DQN murni; riset diterima di JTIIK (SINTA 2).'
       },
       en: {

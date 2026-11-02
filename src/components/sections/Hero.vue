@@ -26,8 +26,8 @@ const emit = defineEmits(['goToSection'])
 
           <!-- Main Comic Headline with Semicolon -->
           <h1 id="home-heading" class="display-hero mb-4">
-            <span>{{ c.coverHeadline[0].replace(';', '') }}</span><span class="text-[var(--brand-coral)] inline-block transform -translate-y-1 font-black">;</span>
-            <span class="block text-xl sm:text-2xl md:text-3xl font-bold text-[var(--brand-mint)] mt-1.5 tracking-tight font-sans">
+            <span>{{ c.coverHeadline[0].replace(';', '') }}</span><span class="text-[var(--brand-coral-text)] inline-block transform -translate-y-1 font-black">;</span>
+            <span class="block text-xl sm:text-2xl md:text-3xl font-bold text-[var(--brand-mint-text)] mt-1.5 tracking-tight font-sans">
               {{ c.coverHeadline[1] }}
             </span>
           </h1>
@@ -90,7 +90,7 @@ const emit = defineEmits(['goToSection'])
                 
                 <!-- Corner Webtoon Stamp -->
                 <div class="absolute bottom-3 right-3 bg-[var(--brand-coral)] text-white font-mono text-[10px] font-black px-2 py-0.5 rounded border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--comic-border)]">
-                  이직로그;
+                  DEV.LOG
                 </div>
               </div>
 
