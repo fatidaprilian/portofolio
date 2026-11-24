@@ -1,12 +1,10 @@
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import Lenis from '@studio-freight/lenis'
-import gsap from 'gsap'
-import ScrollTrigger from 'gsap/ScrollTrigger'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { getCareerProfileByLanguage } from './data/careerProfile'
 import { getProjectsByLanguage } from './data/projects'
+import { copy } from './data/locales.js'
+import { useScrollMotion } from './composables/useScrollMotion'
 
-// Component imports representing the premium modular system
 import Navbar from './components/layout/Navbar.vue'
 import Hero from './components/sections/Hero.vue'
 import About from './components/sections/About.vue'
@@ -17,37 +15,45 @@ import Contact from './components/sections/Contact.vue'
 import Footer from './components/layout/Footer.vue'
 import SpecDrawer from './components/ui/SpecDrawer.vue'
 import CommandPalette from './components/ui/CommandPalette.vue'
-import { copy } from './data/locales.js'
 
-gsap.registerPlugin(ScrollTrigger)
-
-// -----------------------------------------------------------------
-// State & Core Config
-// -----------------------------------------------------------------
 const currentYear = new Date().getFullYear()
 const lang = ref('id')
-const themePref = ref('auto') // auto | light | dark
+const themePref = ref('auto')
 const resolvedTheme = ref('light')
 const themeAnnouncement = ref('')
-const activeProject = ref(null) // Holds selected project for slide-in drawer
+const activeProject = ref(null)
 const isCommandPaletteOpen = ref(false)
-const activeSection = ref('home')
-const showPreloader = ref(true)
-const counterRef = ref(null)
 
-// -----------------------------------------------------------------
-// Copy (Bilingual & Normal Portfolio Sectioning)
-// -----------------------------------------------------------------
+const {
+  scrollProgress,
+  activeSection,
+  isScrolled,
+  initScrollMotion,
+  scrollToSection,
+  scrollToTop,
+  lockScroll,
+  unlockScroll,
+  destroyScrollMotion
+} = useScrollMotion()
 
 const c = computed(() => copy[lang.value])
 const projects = computed(() => getProjectsByLanguage(lang.value))
 const profile = computed(() => getCareerProfileByLanguage(lang.value))
 
-// -----------------------------------------------------------------
-// Theme Management (Dual Mode derived oklch)
-// -----------------------------------------------------------------
-const isReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const chapterItems = computed(() => [
+  { id: 'home', code: '01', label: c.value.homeLabel },
+  { id: 'about', code: '02', label: c.value.aboutLabel },
+  { id: 'works', code: '03', label: c.value.worksLabel },
+  { id: 'skills', code: '04', label: c.value.skillsLabel },
+  { id: 'experience', code: '05', label: c.value.experienceLabel },
+  { id: 'contact', code: '06', label: c.value.contactLabel }
+])
+
+const formatThemeAnnouncement = (pref) => {
+  const label = c.value.themeLabels[pref] || pref
+  const template = c.value.themeActiveAnnouncement || '{theme}'
+  return template.replace('{theme}', label)
+}
 
 const applyTheme = (pref) => {
   themePref.value = pref
@@ -58,10 +64,8 @@ const applyTheme = (pref) => {
   document.documentElement.setAttribute('data-theme-pref', pref)
   try {
     localStorage.setItem('portfolio-theme', pref)
-  } catch (_) {
-    // localStorage unavailable; ignore
-  }
-  themeAnnouncement.value = `${c.value.themeLabels[pref]} theme active`
+  } catch (_) {}
+  themeAnnouncement.value = formatThemeAnnouncement(pref)
 }
 
 let mediaQuery = null
@@ -69,21 +73,13 @@ const onSchemeChange = () => {
   if (themePref.value === 'auto') applyTheme('auto')
 }
 
-// -----------------------------------------------------------------
-// Language Switcher
-// -----------------------------------------------------------------
 const toggleLang = () => {
   lang.value = lang.value === 'id' ? 'en' : 'id'
   try {
     localStorage.setItem('portfolio-lang', lang.value)
-  } catch (_) {
-    // ignore
-  }
+  } catch (_) {}
 }
 
-// -----------------------------------------------------------------
-// Keyboard Shortcuts (Cmd+K / Ctrl+K)
-// -----------------------------------------------------------------
 const onGlobalKeyDown = (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
@@ -91,113 +87,33 @@ const onGlobalKeyDown = (e) => {
   }
 }
 
-// -----------------------------------------------------------------
-// Smooth Scroll (Lenis)
-// -----------------------------------------------------------------
-let lenis = null
+watch(lang, (nextLang) => {
+  document.documentElement.setAttribute('lang', nextLang)
+  themeAnnouncement.value = formatThemeAnnouncement(themePref.value)
+})
 
-const lenisTicker = (time) => {
-  if (lenis) lenis.raf(time * 1000)
-}
-
-const initLenis = () => {
-  if (isReducedMotion()) return
-  lenis = new Lenis({
-    duration: 1.1,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true
-  })
-
-  // Sync scroll events with ScrollTrigger
-  lenis.on('scroll', ScrollTrigger.update)
-
-  // Use GSAP ticker to run Lenis raf loop
-  gsap.ticker.add(lenisTicker)
-
-  // Set lag smoothing to 0 to prevent synchronization jumps
-  gsap.ticker.lagSmoothing(0)
-}
-
-// -----------------------------------------------------------------
-// Focus-Managed Navigation Scrolls
-// -----------------------------------------------------------------
-const goToSection = (id) => {
-  activeSection.value = id
-  const target = document.getElementById(id)
-  if (!target) return
-  
-  if (lenis && !isReducedMotion()) {
-    lenis.scrollTo(target, { offset: -80 })
-  } else {
-    target.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' })
-  }
-
-  // Centering focus on target heading for optimal screen reader access
-  window.setTimeout(() => {
-    const heading = target.querySelector('h1, h2')
-    if (heading) {
-      heading.setAttribute('tabindex', '-1')
-      heading.focus({ preventScroll: true })
+let overlayLocked = false
+watch(
+  [() => Boolean(activeProject.value), isCommandPaletteOpen],
+  ([hasDrawer, hasPalette]) => {
+    const shouldLock = hasDrawer || hasPalette
+    if (shouldLock && !overlayLocked) {
+      lockScroll()
+      overlayLocked = true
+    } else if (!shouldLock && overlayLocked) {
+      unlockScroll()
+      overlayLocked = false
     }
-  }, 400)
-}
+  }
+)
 
-// -----------------------------------------------------------------
-// Intersection Observer for Active Navigation
-// -----------------------------------------------------------------
-let observer = null
-const initIntersectionObserver = () => {
-  const sections = ['home', 'about', 'works', 'skills', 'experience', 'contact']
-  observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          activeSection.value = entry.target.id
-        }
-      })
-    },
-    { threshold: 0.35, rootMargin: '-80px 0px 0px 0px' }
-  )
-
-  sections.forEach((secId) => {
-    const el = document.getElementById(secId)
-    if (el) observer.observe(el)
-  })
-}
-
-// -----------------------------------------------------------------
-// Intro Animation sequence
-// -----------------------------------------------------------------
-const playOpeningSequence = () => {
-  if (isReducedMotion()) return
-  const root = document.querySelector('#home')
-  if (!root) return
-  
-  const tl = gsap.timeline({ defaults: { ease: 'cubic-bezier(0.22, 1, 0.36, 1)' } })
-  
-  // Fade in nav immediately
-  gsap.to('header.top-nav', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
-  
-  // Initialize mask children starts to translateY(115%) and rotated in 3D
-  gsap.set(root.querySelectorAll('.mask-reveal-child'), { y: '115%', rotationX: -60, transformPerspective: 800, transformOrigin: "50% 100%" })
-  
-  tl.from(root.querySelector('.section-kicker'), { y: 15, opacity: 0, duration: 0.7 })
-    .to(root.querySelectorAll('.mask-reveal-child'), { y: '0%', rotationX: 0, duration: 1.2, stagger: 0.12, ease: "power4.out" }, '-=0.45')
-    .from(root.querySelector('.hero-desc'), { y: 20, rotationX: -30, opacity: 0, transformPerspective: 800, transformOrigin: "50% 0%", duration: 0.8, ease: "power3.out" }, '-=0.8')
-    .from(root.querySelector('.hero-actions'), { y: 12, opacity: 0, duration: 0.5 }, '-=0.5')
-}
-
-// -----------------------------------------------------------------
-// Lifecycle
-// -----------------------------------------------------------------
-onMounted(async () => {
-  // Restore language preference
+onMounted(() => {
   try {
     const savedLang = localStorage.getItem('portfolio-lang')
     if (savedLang === 'id' || savedLang === 'en') lang.value = savedLang
   } catch (_) {}
+  document.documentElement.setAttribute('lang', lang.value)
 
-  // Restore theme preference
   let pref = 'auto'
   try {
     const saved = localStorage.getItem('portfolio-theme')
@@ -205,96 +121,133 @@ onMounted(async () => {
   } catch (_) {}
   applyTheme(pref)
 
-  // System theme changes listener
   mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
   if (mediaQuery.addEventListener) mediaQuery.addEventListener('change', onSchemeChange)
   else mediaQuery.addListener(onSchemeChange)
 
   window.addEventListener('keydown', onGlobalKeyDown)
-
-  initLenis()
-  initIntersectionObserver()
-  await nextTick()
-  showPreloader.value = false
-  playOpeningSequence()
+  initScrollMotion(['home', 'about', 'works', 'skills', 'experience', 'contact'])
 })
 
 onUnmounted(() => {
-  if (lenis) {
-    lenis.destroy()
-    lenis = null
+  if (overlayLocked) {
+    unlockScroll()
+    overlayLocked = false
   }
-  gsap.ticker.remove(lenisTicker)
-  if (observer) {
-    observer.disconnect()
-    observer = null
-  }
+  destroyScrollMotion()
   if (mediaQuery) {
     if (mediaQuery.removeEventListener) mediaQuery.removeEventListener('change', onSchemeChange)
     else mediaQuery.removeListener(onSchemeChange)
   }
   window.removeEventListener('keydown', onGlobalKeyDown)
 })
-
-watch(lang, () => {
-  themeAnnouncement.value = `${c.value.themeLabels[themePref.value]} theme active`
-})
 </script>
 
 <template>
-  <a href="#home" class="sr-only focus:not-sr-only fixed top-4 left-4 z-50 bg-black text-white px-4 py-2 rounded-md font-semibold outline-none">{{ c.skip }}</a>
+  <a
+    href="#home"
+    class="sr-only focus:not-sr-only fixed top-4 left-4 z-[250] bg-[var(--ink-primary)] text-[var(--ink-inverse)] px-4 py-2 rounded-lg font-semibold focus-visible:ring-2 focus-visible:ring-[var(--brand-coral)] focus-visible:ring-offset-2"
+  >
+    {{ c.skip }}
+  </a>
 
   <span class="sr-only" role="status" aria-live="polite">
     {{ themeAnnouncement }}
   </span>
 
-  <!-- ========== Premium Top Navigation Header ========== -->
   <Navbar
     :c="c"
     :themePref="themePref"
     :lang="lang"
     :activeSection="activeSection"
-    @goToSection="goToSection"
+    :scrollProgress="scrollProgress"
+    :isScrolled="isScrolled"
+    @goToSection="scrollToSection"
     @applyTheme="applyTheme"
     @toggleLang="toggleLang"
     @openCmdPalette="isCommandPaletteOpen = true"
   />
 
-  <!-- ========== Main Content Sections ========== -->
+  <!-- Desktop Chapter Rail -->
+  <nav
+    class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3"
+    :aria-label="c.chapterRailAria"
+  >
+    <div class="relative flex flex-col items-end gap-2.5 pr-3">
+      <span
+        aria-hidden="true"
+        class="absolute right-[5px] top-2 bottom-2 w-[1.5px] bg-[var(--comic-border)]/20 rounded-full"
+      />
+      <span
+        aria-hidden="true"
+        class="absolute right-[5px] top-2 bottom-2 w-[1.5px] bg-[var(--brand-coral)] rounded-full origin-top"
+        :style="{ transform: `scaleY(${scrollProgress})` }"
+      />
+
+      <button
+        v-for="item in chapterItems"
+        :key="item.id"
+        type="button"
+        class="group relative flex items-center gap-2.5 py-0.5 text-right"
+        :aria-label="`${item.code} ${item.label}`"
+        :aria-current="activeSection === item.id ? 'location' : undefined"
+        @click="scrollToSection(item.id)"
+      >
+        <span
+          :class="[
+            'font-mono text-[10px] font-bold px-2 py-0.5 rounded border border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] shadow-[1px_1px_0px_var(--shadow-ink)] transition-opacity duration-150 pointer-events-none',
+            activeSection === item.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
+          ]"
+        >
+          {{ item.code }} · {{ item.label }}
+        </span>
+        <span
+          aria-hidden="true"
+          :class="[
+            'relative z-10 w-3 h-3 rounded-full border-[1.5px] border-[var(--comic-border)] transition-transform duration-150',
+            activeSection === item.id
+              ? 'bg-[var(--brand-coral)] scale-110'
+              : 'bg-[var(--surface-panel)] group-hover:bg-[var(--brand-sun)]'
+          ]"
+        />
+      </button>
+    </div>
+  </nav>
+
   <main id="main-content">
-    <Hero :c="c" @goToSection="goToSection" />
-    
+    <Hero :c="c" @goToSection="scrollToSection" />
+
     <About :c="c" />
-    
+
     <Works :c="c" :projects="projects" @selectProject="(p) => activeProject = p" />
-    
+
     <Skills :c="c" :profile="profile" />
-    
+
     <Experience :c="c" :profile="profile" />
-    
+
     <Contact :c="c" :profile="profile" />
   </main>
 
-  <!-- ========== Colophon Specifications & Global Footers ========== -->
-  <Footer :c="c" :currentYear="currentYear" />
+  <Footer :c="c" :currentYear="currentYear" @scrollToTop="scrollToTop" />
 
-  <!-- ========== Slide-In Spec Sheet Drawer ========== -->
-  <SpecDrawer
-    v-if="activeProject"
-    :activeProject="activeProject"
-    :c="c"
-    @close="activeProject = null"
-  />
+  <Transition name="drawer-slide">
+    <SpecDrawer
+      v-if="activeProject"
+      :activeProject="activeProject"
+      :c="c"
+      @close="activeProject = null"
+    />
+  </Transition>
 
-  <!-- ========== Command Palette Modal (Cmd+K) ========== -->
   <CommandPalette
     :isOpen="isCommandPaletteOpen"
     :c="c"
     :projects="projects"
+    :profile="profile"
     :themePref="themePref"
     :lang="lang"
     @close="isCommandPaletteOpen = false"
-    @goToSection="goToSection"
+    @goToSection="scrollToSection"
     @selectProject="(p) => { activeProject = p; isCommandPaletteOpen = false }"
     @applyTheme="applyTheme"
     @toggleLang="toggleLang"
@@ -302,17 +255,31 @@ watch(lang, () => {
 </template>
 
 <style>
-/* CSS transition definitions for drawer overlays */
-.fade-enter-active, .fade-leave-active {
-  transition: opacity 0.3s ease;
+.drawer-slide-enter-active,
+.drawer-slide-leave-active {
+  transition: opacity 0.25s ease;
 }
-.fade-enter-from, .fade-leave-to {
+.drawer-slide-enter-from,
+.drawer-slide-leave-to {
   opacity: 0;
 }
-.fade-enter-active .spec-drawer, .fade-leave-active .spec-drawer {
-  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+.drawer-slide-enter-active .spec-drawer-panel,
+.drawer-slide-leave-active .spec-drawer-panel {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.fade-enter-from .spec-drawer, .fade-leave-to .spec-drawer {
+.drawer-slide-enter-from .spec-drawer-panel,
+.drawer-slide-leave-to .spec-drawer-panel {
   transform: translateX(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-slide-enter-active .spec-drawer-panel,
+  .drawer-slide-leave-active .spec-drawer-panel {
+    transition: opacity 0.15s ease;
+  }
+  .drawer-slide-enter-from .spec-drawer-panel,
+  .drawer-slide-leave-to .spec-drawer-panel {
+    transform: none;
+  }
 }
 </style>

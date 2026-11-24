@@ -2,14 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ==========================================================================
-   Job-Change Log (이직로그;) Design System
-   Bright, Sunlit, Korean Webtoon & Modern IT Workplace Aesthetic
-   ========================================================================== */
+/* Job-Change Log Design System: Sunlit Studio (Light) & Late-Night Dev Shift (Dark) */
 
 @layer base {
   :root {
-    /* Primary: Light Theme (Sunlit Studio & Warm Paper) */
     --canvas-bg: #FCFBF7;
     --surface-panel: #FFFFFF;
     --surface-subtle: #F4F1EA;
@@ -17,25 +13,40 @@
 
     --comic-ink: #1E2132;
     --comic-border: #1E2132;
+    --shadow-ink: #1E2132;
 
     --ink-primary: #1E2132;
     --ink-muted: #56596E;
-    --ink-subtle: #85899E;
+    --ink-subtle: #666A80;
     --ink-inverse: #FFFFFF;
 
-    /* Job-Change Log Design System Color Palette */
-    --brand-coral: #E02850;        /* Accessible Coral Red (WCAG AA Compliant) */
-    --brand-coral-text: #D6204B;   /* Text-Safe Coral on light canvas */
-    --brand-mint: #38B28B;         /* Fresh Sage/Mint (Surfaces & Badges) */
-    --brand-mint-text: #167954;    /* Text-Safe Mint on light canvas (5.1:1 AA) */
-    --brand-sun: #FFC038;          /* Daisy Sunlight Yellow */
-    --brand-sky: #4D96FF;          /* Crisp Sky Blue */
-    
-    /* Refined Webtoon Solid Shadows (Soft & Crisp, Not Harsh Brutalist) */
-    --shadow-comic: 2.5px 2.5px 0px var(--comic-border);
-    --shadow-comic-lg: 4px 4px 0px var(--comic-border);
-    --shadow-comic-hover: 3.5px 3.5px 0px var(--comic-border);
-    --shadow-btn: 2px 2px 0px var(--comic-border);
+    --ink-on-sun: #14151F;
+    --ink-on-mint: #0F172A;
+    --ink-on-coral: #FFFFFF;
+
+    --brand-coral: #E02850;
+    --brand-coral-text: #C41C42;
+    --brand-mint: #38B28B;
+    --brand-mint-text: #146E4C;
+    --brand-sun: #FFC038;
+    --brand-sky: #4D96FF;
+
+    --status-success-bg: #ECFDF5;
+    --status-success-text: #065F46;
+    --status-success-border: #10B981;
+
+    --status-warn-bg: #FFFBEB;
+    --status-warn-text: #92400E;
+    --status-warn-border: #F59E0B;
+
+    --status-error-bg: #FEF2F2;
+    --status-error-text: #991B1B;
+    --status-error-border: #EF4444;
+
+    --shadow-comic: 2.5px 2.5px 0px var(--shadow-ink);
+    --shadow-comic-lg: 4px 4px 0px var(--shadow-ink);
+    --shadow-comic-hover: 3.5px 3.5px 0px var(--shadow-ink);
+    --shadow-btn: 2px 2px 0px var(--shadow-ink);
 
     --font-system: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
     --font-spec: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -44,7 +55,6 @@
     color-scheme: light;
   }
 
-  /* Late-Night Dev Shift (Dark Theme Option) */
   [data-theme="dark"] {
     --canvas-bg: #12131C;
     --surface-panel: #1A1C29;
@@ -53,23 +63,40 @@
 
     --comic-ink: #F4F5FB;
     --comic-border: #32354A;
+    --shadow-ink: #090A10;
 
     --ink-primary: #F4F5FB;
     --ink-muted: #A3A7BE;
-    --ink-subtle: #737894;
+    --ink-subtle: #8C91AB;
     --ink-inverse: #12131C;
 
+    --ink-on-sun: #14151F;
+    --ink-on-mint: #0F172A;
+    --ink-on-coral: #FFFFFF;
+
     --brand-coral: #FF5E7E;
-    --brand-coral-text: #FF5E7E;
+    --brand-coral-text: #FF7893;
     --brand-mint: #45C99F;
-    --brand-mint-text: #45C99F;
+    --brand-mint-text: #5ED8B1;
     --brand-sun: #FFD066;
     --brand-sky: #64B5F6;
 
-    --shadow-comic: 2.5px 2.5px 0px #090A10;
-    --shadow-comic-lg: 4px 4px 0px #090A10;
-    --shadow-comic-hover: 3.5px 3.5px 0px #090A10;
-    --shadow-btn: 2px 2px 0px #090A10;
+    --status-success-bg: #052E22;
+    --status-success-text: #A7F3D0;
+    --status-success-border: #34D399;
+
+    --status-warn-bg: #312008;
+    --status-warn-text: #FDE68A;
+    --status-warn-border: #FBBF24;
+
+    --status-error-bg: #360E14;
+    --status-error-text: #FECACA;
+    --status-error-border: #F87171;
+
+    --shadow-comic: 2.5px 2.5px 0px var(--shadow-ink);
+    --shadow-comic-lg: 4px 4px 0px var(--shadow-ink);
+    --shadow-comic-hover: 3.5px 3.5px 0px var(--shadow-ink);
+    --shadow-btn: 2px 2px 0px var(--shadow-ink);
 
     color-scheme: dark;
   }
@@ -77,6 +104,7 @@
   html {
     background-color: var(--canvas-bg);
     color: var(--ink-primary);
+    overflow-x: clip;
     scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -84,8 +112,8 @@
 
   body {
     margin: 0;
-    min-height: 100svh;
-    overflow-x: hidden;
+    min-height: 100dvh;
+    overflow-x: clip;
     background-color: var(--canvas-bg);
     color: var(--ink-primary);
     font-family: var(--font-system);
@@ -94,7 +122,6 @@
     position: relative;
   }
 
-  /* Subtle Comic Halftone Grid Texture */
   body::before {
     content: '';
     position: fixed;
@@ -103,13 +130,17 @@
     height: 100%;
     pointer-events: none;
     z-index: 1;
-    opacity: 0.35;
+    opacity: 0.32;
     background-image: radial-gradient(var(--comic-border) 0.65px, transparent 0.65px);
     background-size: 24px 24px;
   }
 
   h1, h2, h3, h4, p, blockquote, figure {
     margin: 0;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   a {
@@ -119,6 +150,8 @@
 
   a:focus-visible,
   button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
   [tabindex]:focus-visible {
     outline: 2px solid var(--brand-coral);
     outline-offset: 3px;
@@ -127,7 +160,7 @@
 
   ::selection {
     background: var(--brand-coral);
-    color: #FFFFFF;
+    color: var(--ink-on-coral);
   }
 
   img {
@@ -137,53 +170,52 @@
 }
 
 @layer components {
-  /* Containers */
   .section-container {
     max-width: 1220px;
     margin: 0 auto;
-    padding: clamp(60px, 7vw, 96px) clamp(20px, 5vw, 40px);
+    padding: clamp(56px, 6.5vw, 92px) clamp(20px, 5vw, 40px);
     position: relative;
     z-index: 2;
   }
 
-  /* Display Typography */
   .display-hero {
     font-family: var(--font-system);
-    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-size: clamp(2.4rem, 5.8vw, 5rem);
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: -0.04em;
     color: var(--ink-primary);
+    text-wrap: balance;
   }
 
   .display-section {
     font-family: var(--font-system);
-    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-size: clamp(1.85rem, 3.8vw, 3.1rem);
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.03em;
     color: var(--ink-primary);
+    text-wrap: balance;
   }
 
-  /* Comic Title with Semicolon Accent */
   .comic-title {
     font-weight: 900;
     letter-spacing: -0.04em;
     text-transform: uppercase;
   }
+
   .comic-semicolon {
     color: var(--brand-coral);
     display: inline-block;
   }
 
-  /* Buttons with Solid Comic Shadows */
   .btn-comic-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     background: var(--brand-coral);
-    color: #FFFFFF;
+    color: var(--ink-on-coral);
     font-weight: 700;
     font-size: 14px;
     padding: 10px 22px;
@@ -193,14 +225,18 @@
     cursor: pointer;
     transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
-  .btn-comic-primary:hover {
+  .btn-comic-primary:hover:not(:disabled) {
     transform: translate(-1.5px, -1.5px);
-    box-shadow: 3.5px 3.5px 0px var(--comic-border);
+    box-shadow: 3.5px 3.5px 0px var(--shadow-ink);
     background: color-mix(in oklch, var(--brand-coral) 90%, black);
   }
-  .btn-comic-primary:active {
+  .btn-comic-primary:active:not(:disabled) {
     transform: translate(1.5px, 1.5px);
-    box-shadow: 0px 0px 0px var(--comic-border);
+    box-shadow: 0px 0px 0px var(--shadow-ink);
+  }
+  .btn-comic-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
   }
 
   .btn-comic-secondary {
@@ -221,45 +257,34 @@
   }
   .btn-comic-secondary:hover {
     transform: translate(-1.5px, -1.5px);
-    box-shadow: 3.5px 3.5px 0px var(--comic-border);
+    box-shadow: 3.5px 3.5px 0px var(--shadow-ink);
     background: var(--surface-subtle);
   }
   .btn-comic-secondary:active {
     transform: translate(1.5px, 1.5px);
-    box-shadow: 0px 0px 0px var(--comic-border);
+    box-shadow: 0px 0px 0px var(--shadow-ink);
   }
 
-  /* Comic Panels (Cards) */
+  /* Static surface panel (no deceptive hover lift) */
   .comic-panel {
+    background: var(--surface-panel);
+    border: 1.5px solid var(--comic-border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-comic);
+  }
+
+  /* Interactive clickable panel */
+  .comic-panel-interactive {
     background: var(--surface-panel);
     border: 1.5px solid var(--comic-border);
     border-radius: 20px;
     box-shadow: var(--shadow-comic);
     transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease;
   }
-  .comic-panel:hover {
+  .comic-panel-interactive:hover {
     transform: translate(-1.5px, -1.5px);
     box-shadow: var(--shadow-comic-hover);
-  }
-
-  /* Comic Episode Pill Badges */
-  .comic-chapter-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-spec);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 8px;
-    border: 1.5px solid var(--comic-border);
-    box-shadow: 2px 2px 0px var(--comic-border);
-  }
-  .comic-chapter-badge svg {
-    color: currentColor;
-    flex-shrink: 0;
+    border-color: var(--brand-coral);
   }
 
   .comic-tag {
@@ -273,10 +298,10 @@
     border: 1px solid var(--comic-border);
     background: var(--surface-subtle);
     color: var(--ink-primary);
-    box-shadow: 1px 1px 0px var(--comic-border);
+    box-shadow: 1px 1px 0px var(--shadow-ink);
   }
 
-  /* Speech Bubble (Modern Webtoon Conversation Box) */
+  /* Speech Bubble */
   .speech-bubble {
     position: relative;
     background: var(--surface-panel);
@@ -309,7 +334,7 @@
     z-index: 1;
   }
 
-  /* Navigation Header */
+  /* Navigation Header & GPU Progress Bar */
   .top-nav {
     position: sticky;
     top: 0;
@@ -317,11 +342,26 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px clamp(16px, 5vw, 36px);
-    background: color-mix(in oklch, var(--canvas-bg) 90%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    padding: 12px clamp(16px, 5vw, 36px);
+    background: var(--canvas-bg);
     border-bottom: 1.5px solid var(--comic-border);
+    transition: padding 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  .top-nav[data-scrolled="true"] {
+    box-shadow: 0 4px 16px -8px color-mix(in srgb, var(--shadow-ink) 28%, transparent);
+  }
+
+  .scroll-progress-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1.5px;
+    height: 2.5px;
+    background: var(--brand-coral);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+    pointer-events: none;
   }
 
   .nav-link {
@@ -331,8 +371,92 @@
     transition: color 150ms ease;
     cursor: pointer;
     position: relative;
+    padding: 6px 2px;
   }
-  .nav-link:hover, .nav-link.is-active {
+  .nav-link:hover,
+  .nav-link.is-active {
     color: var(--brand-coral-text);
+  }
+
+  /* Scroll-drawn structural accents */
+  .skill-divider {
+    height: 1.5px;
+    background: color-mix(in srgb, var(--comic-border) 25%, transparent);
+    transform-origin: left center;
+  }
+
+  .timeline-spine-track {
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 7px;
+    width: 2px;
+    background: color-mix(in srgb, var(--comic-border) 22%, transparent);
+  }
+
+  .timeline-spine-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--brand-coral);
+    transform-origin: top center;
+    transform: scaleY(0);
+    will-change: transform;
+  }
+
+  /* FlyRank Verified Credential Badge (theme-aware) */
+  .flyrank-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    max-width: 100%;
+    border-radius: 16px;
+    background: var(--canvas-bg);
+    border: 1.5px solid var(--comic-border);
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .flyrank-badge:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--shadow-ink);
+    border-color: var(--brand-mint);
+  }
+  .flyrank-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 9999px;
+    background: var(--status-success-bg);
+    border: 1px solid var(--status-success-border);
+    color: var(--status-success-text);
+    font-size: 12px;
+    font-weight: 700;
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  .comic-panel-interactive:hover,
+  .btn-comic-primary:hover:not(:disabled),
+  .btn-comic-secondary:hover,
+  .flyrank-badge:hover {
+    transform: none;
+  }
+
+  .timeline-spine-fill {
+    transform: scaleY(1) !important;
+  }
+
+  .skill-divider {
+    transform: scaleX(1) !important;
   }
 }

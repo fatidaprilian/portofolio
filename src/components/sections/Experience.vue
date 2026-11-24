@@ -1,140 +1,226 @@
 <script setup>
-import { GraduationCap, Award, Briefcase, ExternalLink } from 'lucide-vue-next'
+import { onMounted, onUnmounted, ref } from 'vue'
+import { GraduationCap, Award, ExternalLink } from 'lucide-vue-next'
+import gsap from 'gsap'
+import ScrollTrigger from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 defineProps({
   c: { type: Object, required: true },
   profile: { type: Object, required: true }
 })
+
+const sectionRef = ref(null)
+let mm = null
+
+onMounted(() => {
+  if (!sectionRef.value) return
+  mm = gsap.matchMedia()
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const root = sectionRef.value
+    if (!root) return
+
+    const listEl = root.querySelector('[data-timeline-list]')
+    const spineFill = root.querySelector('[data-timeline-fill]')
+    const items = root.querySelectorAll('[data-timeline-item]')
+
+    if (listEl && spineFill) {
+      gsap.fromTo(
+        spineFill,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: listEl,
+            start: 'top 65%',
+            end: 'bottom 55%',
+            scrub: 0.4
+          }
+        }
+      )
+    }
+
+    items.forEach((item) => {
+      const node = item.querySelector('[data-timeline-node]')
+      const cardBody = item.querySelector('[data-timeline-content]')
+
+      if (cardBody) {
+        gsap.from(cardBody, {
+          y: 20,
+          opacity: 0,
+          duration: 0.5,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 84%',
+            once: true
+          }
+        })
+      }
+
+      if (node) {
+        ScrollTrigger.create({
+          trigger: item,
+          start: 'top 62%',
+          onEnter: () => {
+            node.setAttribute('data-active', 'true')
+          },
+          onLeaveBack: () => {
+            node.setAttribute('data-active', 'false')
+          }
+        })
+      }
+    })
+  })
+})
+
+onUnmounted(() => {
+  if (mm) {
+    mm.revert()
+    mm = null
+  }
+})
 </script>
 
 <template>
-  <section id="experience" class="section-container" aria-labelledby="experience-heading">
-    <!-- Work Experience Section -->
-    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-[var(--comic-border)]/20 pb-6">
-      <div>
-        <span class="comic-chapter-badge bg-[var(--brand-mint)] text-slate-950 mb-4">
-          <Briefcase class="w-3.5 h-3.5 text-slate-950" />
-          {{ c.experienceMeta }}
-        </span>
-        <h2 id="experience-heading" class="display-section">{{ c.experienceTitle }}</h2>
-      </div>
+  <section id="experience" ref="sectionRef" class="section-container" aria-labelledby="experience-heading">
+    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-[var(--comic-border)]/25 pb-6">
+      <h2 id="experience-heading" class="display-section">{{ c.experienceTitle }}</h2>
     </div>
 
-    <!-- Career Timeline Items as Comic Panels -->
-    <div class="flex flex-col gap-5 mb-16" role="list">
-      <div
+    <!-- Connected Vertical Timeline -->
+    <ol data-timeline-list class="relative pl-8 sm:pl-10 space-y-10 mb-16">
+      <div class="timeline-spine-track" aria-hidden="true">
+        <div data-timeline-fill class="timeline-spine-fill" />
+      </div>
+
+      <li
         v-for="item in profile.timelineItems"
         :key="`${item.period}-${item.title}`"
-        class="comic-panel p-5 sm:p-7 flex flex-col md:flex-row md:items-start justify-between bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] gap-4 sm:gap-6"
-        role="listitem"
+        data-timeline-item
+        class="relative pb-8 border-b border-[var(--comic-border)]/20 last:border-b-0 last:pb-0"
       >
-        <div class="flex flex-col gap-2 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-3">
-            <h3 class="text-xl sm:text-2xl font-black text-[var(--ink-primary)] tracking-tight">{{ item.title }}</h3>
-            <a
-              v-if="item.url && item.impact"
-              :href="item.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-slate-950 bg-[var(--brand-mint)] hover:bg-[var(--brand-sun)] border border-[var(--comic-border)] px-2.5 py-0.5 rounded shadow-[1px_1px_0px_var(--comic-border)] transition-colors"
-              :aria-label="`Verify ${item.title}`"
-            >
-              <span>{{ item.impact }}</span>
-              <ExternalLink class="w-3 h-3" />
-            </a>
-            <span v-else-if="item.impact" class="font-mono text-[11px] font-bold text-slate-950 bg-[var(--brand-mint)] border border-[var(--comic-border)] px-2.5 py-0.5 rounded shadow-[1px_1px_0px_var(--comic-border)]">
-              {{ item.impact }}
-            </span>
-          </div>
-          
-          <span class="font-bold text-[var(--brand-coral)] text-sm sm:text-base">{{ item.role }}</span>
-          <p class="text-[var(--ink-muted)] mt-1 text-xs sm:text-sm leading-relaxed">{{ item.description }}</p>
+        <span
+          data-timeline-node
+          data-active="false"
+          aria-hidden="true"
+          class="absolute -left-8 sm:-left-10 top-1.5 w-4 h-4 rounded-full border-2 border-[var(--comic-border)] bg-[var(--surface-panel)] data-[active=true]:bg-[var(--brand-coral)] data-[active=true]:scale-110 transition-[transform,background-color] duration-200"
+        />
 
-          <!-- Technology Badges -->
-          <div v-if="item.technologies?.length" class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-[var(--comic-border)]/15">
-            <span
-              v-for="tech in item.technologies"
-              :key="tech"
-              class="comic-tag text-[10px] sm:text-[11px]"
-            >
-              {{ tech }}
+        <div data-timeline-content class="flex flex-col md:flex-row md:items-start justify-between gap-4 sm:gap-6">
+          <div class="flex flex-col gap-2 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="text-xl sm:text-2xl font-black text-[var(--ink-primary)] tracking-tight">{{ item.title }}</h3>
+              <a
+                v-if="item.url && item.impact"
+                :href="item.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--ink-on-mint)] bg-[var(--brand-mint)] hover:bg-[var(--brand-sun)] border border-[var(--comic-border)] px-2.5 py-0.5 rounded shadow-[1px_1px_0px_var(--shadow-ink)] transition-colors"
+                :aria-label="`${c.verifyRoleAria} ${item.title}`"
+              >
+                <span>{{ item.impact }}</span>
+                <ExternalLink class="w-3 h-3" aria-hidden="true" />
+              </a>
+              <span
+                v-else-if="item.impact"
+                class="font-mono text-[11px] font-bold text-[var(--ink-on-mint)] bg-[var(--brand-mint)] border border-[var(--comic-border)] px-2.5 py-0.5 rounded shadow-[1px_1px_0px_var(--shadow-ink)]"
+              >
+                {{ item.impact }}
+              </span>
+            </div>
+
+            <span class="font-bold text-[var(--brand-coral-text)] text-sm sm:text-base">{{ item.role }}</span>
+            <p class="text-[var(--ink-muted)] mt-1 text-xs sm:text-sm leading-relaxed">{{ item.description }}</p>
+
+            <div v-if="item.technologies?.length" class="flex flex-wrap gap-1.5 mt-3">
+              <span
+                v-for="tech in item.technologies"
+                :key="tech"
+                class="comic-tag text-[10px] sm:text-[11px]"
+              >
+                {{ tech }}
+              </span>
+            </div>
+          </div>
+
+          <div class="self-start shrink-0 order-first md:order-last">
+            <span class="inline-block font-mono text-xs font-bold text-[var(--ink-on-sun)] bg-[var(--brand-sun)] border border-[var(--comic-border)] px-3 py-1.5 rounded-lg shadow-[1px_1px_0px_var(--shadow-ink)]">
+              {{ item.period }}
             </span>
           </div>
         </div>
-        
-        <div class="self-start shrink-0 order-first md:order-last">
-          <span class="font-mono text-xs font-bold text-slate-950 bg-[var(--brand-sun)] border border-[var(--comic-border)] px-3 py-1.5 rounded-lg shadow-[1px_1px_0px_var(--comic-border)]">
-            {{ item.period }}
-          </span>
-        </div>
-      </div>
-    </div>
+      </li>
+    </ol>
 
-    <!-- Education & Certifications Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-6 border-t border-[var(--comic-border)]/20">
-      
-      <!-- Academic Education -->
-      <div v-if="profile.educationItems?.length" class="flex flex-col gap-6">
+    <!-- Education & Certifications Ledger -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 pt-8 border-t border-[var(--comic-border)]/25">
+      <div v-if="profile.educationItems?.length" class="flex flex-col gap-4">
         <div class="flex items-center gap-2">
-          <GraduationCap class="w-5 h-5 text-[var(--brand-coral)]" />
-          <h3 class="text-2xl font-black text-[var(--ink-primary)] tracking-tight">
-            {{ c.educationTitle || profile.educationLabel || 'Pendidikan Formal' }}
+          <GraduationCap class="w-5 h-5 text-[var(--brand-coral)]" aria-hidden="true" />
+          <h3 class="text-xl sm:text-2xl font-black text-[var(--ink-primary)] tracking-tight">
+            {{ c.educationTitle || profile.educationLabel }}
           </h3>
         </div>
 
-        <div class="flex flex-col gap-4">
-          <div
+        <ul class="border-y border-[var(--comic-border)] divide-y divide-[var(--comic-border)]/20">
+          <li
             v-for="edu in profile.educationItems"
             :key="edu.institution"
-            class="comic-panel p-5 sm:p-6 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] flex flex-col gap-2.5"
+            class="py-4 flex flex-col gap-2"
           >
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4">
               <h4 class="text-base sm:text-lg font-black text-[var(--ink-primary)] leading-snug">{{ edu.institution }}</h4>
-              <span class="font-mono text-xs font-bold text-[var(--ink-muted)] bg-[var(--surface-subtle)] border border-[var(--comic-border)] px-2.5 py-0.5 rounded shrink-0 self-start">{{ edu.period }}</span>
+              <span class="font-mono text-xs font-bold text-[var(--ink-muted)] bg-[var(--surface-subtle)] border border-[var(--comic-border)] px-2.5 py-0.5 rounded shrink-0 self-start">
+                {{ edu.period }}
+              </span>
             </div>
             <p class="text-[var(--brand-mint-text)] text-xs sm:text-sm font-bold">{{ edu.degree }}</p>
-            <p v-if="edu.details" class="text-[var(--ink-muted)] text-xs leading-relaxed mt-1">{{ edu.details }}</p>
-          </div>
-        </div>
+            <p v-if="edu.details" class="text-[var(--ink-muted)] text-xs leading-relaxed">{{ edu.details }}</p>
+          </li>
+        </ul>
       </div>
 
-      <!-- Certifications Section -->
-      <div v-if="profile.certificationsItems?.length" class="flex flex-col gap-6">
+      <div v-if="profile.certificationsItems?.length" class="flex flex-col gap-4">
         <div class="flex items-center gap-2">
-          <Award class="w-5 h-5 text-[var(--brand-sun)]" />
-          <h3 class="text-2xl font-black text-[var(--ink-primary)] tracking-tight">
-            {{ c.certificationsTitle || profile.certificationsLabel || 'Sertifikasi & Lisensi' }}
+          <Award class="w-5 h-5 text-[var(--brand-sun)]" aria-hidden="true" />
+          <h3 class="text-xl sm:text-2xl font-black text-[var(--ink-primary)] tracking-tight">
+            {{ c.certificationsTitle || profile.certificationsLabel }}
           </h3>
         </div>
 
-        <div class="flex flex-col gap-4">
-          <div
+        <ul class="border-y border-[var(--comic-border)] divide-y divide-[var(--comic-border)]/20">
+          <li
             v-for="cert in profile.certificationsItems"
             :key="cert.title"
-            class="comic-panel p-5 sm:p-6 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] flex flex-col gap-2.5"
+            class="py-4 flex flex-col gap-2"
           >
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4">
               <h4 class="text-base sm:text-lg font-black text-[var(--ink-primary)] leading-snug">{{ cert.title }}</h4>
-              <span class="font-mono text-xs font-bold text-[var(--ink-muted)] bg-[var(--surface-subtle)] border border-[var(--comic-border)] px-2.5 py-0.5 rounded shrink-0 self-start">{{ cert.period }}</span>
+              <span class="font-mono text-xs font-bold text-[var(--ink-muted)] bg-[var(--surface-subtle)] border border-[var(--comic-border)] px-2.5 py-0.5 rounded shrink-0 self-start">
+                {{ cert.period }}
+              </span>
             </div>
             <p class="text-[var(--ink-muted)] text-xs sm:text-sm font-medium">{{ cert.issuer }}</p>
-            <div class="flex flex-wrap items-center justify-between gap-2 mt-1 pt-2 border-t border-[var(--comic-border)]/15">
-              <span class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">{{ cert.status }}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="font-mono text-xs font-bold text-[var(--brand-mint-text)]">{{ cert.status }}</span>
               <a
                 v-if="cert.url"
                 :href="cert.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 font-mono text-xs font-bold text-[var(--brand-mint)] hover:underline"
+                class="inline-flex items-center gap-1 font-mono text-xs font-bold text-[var(--brand-coral-text)] hover:underline"
               >
-                <span>{{ c.verifyCredentialLabel || 'Verifikasi Kredensial' }}</span>
-                <ExternalLink class="w-3.5 h-3.5" />
+                <span>{{ c.verifyCredentialLabel }}</span>
+                <ExternalLink class="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
-
     </div>
   </section>
 </template>

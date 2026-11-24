@@ -1,18 +1,27 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import { Mail, Github, Linkedin, Copy, Check, Clock, Video, ArrowUpRight, Send, MessageCircle } from 'lucide-vue-next'
+import { Mail, Github, Linkedin, Copy, Check, Clock, Video, ArrowUpRight, Send } from 'lucide-vue-next'
+import gsap from 'gsap'
+import ScrollTrigger from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const props = defineProps({
   c: { type: Object, required: true },
   profile: { type: Object, required: true }
 })
 
+const sectionRef = ref(null)
 const formState = ref({ name: '', email: '', message: '' })
-const formStatus = ref(null) // 'sending' | 'success' | 'error'
+const fieldErrors = ref({ name: '', email: '', message: '' })
+const formStatus = ref(null) // 'sending' | 'success' | 'mailto' | 'error'
 const emailCopied = ref(false)
 const currentTimeJakarta = ref('')
 
 let clockTimer = null
+let copyTimer = null
+let statusTimer = null
+let mm = null
 
 const updateJakartaTime = () => {
   try {
@@ -30,256 +39,343 @@ const updateJakartaTime = () => {
 }
 
 const copyEmailToClipboard = async () => {
+  const email = props.profile?.contactActions?.emailValue
+  if (!email) return
   try {
-    await navigator.clipboard.writeText('faridaprilian214@gmail.com')
+    await navigator.clipboard.writeText(email)
     emailCopied.value = true
-    setTimeout(() => {
+    if (copyTimer) clearTimeout(copyTimer)
+    copyTimer = window.setTimeout(() => {
       emailCopied.value = false
     }, 2500)
   } catch (_) {}
 }
 
-const handleFormSubmit = async () => {
-  if (!formState.value.name || !formState.value.email || !formState.value.message) {
-    formStatus.value = 'error'
-    return
-  }
-  
-  formStatus.value = 'sending'
-  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+const validateForm = () => {
+  const nextErrors = { name: '', email: '', message: '' }
+  const name = formState.value.name.trim()
+  const email = formState.value.email.trim()
+  const message = formState.value.message.trim()
 
-  if (accessKey && accessKey.trim() !== '') {
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: accessKey,
-          name: formState.value.name,
-          email: formState.value.email,
-          message: formState.value.message,
-          subject: `Portfolio Contact from ${formState.value.name}`
-        })
-      })
-      const result = await response.json()
-      if (result.success) {
-        formStatus.value = 'success'
-        formState.value = { name: '', email: '', message: '' }
-      } else {
-        fallbackToMailto()
-      }
-    } catch (_) {
-      fallbackToMailto()
-    }
-  } else {
-    fallbackToMailto()
-  }
+  if (!name) nextErrors.name = props.c.contactFieldRequired
+  if (!email) nextErrors.email = props.c.contactFieldRequired
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = props.c.contactEmailInvalid
+  if (!message) nextErrors.message = props.c.contactFieldRequired
 
-  setTimeout(() => {
+  fieldErrors.value = nextErrors
+  return !nextErrors.name && !nextErrors.email && !nextErrors.message
+}
+
+const scheduleStatusClear = () => {
+  if (statusTimer) clearTimeout(statusTimer)
+  statusTimer = window.setTimeout(() => {
     formStatus.value = null
   }, 5000)
 }
 
 const fallbackToMailto = () => {
-  const subject = encodeURIComponent(`Inquiry from ${formState.value.name}`)
-  const body = encodeURIComponent(`Name: ${formState.value.name}\nEmail: ${formState.value.email}\n\nMessage:\n${formState.value.message}`)
-  window.location.href = `mailto:faridaprilian214@gmail.com?subject=${subject}&body=${body}`
+  const email = props.profile?.contactActions?.emailValue || ''
+  const subject = encodeURIComponent(`Inquiry from ${formState.value.name.trim()}`)
+  const body = encodeURIComponent(
+    `Name: ${formState.value.name.trim()}\nEmail: ${formState.value.email.trim()}\n\nMessage:\n${formState.value.message.trim()}`
+  )
+  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
   formStatus.value = 'mailto'
-  formState.value = { name: '', email: '', message: '' }
+}
+
+const handleFormSubmit = async () => {
+  if (!validateForm()) {
+    formStatus.value = 'error'
+    return
+  }
+
+  formStatus.value = 'sending'
+  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+
+  if (accessKey && accessKey.trim() !== '') {
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 10000)
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formState.value.name.trim(),
+          email: formState.value.email.trim(),
+          message: formState.value.message.trim(),
+          subject: `Portfolio Contact from ${formState.value.name.trim()}`
+        })
+      })
+
+      if (!response.ok) {
+        formStatus.value = 'error'
+        scheduleStatusClear()
+        return
+      }
+
+      const result = await response.json()
+      if (result.success) {
+        formStatus.value = 'success'
+        formState.value = { name: '', email: '', message: '' }
+        fieldErrors.value = { name: '', email: '', message: '' }
+      } else {
+        formStatus.value = 'error'
+      }
+    } catch (_) {
+      formStatus.value = 'error'
+    } finally {
+      clearTimeout(timeoutId)
+    }
+  } else {
+    fallbackToMailto()
+  }
+
+  scheduleStatusClear()
 }
 
 onMounted(() => {
   updateJakartaTime()
-  clockTimer = setInterval(updateJakartaTime, 1000)
+  clockTimer = window.setInterval(updateJakartaTime, 1000)
+
+  if (sectionRef.value) {
+    mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const blocks = sectionRef.value.querySelectorAll('[data-contact-reveal]')
+      if (blocks.length) {
+        gsap.from(blocks, {
+          y: 16,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.1,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: sectionRef.value,
+            start: 'top 80%',
+            once: true
+          }
+        })
+      }
+    })
+  }
 })
 
 onUnmounted(() => {
   if (clockTimer) clearInterval(clockTimer)
+  if (copyTimer) clearTimeout(copyTimer)
+  if (statusTimer) clearTimeout(statusTimer)
+  if (mm) {
+    mm.revert()
+    mm = null
+  }
 })
 </script>
 
 <template>
-  <section id="contact" class="section-container" aria-labelledby="contact-heading">
+  <section id="contact" ref="sectionRef" class="section-container" aria-labelledby="contact-heading">
     <div class="mb-10">
-      <span class="comic-chapter-badge bg-[var(--brand-coral)] text-white mb-4">
-        <MessageCircle class="w-3.5 h-3.5" />
-        {{ c.contactMeta }}
-      </span>
       <h2 id="contact-heading" class="display-section">{{ c.contactTitle }}</h2>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-      <!-- Left Column: Friendly Pitch & Channels -->
-      <div class="lg:col-span-6 flex flex-col gap-6">
-        
+      <div data-contact-reveal class="lg:col-span-6 flex flex-col gap-6">
         <div class="text-3xl sm:text-4xl md:text-5xl font-black text-[var(--ink-primary)] tracking-tight leading-tight">
-          <span>{{ c.contactHeading1 || 'Mari Mulai Diskusi' }}</span><br />
-          <span class="text-[var(--brand-coral)]">{{ c.contactHeading2 || 'Untuk Proyek Anda;' }}</span>
+          <span>{{ c.contactHeading1 }}</span><br />
+          <span class="text-[var(--brand-coral-text)]">{{ c.contactHeading2 }}</span>
         </div>
 
         <p class="text-base sm:text-lg text-[var(--ink-muted)] leading-relaxed max-w-lg">
           {{ c.contactBody }}
         </p>
-        
-        <!-- Live Jakarta Timezone Capsule Widget -->
-        <div class="comic-panel p-4 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] flex items-center justify-between max-w-md shadow-comic">
+
+        <!-- Single Timezone Status Line -->
+        <div class="flex items-center justify-between max-w-md py-3 px-4 rounded-xl bg-[var(--surface-subtle)] border border-[var(--comic-border)]">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-[var(--surface-subtle)] border border-[var(--comic-border)] flex items-center justify-center text-[var(--brand-coral)] shrink-0">
-              <Clock class="w-4 h-4" />
-            </div>
+            <Clock class="w-4 h-4 text-[var(--brand-coral)] shrink-0" aria-hidden="true" />
             <div class="flex flex-col">
-              <span class="text-xs font-bold text-[var(--ink-muted)]">
-                {{ c.contactLocation || 'Jakarta, Indonesia (WIB / UTC+7)' }}
-              </span>
-              <span class="font-mono text-sm font-bold text-[var(--ink-primary)]">
-                {{ currentTimeJakarta }} WIB
-              </span>
+              <span class="text-xs font-bold text-[var(--ink-muted)]">{{ c.contactLocation }}</span>
+              <span class="font-mono text-sm font-bold text-[var(--ink-primary)]">{{ currentTimeJakarta }} WIB</span>
             </div>
           </div>
-          <span class="font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-500 px-2 py-0.5 rounded-full">
-            Online
+          <span
+            class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border"
+            style="background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border);"
+          >
+            {{ c.contactStatusOnline }}
           </span>
         </div>
 
-        <!-- Direct Contact Links -->
-        <div class="flex flex-col gap-3 max-w-md">
-          <!-- Copy Email Action -->
-          <div class="comic-panel p-3 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] flex items-center justify-between">
-            <a :href="`mailto:${profile.contactActions.emailValue}`" class="flex items-center gap-3 text-[var(--ink-primary)] hover:text-[var(--brand-coral)] font-bold text-sm transition-colors truncate">
-              <div class="w-8 h-8 rounded-lg bg-[var(--surface-subtle)] border border-[var(--comic-border)] flex items-center justify-center shrink-0">
-                <Mail class="w-4 h-4 text-[var(--brand-coral)]" />
-              </div>
+        <!-- Consolidated Contact Channels List -->
+        <ul class="max-w-md border-y border-[var(--comic-border)] divide-y divide-[var(--comic-border)]/20">
+          <li class="py-3.5 flex items-center justify-between gap-2">
+            <a
+              :href="`mailto:${profile.contactActions.emailValue}`"
+              class="flex items-center gap-3 text-[var(--ink-primary)] hover:text-[var(--brand-coral-text)] font-bold text-sm transition-colors truncate min-h-[44px]"
+            >
+              <Mail class="w-4 h-4 text-[var(--brand-coral)] shrink-0" aria-hidden="true" />
               <span class="truncate">{{ profile.contactActions.emailValue }}</span>
             </a>
             <button
               type="button"
-              class="p-2 rounded-lg text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--comic-border)] transition-colors text-xs font-mono font-bold flex items-center gap-1.5 shrink-0 ml-2"
+              class="min-h-[38px] px-3 py-1.5 rounded-lg text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--comic-border)] transition-colors text-xs font-mono font-bold flex items-center gap-1.5 shrink-0"
               @click="copyEmailToClipboard"
-              :aria-label="c.contactCopyEmailAction || 'Copy Email'"
+              :aria-label="c.contactCopyEmailAction"
             >
-              <Check v-if="emailCopied" class="w-3.5 h-3.5 text-emerald-600" />
-              <Copy v-else class="w-3.5 h-3.5" />
-              <span>
-                {{ emailCopied ? (c.contactEmailCopied || 'Copied!') : (c.contactCopyEmailAction || 'Copy') }}
-              </span>
+              <Check v-if="emailCopied" class="w-3.5 h-3.5 text-[var(--brand-mint-text)]" aria-hidden="true" />
+              <Copy v-else class="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{{ emailCopied ? c.contactEmailCopied : c.contactCopyEmailAction }}</span>
             </button>
-          </div>
+          </li>
 
-          <!-- Google Meet / Video Call -->
-          <a
-            :href="profile.contactActions.meetingUrl || 'https://calendar.app.google/yND5q1Mz91fp9CP8A'"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="comic-panel p-3 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] hover:border-[var(--brand-coral)] flex items-center justify-between transition-all"
-          >
-            <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg bg-[var(--surface-subtle)] border border-[var(--comic-border)] flex items-center justify-center shrink-0 text-emerald-600">
-                <Video class="w-4 h-4" />
+          <li>
+            <a
+              :href="profile.contactActions.meetingUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
+            >
+              <div class="flex items-center gap-3">
+                <Video class="w-4 h-4 text-[var(--brand-mint-text)] shrink-0" aria-hidden="true" />
+                <div class="flex flex-col">
+                  <span class="font-bold text-sm text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">{{ profile.contactActions.meetingLabel }}</span>
+                  <span class="text-xs text-[var(--ink-muted)]">{{ c.contactMeetingSub }}</span>
+                </div>
               </div>
-              <div class="flex flex-col">
-                <span class="font-bold text-sm text-[var(--ink-primary)]">{{ profile.contactActions.meetingLabel || 'Jadwalkan Panggilan (Google Meet)' }}</span>
-                <span class="text-xs text-[var(--ink-muted)]">{{ c.contactMeetingSub || '30 menit diskusi teknis' }}</span>
-              </div>
-            </div>
-            <ArrowUpRight class="w-4 h-4 text-[var(--ink-muted)] shrink-0" />
-          </a>
+              <ArrowUpRight class="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
+            </a>
+          </li>
 
-          <!-- GitHub Profile -->
-          <a
-            :href="`https://${profile.contactActions.githubValue || 'github.com/fatidaprilian'}`"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="comic-panel p-3 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] hover:border-[var(--brand-coral)] flex items-center justify-between transition-all"
-          >
-            <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg bg-[var(--surface-subtle)] border border-[var(--comic-border)] flex items-center justify-center shrink-0 text-[var(--ink-primary)]">
-                <Github class="w-4 h-4" />
+          <li>
+            <a
+              :href="`https://${profile.contactActions.githubValue}`"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
+            >
+              <div class="flex items-center gap-3">
+                <Github class="w-4 h-4 text-[var(--ink-primary)] shrink-0" aria-hidden="true" />
+                <span class="font-bold text-sm text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">{{ c.contactGithubLabel }}</span>
               </div>
-              <span class="font-bold text-sm text-[var(--ink-primary)]">GitHub Profile (@fatidaprilian)</span>
-            </div>
-            <ArrowUpRight class="w-4 h-4 text-[var(--ink-muted)] shrink-0" />
-          </a>
+              <ArrowUpRight class="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
+            </a>
+          </li>
 
-          <!-- LinkedIn -->
-          <a
-            href="https://linkedin.com/in/farid-aprilian"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="comic-panel p-3 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] hover:border-[var(--brand-coral)] flex items-center justify-between transition-all"
-          >
-            <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg bg-[var(--surface-subtle)] border border-[var(--comic-border)] flex items-center justify-center shrink-0 text-sky-600">
-                <Linkedin class="w-4 h-4" />
+          <li>
+            <a
+              :href="`https://${profile.contactActions.linkedinValue}`"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
+            >
+              <div class="flex items-center gap-3">
+                <Linkedin class="w-4 h-4 text-[var(--brand-sky)] shrink-0" aria-hidden="true" />
+                <span class="font-bold text-sm text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">{{ c.contactLinkedinLabel }}</span>
               </div>
-              <span class="font-bold text-sm text-[var(--ink-primary)]">LinkedIn Profile (farid-aprilian)</span>
-            </div>
-            <ArrowUpRight class="w-4 h-4 text-[var(--ink-muted)] shrink-0" />
-          </a>
-        </div>
+              <ArrowUpRight class="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
       </div>
 
-      <!-- Right Column: Clean Form -->
-      <div class="lg:col-span-6 w-full">
-        <form class="comic-panel p-6 sm:p-8 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] shadow-comic flex flex-col gap-4" @submit.prevent="handleFormSubmit">
-          <div class="border-b border-[var(--comic-border)]/20 pb-3 flex items-center justify-between">
-            <h3 class="font-black text-sm text-[var(--ink-primary)]">
-              {{ c.formTitle || 'Kirim Pesan Langsung' }}
+      <!-- Isolated Contact Form Surface -->
+      <div data-contact-reveal class="lg:col-span-6 w-full">
+        <form
+          class="comic-panel p-6 sm:p-8 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] shadow-comic flex flex-col gap-4"
+          novalidate
+          @submit.prevent="handleFormSubmit"
+        >
+          <div class="border-b border-[var(--comic-border)]/20 pb-3">
+            <h3 class="font-black text-base text-[var(--ink-primary)]">
+              {{ c.formTitle }}
             </h3>
-            <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[var(--brand-sun)] text-slate-950 border border-[var(--comic-border)]">
-              {{ c.formBadge || 'PESAN' }}
-            </span>
           </div>
 
           <div class="flex flex-col gap-1.5">
             <label for="form-name" class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">{{ c.formName }}</label>
-            <input 
-              id="form-name" 
-              type="text" 
-              class="bg-[var(--canvas-bg)] border-[1.5px] border-[var(--comic-border)] focus:border-[var(--brand-coral)] focus:outline-none rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium transition-colors" 
+            <input
+              id="form-name"
               v-model="formState.name"
-              required 
-            />
-          </div>
-          
-          <div class="flex flex-col gap-1.5">
-            <label for="form-email" class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">{{ c.formEmail }}</label>
-            <input 
-              id="form-email" 
-              type="email" 
-              class="bg-[var(--canvas-bg)] border-[1.5px] border-[var(--comic-border)] focus:border-[var(--brand-coral)] focus:outline-none rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium transition-colors" 
-              v-model="formState.email"
-              required 
-            />
-          </div>
-          
-          <div class="flex flex-col gap-1.5">
-            <label for="form-message" class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">{{ c.formMessage }}</label>
-            <textarea 
-              id="form-message" 
-              rows="4"
-              class="bg-[var(--canvas-bg)] border-[1.5px] border-[var(--comic-border)] focus:border-[var(--brand-coral)] focus:outline-none rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium resize-none transition-colors" 
-              v-model="formState.message"
+              type="text"
+              autocomplete="name"
+              :aria-invalid="Boolean(fieldErrors.name)"
+              :aria-describedby="fieldErrors.name ? 'form-name-error' : undefined"
+              class="bg-[var(--canvas-bg)] border-[1.5px] border-[var(--comic-border)] focus-visible:border-[var(--brand-coral)] focus-visible:ring-2 focus-visible:ring-[var(--brand-coral)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium transition-colors"
               required
-            ></textarea>
+            />
+            <span v-if="fieldErrors.name" id="form-name-error" class="text-xs font-semibold text-[var(--brand-coral-text)]">
+              {{ fieldErrors.name }}
+            </span>
           </div>
 
-          <button 
-            type="submit" 
-            class="btn-comic-primary w-full py-3.5 text-sm sm:text-base mt-2"
+          <div class="flex flex-col gap-1.5">
+            <label for="form-email" class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">{{ c.formEmail }}</label>
+            <input
+              id="form-email"
+              v-model="formState.email"
+              type="email"
+              autocomplete="email"
+              :aria-invalid="Boolean(fieldErrors.email)"
+              :aria-describedby="fieldErrors.email ? 'form-email-error' : undefined"
+              class="bg-[var(--canvas-bg)] border-[1.5px] border-[var(--comic-border)] focus-visible:border-[var(--brand-coral)] focus-visible:ring-2 focus-visible:ring-[var(--brand-coral)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium transition-colors"
+              required
+            />
+            <span v-if="fieldErrors.email" id="form-email-error" class="text-xs font-semibold text-[var(--brand-coral-text)]">
+              {{ fieldErrors.email }}
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="form-message" class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">{{ c.formMessage }}</label>
+            <textarea
+              id="form-message"
+              v-model="formState.message"
+              rows="4"
+              :aria-invalid="Boolean(fieldErrors.message)"
+              :aria-describedby="fieldErrors.message ? 'form-message-error' : undefined"
+              class="bg-[var(--canvas-bg)] border-[1.5px] border-[var(--comic-border)] focus-visible:border-[var(--brand-coral)] focus-visible:ring-2 focus-visible:ring-[var(--brand-coral)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium resize-none transition-colors"
+              required
+            ></textarea>
+            <span v-if="fieldErrors.message" id="form-message-error" class="text-xs font-semibold text-[var(--brand-coral-text)]">
+              {{ fieldErrors.message }}
+            </span>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-comic-primary w-full py-3.5 min-h-[44px] text-sm sm:text-base mt-2"
             :disabled="formStatus === 'sending'"
+            :aria-busy="formStatus === 'sending'"
           >
-            <Send class="w-4 h-4 mr-1.5" />
+            <Send class="w-4 h-4" aria-hidden="true" />
             <span>{{ formStatus === 'sending' ? c.formSending : c.formSend }}</span>
           </button>
 
-          <div v-if="formStatus === 'success'" class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-500 text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-200 text-center" role="status">
+          <div
+            v-if="formStatus === 'success'"
+            class="p-3 rounded-xl border text-xs sm:text-sm font-bold text-center"
+            style="background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border);"
+            role="status"
+          >
             {{ c.formSuccess }}
           </div>
-          <div v-if="formStatus === 'mailto'" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/80 border border-amber-500 text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-200 text-center" role="status">
+          <div
+            v-if="formStatus === 'mailto'"
+            class="p-3 rounded-xl border text-xs sm:text-sm font-bold text-center"
+            style="background: var(--status-warn-bg); color: var(--status-warn-text); border-color: var(--status-warn-border);"
+            role="status"
+          >
             {{ c.formMailtoNotice }}
           </div>
-          <div v-if="formStatus === 'error'" class="p-3 rounded-xl bg-red-50 dark:bg-red-950/80 border border-red-500 text-xs sm:text-sm font-bold text-red-900 dark:text-red-200 text-center" role="status">
-            {{ c.formError }}
+          <div
+            v-if="formStatus === 'error'"
+            class="p-3 rounded-xl border text-xs sm:text-sm font-bold text-center"
+            style="background: var(--status-error-bg); color: var(--status-error-text); border-color: var(--status-error-border);"
+            role="alert"
+          >
+            {{ fieldErrors.name || fieldErrors.email || fieldErrors.message ? c.contactValidationError : c.formError }}
           </div>
         </form>
       </div>
