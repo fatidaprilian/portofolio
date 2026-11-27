@@ -25,6 +25,15 @@ const careerProfileSource = {
     timelineLabel: 'Linimasa Pengalaman',
     timelineItems: [
       {
+        period: 'Okt. 2026 – Nov. 2026',
+        title: 'Web Development Intern',
+        role: 'Dinas Komunikasi dan Informatika Kabupaten Bogor (Cibinong, Bogor · Tatap Muka)',
+        description:
+          'Membangun ulang dan menyempurnakan satu aplikasi web internal instansi dari sistem lama dengan dokumentasi minimal melalui penelusuran logika bisnis secara mandiri. Memisahkan aturan pembobotan organisasi dan bidang yang sebelumnya ambigu, serta menyempurnakan antarmuka berdasarkan masukan langsung pemangku kepentingan bidang.',
+        technologies: ['Laravel', 'PHP', 'Tailwind CSS', 'Alpine.js', 'Chart.js', 'Vite'],
+        impact: 'Sertifikat Magang Resmi'
+      },
+      {
         period: 'Agu. 2026 – Nov. 2026',
         title: 'Backend AI Engineering Intern',
         role: 'FlyRank AI Internship (Remote, Global Cohort)',
@@ -35,22 +44,22 @@ const careerProfileSource = {
         url: 'https://internship.flyrank.ai/verify?id=FR-D1-FBE8F-0F92A&first_name=Farid'
       },
       {
-        period: 'Sept. 2025 – Dec. 2025',
-        title: 'Freelance Web Developer',
+        period: 'Sept. 2025 – Des. 2025',
+        title: 'Pengembang Web Freelance',
         role: 'Remote, Indonesia (Tim 3 Orang)',
         description:
           'Mengembangkan storefront dan alur checkout Next.js untuk situs e-commerce produksi dan menghubungkannya ke API backend. Menggunakan Git untuk koordinasi tim 3 developer dan mencapai setiap milestone selama kontrak 3 bulan.',
         technologies: ['Next.js', 'React', 'Git', 'REST API', 'Tailwind CSS', 'Midtrans'],
-        impact: '100% On-Time Milestone Delivery'
+        impact: '100% Milestone Tepat Waktu'
       },
       {
         period: '2022 (3 Bulan)',
-        title: 'Web & Content Intern',
+        title: 'Magang Web & Konten',
         role: 'Agronesia, Indonesia',
         description:
           'Membangun landing page produk dengan HTML dan CSS serta memproduksi konten pemasaran untuk media sosial perusahaan.',
         technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
-        impact: 'Marketing Page Shipped'
+        impact: 'Halaman Produk Dirilis'
       }
     ],
     certificationsLabel: 'Sertifikasi & Kursus',
@@ -109,7 +118,7 @@ const careerProfileSource = {
       'Final-year Information Technology student (GPA 3.98/4.00) at UBSI Depok who builds full projects end to end: frontend in Next.js and React, backend in NestJS and Laravel, data in PostgreSQL, shipped with Docker. Maintainer of an open-source npm package (@ryuenn3123/agentic-senior-core) now used inside 20+ different AI coding tools, with real users outside my own computer. Comfortable opening up someone else’s code, connecting it to an API, and turning a blank database into a working demo.',
     quickFactsLabel: 'Quick Facts',
     quickFacts: [
-      'B.S. Information Technology, UBSI Depok (7th Sem | GPA 3.98/4.00)',
+      'B.S. Information Technology, UBSI Depok (7th Semester | GPA 3.98/4.00)',
       'Creator & Maintainer @ryuenn3123/agentic-senior-core (20+ AI Tools)',
       'Freelance Web Developer (Remote, Team of 3 | 2025)'
     ],
@@ -127,6 +136,15 @@ const careerProfileSource = {
     },
     timelineLabel: 'Experience Timeline',
     timelineItems: [
+      {
+        period: 'Oct. 2026 – Nov. 2026',
+        title: 'Web Development Intern',
+        role: 'Department of Communication and Informatics, Bogor Regency (Cibinong, Indonesia · On-site)',
+        description:
+          'Rebuilt and improved an internal regional government web application from a legacy system with minimal documentation by independently reverse-engineering its business logic. Separated previously conflated organizational and division weighting rules and iterated on the interface based on direct stakeholder feedback.',
+        technologies: ['Laravel', 'PHP', 'Tailwind CSS', 'Alpine.js', 'Chart.js', 'Vite'],
+        impact: 'Official Internship Certificate'
+      },
       {
         period: 'Aug. 2026 – Nov. 2026',
         title: 'Backend AI Engineering Intern',
@@ -177,7 +195,7 @@ const careerProfileSource = {
         tier: 'Bachelor\'s',
         period: 'Sept. 2023 – Present',
         institution: 'Universitas Bina Sarana Informatika (UBSI) Depok, Indonesia',
-        degree: 'Bachelor’s Degree in Information Technology (S1) | GPA: 3.98 / 4.00 (Semester 7)',
+        degree: 'Bachelor’s Degree in Information Technology | GPA: 3.98 / 4.00 (7th Semester)',
         details: 'Coursework: Data Structures, Database Systems, Software Engineering, Cryptography, Image Processing.'
       }
     ],

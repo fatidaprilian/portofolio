@@ -1,5 +1,70 @@
 const projectSource = [
   {
+    title: 'Jakarta Scooter Shop',
+    year: '2026',
+    plateCode: 'PR.0226',
+    type: 'featured',
+    accent: 'clay',
+    link: 'https://jakartascootershop.com',
+    liveUrl: 'https://jakartascootershop.com',
+    screenshot: '/vespasite.png',
+    flagshipMetrics: {
+      id: [
+        { value: 'Real-Time', label: 'Sinkronisasi Accurate ERP' },
+        { value: 'Atomik', label: 'Reservasi Stok & Webhook' },
+        { value: 'Midtrans', label: 'Kalkulasi Total di Server' }
+      ],
+      en: [
+        { value: 'Real-Time', label: 'Accurate ERP Sync' },
+        { value: 'Atomic', label: 'Stock Lock & Webhooks' },
+        { value: 'Midtrans', label: 'Server-Side Order Total' }
+      ]
+    },
+    role: {
+      id: 'E-commerce Full-Stack & Integrasi ERP',
+      en: 'Fullstack E-commerce & ERP Integration'
+    },
+    summary: {
+      id: 'Platform e-commerce dibangun dengan NestJS dan Next.js, menyinkronkan stok dan harga secara real-time dengan Accurate ERP klien menggunakan reservasi atomik dan validasi webhook.',
+      en: 'Built with NestJS and Next.js, synced stock and pricing in real time with client’s Accurate ERP using atomic reservations and webhook validation to prevent overselling.'
+    },
+    keyPoints: {
+      id: [
+        'Sinkronisasi real-time stok & harga dengan Accurate ERP',
+        'Reservasi stok atomik & validasi webhook untuk cegah overselling',
+        'Integrasi Midtrans Snap dengan kalkulasi total order di server'
+      ],
+      en: [
+        'Real-time stock & pricing sync with Accurate ERP',
+        'Atomic stock reservation & webhook validation preventing overselling',
+        'Integrated Midtrans Snap with server-side order total calculation'
+      ]
+    },
+    caseStudy: {
+      id: {
+        constraint: 'Mencegah overselling akibat selisih data stok ERP serta menutup celah manipulasi harga di sisi client saat checkout.',
+        decision: 'Mengimplementasikan reservasi stok atomik dengan verifikasi webhook ERP dan perhitungan total transaksi eksklusif di server sebelum memanggil Midtrans Snap.',
+        outcome: 'Sistem e-commerce berjalan stabil di lingkungan produksi tanpa risiko overselling maupun manipulasi harga.'
+      },
+      en: {
+        constraint: 'Prevent stock overselling from ERP delays and eliminate client-side price tampering during checkout.',
+        decision: 'Implemented atomic stock reservation verified via ERP webhooks and server-side calculation for Midtrans Snap.',
+        outcome: 'Production e-commerce storefront operating securely with zero overselling or price manipulation risks.'
+      }
+    },
+    preview: {
+      id: {
+        eyebrow: 'E-commerce Full-Stack & ERP',
+        headline: 'Sinkronisasi real-time ERP Accurate & checkout aman Midtrans.'
+      },
+      en: {
+        eyebrow: 'Fullstack E-commerce & ERP',
+        headline: 'Real-time Accurate ERP sync & secure Midtrans checkout.'
+      }
+    },
+    tags: ['NestJS', 'Next.js', 'Accurate ERP', 'Midtrans', 'PostgreSQL', 'Tailwind CSS']
+  },
+  {
     title: 'Agentic Senior Core',
     year: '2026',
     plateCode: 'PR.0126',
@@ -8,8 +73,21 @@ const projectSource = [
     link: 'https://github.com/fatidaprilian/Agentic-Senior-Core',
     liveUrl: 'https://www.npmjs.com/package/@ryuenn3123/agentic-senior-core',
     screenshot: '/agenticsenior.png',
+    installCmd: 'npx @ryuenn3123/agentic-senior-core',
+    flagshipMetrics: {
+      id: [
+        { value: '-30%', label: 'Konsumsi Token' },
+        { value: '-42%', label: 'Biaya Eksekusi' },
+        { value: '20+', label: 'Alat AI Coding' }
+      ],
+      en: [
+        { value: '-30%', label: 'Token Usage' },
+        { value: '-42%', label: 'Compute Cost' },
+        { value: '20+', label: 'AI Coding Tools' }
+      ]
+    },
     role: {
-      id: 'Creator & Maintainer',
+      id: 'Pembuat & Pengelola',
       en: 'Creator & Maintainer'
     },
     summary: {
@@ -42,8 +120,8 @@ const projectSource = [
     },
     preview: {
       id: {
-        eyebrow: 'Open-Source npm Package',
-        headline: 'Engineering guardrails untuk 20+ AI coding tools.'
+        eyebrow: 'Paket npm Sumber Terbuka',
+        headline: 'Pagar pengaman rekayasa untuk 20+ alat AI coding.'
       },
       en: {
         eyebrow: 'Open-Source npm Package',
@@ -53,67 +131,15 @@ const projectSource = [
     tags: ['TypeScript', 'npm Package', 'AI Architecture', 'Open Source']
   },
   {
-    title: 'Jakarta Scooter Shop',
-    year: '2026',
-    plateCode: 'PR.0226',
-    type: 'featured',
-    accent: 'clay',
-    link: 'https://jakartascootershop.com',
-    liveUrl: 'https://jakartascootershop.com',
-    screenshot: '/vespasite.png',
-    role: {
-      id: 'Fullstack E-commerce & ERP Integration',
-      en: 'Fullstack E-commerce & ERP Integration'
-    },
-    summary: {
-      id: 'Platform e-commerce dibangun dengan NestJS dan Next.js, menyinkronkan stok dan harga secara real-time dengan Accurate ERP client menggunakan reservasi atomik dan validasi webhook.',
-      en: 'Built with NestJS and Next.js, synced stock and pricing in real time with client’s Accurate ERP using atomic reservations and webhook validation to prevent overselling.'
-    },
-    keyPoints: {
-      id: [
-        'Sinkronisasi real-time stok & harga dengan Accurate ERP',
-        'Reservasi stok atomik & validasi webhook untuk cegah overselling',
-        'Integrasi Midtrans Snap dengan kalkulasi total order di server'
-      ],
-      en: [
-        'Real-time stock & pricing sync with Accurate ERP',
-        'Atomic stock reservation & webhook validation preventing overselling',
-        'Integrated Midtrans Snap with server-side order total calculation'
-      ]
-    },
-    caseStudy: {
-      id: {
-        constraint: 'Mencegah overselling akibat selisih data stok ERP serta menutup celah manipulasi harga di sisi client saat checkout.',
-        decision: 'Mengimplementasikan reservasi stok atomik dengan verifikasi webhook ERP dan perhitungan total transaksi eksklusif di server sebelum memanggil Midtrans Snap.',
-        outcome: 'Sistem e-commerce berjalan stabil di lingkungan produksi tanpa risiko overselling maupun manipulasi harga.'
-      },
-      en: {
-        constraint: 'Prevent stock overselling from ERP delays and eliminate client-side price tampering during checkout.',
-        decision: 'Implemented atomic stock reservation verified via ERP webhooks and server-side calculation for Midtrans Snap.',
-        outcome: 'Production e-commerce storefront operating securely with zero overselling or price manipulation risks.'
-      }
-    },
-    preview: {
-      id: {
-        eyebrow: 'Fullstack E-commerce & ERP',
-        headline: 'Sinkronisasi real-time ERP Accurate & checkout aman Midtrans.'
-      },
-      en: {
-        eyebrow: 'Fullstack E-commerce & ERP',
-        headline: 'Real-time Accurate ERP sync & secure Midtrans checkout.'
-      }
-    },
-    tags: ['NestJS', 'Next.js', 'Accurate ERP', 'Midtrans', 'PostgreSQL', 'Tailwind CSS']
-  },
-  {
     title: 'Digital Credential Platform',
     year: '2025',
     plateCode: 'PR.0325',
     type: 'standard',
     accent: 'bark',
+    schematic: 'credential-chain',
     link: 'https://github.com/fatidaprilian/digital-credential-platform',
     role: {
-      id: 'Solo Developer',
+      id: 'Pengembang Tunggal',
       en: 'Solo Developer'
     },
     summary: {
@@ -146,7 +172,7 @@ const projectSource = [
     },
     preview: {
       id: {
-        eyebrow: 'Blockchain & Web3 Platform',
+        eyebrow: 'Platform Blockchain & Web3',
         headline: 'Verifikasi ijazah & sertifikat digital langsung on-chain.'
       },
       en: {
@@ -166,7 +192,7 @@ const projectSource = [
     liveUrl: 'https://serbaserbi.faridekaaprilian.dev/',
     screenshot: '/serbaserbi.jpeg',
     role: {
-      id: 'Freelance Web App / Legal & Financial Suite',
+      id: 'Aplikasi Web Freelancer / Legal & Finansial',
       en: 'Freelance Web App / Legal & Financial Suite'
     },
     summary: {
@@ -199,7 +225,7 @@ const projectSource = [
     },
     preview: {
       id: {
-        eyebrow: 'Freelancer Financial Suite',
+        eyebrow: 'Suite Finansial Freelancer',
         headline: 'Manajemen Invoice, Quotation, & Kontrak untuk Freelancer Indonesia.'
       },
       en: {
@@ -215,9 +241,10 @@ const projectSource = [
     plateCode: 'PR.0526',
     type: 'standard',
     accent: 'bark',
+    schematic: 'aura-sqm',
     link: 'https://github.com/fatidaprilian/aura-sqm',
     role: {
-      id: 'Network Traffic Control',
+      id: 'Kendali Lalu Lintas Jaringan',
       en: 'Network Traffic Control'
     },
     summary: {
@@ -242,7 +269,7 @@ const projectSource = [
     },
     preview: {
       id: {
-        eyebrow: 'System Daemon Snapshot',
+        eyebrow: 'Cuplikan Daemon Sistem',
         headline: 'Kontrol lalu lintas jaringan tingkat kernel yang efisien dan deterministik.'
       },
       en: {
@@ -258,9 +285,10 @@ const projectSource = [
     plateCode: 'PR.0626',
     type: 'standard',
     accent: 'copper',
+    schematic: 'neuro-symbolic',
     link: 'https://github.com/fatidaprilian/NeuroSymbolicAITrading',
     role: {
-      id: 'Researcher & Developer',
+      id: 'Peneliti & Pengembang',
       en: 'Researcher & Developer'
     },
     summary: {
@@ -293,7 +321,7 @@ const projectSource = [
     },
     preview: {
       id: {
-        eyebrow: 'Neuro-Symbolic AI Research',
+        eyebrow: 'Riset AI Neuro-Simbolik',
         headline: 'Prediksi LR–LSTM, keputusan DQN, dan safety net simbolik dalam satu simulator trading.'
       },
       en: {
@@ -317,6 +345,9 @@ export const getProjectsByLanguage = (language = 'id') => {
     link: projectItem.link,
     liveUrl: projectItem.liveUrl ?? null,
     screenshot: projectItem.screenshot ?? null,
+    schematic: projectItem.schematic ?? null,
+    installCmd: projectItem.installCmd ?? null,
+    flagshipMetrics: projectItem.flagshipMetrics?.[supportedLanguage] ?? [],
     tags: projectItem.tags,
     role: projectItem.role[supportedLanguage],
     summary: projectItem.summary[supportedLanguage],
@@ -327,4 +358,3 @@ export const getProjectsByLanguage = (language = 'id') => {
     caseStudy: projectItem.caseStudy?.[supportedLanguage] ?? null
   }))
 }
-

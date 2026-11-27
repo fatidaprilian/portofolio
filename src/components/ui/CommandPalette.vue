@@ -12,8 +12,11 @@ import {
   Check,
   X,
   Compass,
-  Video
+  Video,
+  Volume2,
+  VolumeX
 } from 'lucide-vue-next'
+import { useTactileSound } from '../../composables/useTactileSound'
 
 const props = defineProps({
   isOpen: { type: Boolean, required: true },
@@ -29,7 +32,8 @@ const emit = defineEmits([
   'goToSection',
   'selectProject',
   'applyTheme',
-  'toggleLang'
+  'toggleLang',
+  'soundToggled'
 ])
 
 const searchQuery = ref('')
@@ -38,6 +42,8 @@ const dialogRef = ref(null)
 const inputRef = ref(null)
 const listContainerRef = ref(null)
 const emailCopied = ref(false)
+
+const { soundEnabled, toggleSound, playClick, playSuccess, playTransition } = useTactileSound()
 
 let copyTimer = null
 let previousFocus = null
@@ -67,6 +73,7 @@ const filteredItems = computed(() => {
         sublabel: `#${sec.id}`,
         icon: sec.icon,
         action: () => {
+          playClick()
           emit('goToSection', sec.id)
           emit('close')
         }
@@ -86,6 +93,7 @@ const filteredItems = computed(() => {
         icon: FolderGit2,
         badge: proj.year,
         action: () => {
+          playClick()
           emit('selectProject', proj)
           emit('close')
         }
@@ -109,6 +117,7 @@ const filteredItems = computed(() => {
         try {
           await navigator.clipboard.writeText(contactEmail)
           emailCopied.value = true
+          playSuccess()
           if (copyTimer) clearTimeout(copyTimer)
           copyTimer = window.setTimeout(() => {
             emailCopied.value = false
@@ -126,6 +135,7 @@ const filteredItems = computed(() => {
       sublabel: props.c.cmdMeetingSub,
       icon: Video,
       action: () => {
+        playClick()
         window.open(meetingUrl, '_blank', 'noopener,noreferrer')
         emit('close')
       }
@@ -137,6 +147,7 @@ const filteredItems = computed(() => {
       sublabel: props.c.cmdResumeSub,
       icon: Download,
       action: () => {
+        playClick()
         window.open('/CV_FaridEkaAprilian_ITDeveloper.pdf', '_blank', 'noopener,noreferrer')
         emit('close')
       }
@@ -147,9 +158,10 @@ const filteredItems = computed(() => {
       label: props.c.cmdToggleTheme,
       sublabel: `${props.c.cmdThemeCurrentPrefix} ${currentThemeLabel}`,
       icon: props.themePref === 'dark' ? Sun : Moon,
-      action: () => {
+      action: (event) => {
+        playTransition()
         const next = props.themePref === 'dark' ? 'light' : 'dark'
-        emit('applyTheme', next)
+        emit('applyTheme', next, event)
       }
     },
     {
@@ -159,7 +171,19 @@ const filteredItems = computed(() => {
       sublabel: props.lang === 'id' ? 'Bahasa Indonesia → English' : 'English → Bahasa Indonesia',
       icon: Languages,
       action: () => {
+        playClick()
         emit('toggleLang')
+      }
+    },
+    {
+      id: 'act-toggle-sound',
+      group: props.c.cmdGroupActions,
+      label: props.c.cmdToggleSound,
+      sublabel: `${props.c.cmdThemeCurrentPrefix} ${soundEnabled.value ? props.c.cmdSoundOn : props.c.cmdSoundOff}`,
+      icon: soundEnabled.value ? Volume2 : VolumeX,
+      action: () => {
+        const next = toggleSound()
+        emit('soundToggled', next)
       }
     }
   ]
@@ -320,7 +344,7 @@ onUnmounted(() => {
         <div
           ref="listContainerRef"
           data-lenis-prevent
-          class="max-h-[380px] overflow-y-auto p-3 flex flex-col gap-1.5"
+          class="max-h-[380px] overflow-y-auto p-3 flex flex-col gap-1"
           role="listbox"
         >
           <div
@@ -331,72 +355,80 @@ onUnmounted(() => {
           </div>
 
           <template v-else>
-            <button
-              v-for="(item, index) in filteredItems"
-              :key="item.id"
-              type="button"
-              :data-index="index"
-              :class="[
-                'group w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer border transition-colors duration-150',
-                selectedIndex === index
-                  ? 'bg-[var(--brand-coral)] text-[var(--ink-on-coral)] border-[var(--comic-border)] shadow-[2px_2px_0px_var(--shadow-ink)]'
-                  : 'text-[var(--ink-primary)] bg-[var(--surface-panel)] border-transparent hover:border-[var(--comic-border)] hover:bg-[var(--surface-subtle)]'
-              ]"
-              role="option"
-              :aria-selected="selectedIndex === index"
-              @click="item.action"
-              @mouseenter="selectedIndex = index"
-            >
-              <div class="flex items-center gap-3 min-w-0">
-                <component
-                  :is="item.icon"
-                  aria-hidden="true"
-                  :class="[
-                    'w-4 h-4 shrink-0 transition-colors',
-                    selectedIndex === index ? 'text-[var(--ink-on-coral)]' : 'text-[var(--brand-coral)]'
-                  ]"
-                />
-                <div class="flex flex-col min-w-0">
-                  <span class="text-sm font-black truncate leading-tight">{{ item.label }}</span>
-                  <span
-                    :class="[
-                      'text-xs truncate leading-tight font-mono',
-                      selectedIndex === index ? 'text-[var(--ink-on-coral)]/85' : 'text-[var(--ink-muted)]'
-                    ]"
-                  >
-                    {{ item.sublabel }}
-                  </span>
-                </div>
+            <template v-for="(item, index) in filteredItems" :key="item.id">
+              <div
+                v-if="index === 0 || filteredItems[index - 1].group !== item.group"
+                class="px-3 pt-2.5 pb-1 font-mono text-[11px] font-bold text-[var(--ink-muted)]"
+                :class="{ 'pt-1': index === 0 }"
+              >
+                {{ item.group }}
               </div>
 
-              <div class="flex items-center gap-2 shrink-0 ml-3">
-                <span
-                  v-if="item.badge"
-                  :class="[
-                    'font-mono text-[10px] font-black px-2 py-0.5 rounded border',
-                    selectedIndex === index
-                      ? 'border-[var(--ink-on-coral)] bg-black/15 text-[var(--ink-on-coral)]'
-                      : 'border-[var(--comic-border)] text-[var(--ink-on-sun)] bg-[var(--brand-sun)]'
-                  ]"
-                >
-                  {{ item.badge }}
-                </span>
-                <span
-                  v-if="item.id === 'act-copy-email' && emailCopied"
-                  class="font-mono text-xs flex items-center gap-1 font-bold"
-                >
-                  <Check class="w-3.5 h-3.5" aria-hidden="true" />
-                  {{ c.cmdCopied }}
-                </span>
-                <ArrowRight
-                  aria-hidden="true"
-                  :class="[
-                    'w-4 h-4 transition-transform',
-                    selectedIndex === index ? 'translate-x-1 opacity-100' : 'opacity-0'
-                  ]"
-                />
-              </div>
-            </button>
+              <button
+                type="button"
+                :data-index="index"
+                :class="[
+                  'group w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer border transition-colors duration-150',
+                  selectedIndex === index
+                    ? 'bg-[var(--brand-coral)] text-[var(--ink-on-coral)] border-[var(--comic-border)] shadow-[2px_2px_0px_var(--shadow-ink)]'
+                    : 'text-[var(--ink-primary)] bg-[var(--surface-panel)] border-transparent hover:border-[var(--comic-border)] hover:bg-[var(--surface-subtle)]'
+                ]"
+                role="option"
+                :aria-selected="selectedIndex === index"
+                @click="item.action($event)"
+                @mouseenter="selectedIndex = index"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <component
+                    :is="item.icon"
+                    aria-hidden="true"
+                    :class="[
+                      'w-4 h-4 shrink-0 transition-colors',
+                      selectedIndex === index ? 'text-[var(--ink-on-coral)]' : 'text-[var(--brand-coral)]'
+                    ]"
+                  />
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-sm font-black truncate leading-tight">{{ item.label }}</span>
+                    <span
+                      :class="[
+                        'text-xs truncate leading-tight font-mono',
+                        selectedIndex === index ? 'text-[var(--ink-on-coral)]/85' : 'text-[var(--ink-muted)]'
+                      ]"
+                    >
+                      {{ item.sublabel }}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0 ml-3">
+                  <span
+                    v-if="item.badge"
+                    :class="[
+                      'font-mono text-[10px] font-black px-2 py-0.5 rounded border',
+                      selectedIndex === index
+                        ? 'border-[var(--ink-on-coral)] bg-black/15 text-[var(--ink-on-coral)]'
+                        : 'border-[var(--comic-border)] text-[var(--ink-on-sun)] bg-[var(--brand-sun)]'
+                    ]"
+                  >
+                    {{ item.badge }}
+                  </span>
+                  <span
+                    v-if="item.id === 'act-copy-email' && emailCopied"
+                    class="font-mono text-xs flex items-center gap-1 font-bold"
+                  >
+                    <Check class="w-3.5 h-3.5" aria-hidden="true" />
+                    {{ c.cmdCopied }}
+                  </span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    :class="[
+                      'w-4 h-4 transition-transform',
+                      selectedIndex === index ? 'translate-x-1 opacity-100' : 'opacity-0'
+                    ]"
+                  />
+                </div>
+              </button>
+            </template>
           </template>
         </div>
 

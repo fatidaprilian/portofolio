@@ -2,13 +2,24 @@ export const copy = {
   id: {
     skip: 'Lewati ke konten utama',
     issue: 'Portofolio Proyek',
-    eyebrow: 'Web & Systems Engineer',
+    eyebrow: 'Rekayasa Web & Sistem',
     coverHeadline: ['Farid Eka;', 'Software & Systems Engineer'],
     coverBody:
       'Software engineer yang berfokus membangun sistem web skala produksi, integrasi backend yang kokoh, dan perangkat rekayasa AI.',
     ctaView: 'Lihat Proyek',
     ctaContact: 'Hubungi',
     ctaDownloadCv: 'Unduh CV Lengkap',
+
+    introSubtitle: 'Portofolio Rekayasa & Antarmuka Web',
+    introSkip: 'Lewati Intro',
+
+    marqueeItems: [
+      'Sistem Web Produksi',
+      'Perkakas Agen AI',
+      'Integrasi ERP & Webhook',
+      'Daemon Jaringan OpenWrt',
+      'Riset AI Neuro-Simbolik'
+    ],
 
     homeLabel: 'Beranda',
     aboutLabel: 'Tentang',
@@ -25,8 +36,13 @@ export const copy = {
     brandHomeAria: 'Beranda Farid Eka Aprilian',
     themeActiveAnnouncement: 'Tema {theme} aktif',
     chapterRailAria: 'Progres bagian halaman',
+    soundToggleOnAria: 'Matikan suara klik halus',
+    soundToggleOffAria: 'Aktifkan suara klik halus',
+    soundAnnouncementOn: 'Suara interaksi aktif',
+    soundAnnouncementOff: 'Suara interaksi dibisukan',
 
     availabilityStatus: 'Terbuka untuk diskusi proyek baru & peluang kerja',
+    heroStampGpa: 'IPK 3.98',
     viewModeList: 'Tampilan Daftar',
     viewModeGrid: 'Tampilan Kisi',
     cmdPrompt: 'Cari proyek, keahlian, atau halaman...',
@@ -39,6 +55,9 @@ export const copy = {
     cmdToggleTheme: 'Ganti Tema (Terang / Gelap)',
     cmdThemeCurrentPrefix: 'Saat ini:',
     cmdToggleLang: 'Ganti Bahasa (ID / EN)',
+    cmdToggleSound: 'Suara Klik Halus (Aktif / Bisu)',
+    cmdSoundOn: 'Aktif',
+    cmdSoundOff: 'Bisu',
     cmdCopied: 'Tersalin!',
     cmdKeyNavigate: 'Navigasi',
     cmdKeySelect: 'Pilih',
@@ -62,11 +81,14 @@ export const copy = {
     highlights: [
       { label: 'Domisili', value: 'Depok / Jakarta, Indonesia' },
       { label: 'Pendidikan', value: 'S1 Teknologi Informasi — UBSI Depok (IPK 3.98)' },
-      { label: 'Fokus Utama', value: 'Full-Stack Web, Distributed Backend & AI Tooling' },
+      { label: 'Fokus Utama', value: 'Full-Stack Web, Backend Terdistribusi & Perkakas AI' },
       { label: 'Sumber Terbuka', value: 'Pembuat @ryuenn3123/agentic-senior-core' }
     ],
 
     worksTitle: 'Proyek Pilihan',
+    worksFlagshipLabel: 'Sorotan Utama',
+    worksCopyCmd: 'Salin Perintah',
+    worksCmdCopied: 'Perintah Tersalin!',
     worksMeta: 'Portofolio Proyek',
     ctaDetails: 'Lihat Detail Proyek',
     worksViewDetailsAria: 'Lihat detail proyek',
@@ -81,9 +103,14 @@ export const copy = {
     moreProjectsListMeta: 'github.com/fatidaprilian • 20+ Repositori Publik & Eksperimen',
     moreProjectsPreviewSub: '20+ Repositori & Riset Terbuka ↗',
 
+    cursorCaseStudy: 'Studi Kasus',
+    cursorOpenLink: 'Buka Tautan',
+    cursorCopy: 'Salin',
+
     skillsTitle: 'Teknologi & Peralatan yang Biasa Saya Gunakan',
     skillsMeta: 'Stack & Keahlian',
     skillsSub: 'Keahlian & Bidang Utama',
+    skillsProofCta: 'Lihat Bukti:',
     skillsItems: [
       {
         id: 'ai-agentic',
@@ -91,7 +118,8 @@ export const copy = {
         title: 'Perkakas AI & Plugin Multi-Host',
         description:
           'Merancang arsitektur plugin multi-host, protokol pemanggilan alat, serta pagar pengaman rekayasa agar LLM tidak membangun berlebih dan menghemat konsumsi token.',
-        badge: '@ryuenn3123/agentic-senior-core'
+        badge: '@ryuenn3123/agentic-senior-core',
+        proofProjectTitle: 'Agentic Senior Core'
       },
       {
         id: 'backend-distributed',
@@ -99,7 +127,8 @@ export const copy = {
         title: 'Backend Terdistribusi & Integrasi ERP',
         description:
           'Membangun API berskala produksi dengan batasan layanan yang bersih, transaksi basis data atomik, serta integrasi webhook pihak ketiga seperti Accurate ERP.',
-        badge: 'Skala Produksi'
+        badge: 'Skala Produksi',
+        proofProjectTitle: 'Jakarta Scooter Shop'
       },
       {
         id: 'frontend-craft',
@@ -107,7 +136,8 @@ export const copy = {
         title: 'Frontend Modern & Desain Responsif',
         description:
           'Membangun antarmuka web yang cepat, mudah digunakan, dan ramah aksesibilitas dengan mikro-interaksi halus serta sistem token warna yang konsisten.',
-        badge: 'Standar WCAG AA'
+        badge: 'Standar WCAG AA',
+        proofProjectTitle: 'Serba Serbi'
       },
       {
         id: 'systems-kernel',
@@ -115,25 +145,31 @@ export const copy = {
         title: 'Sistem & Daemon Jaringan Tertanam',
         description:
           'Mengembangkan daemon biner ringan menggunakan Go untuk manajemen lebar pita OpenWrt tertanam, mitigasi bufferbloat, dan kendali lalu lintas jaringan.',
-        badge: 'Latensi Rendah'
+        badge: 'Latensi Rendah',
+        proofProjectTitle: 'Aura SQM'
       }
     ],
 
     experienceTitle: 'Riwayat Pengalaman & Studi',
+    experienceActiveYearLabel: 'Tahun Aktif',
     experienceMeta: 'Pengalaman Karir',
     experienceSub: 'Perjalanan Karir & Profesional',
     educationTitle: 'Pendidikan Formal',
     certificationsTitle: 'Sertifikasi & Lisensi',
 
-    contactTitle: 'Tertarik Bekerja Sama? Mari Berdiskusi.',
-    contactMeta: 'Kontak & Diskusi',
-    contactHeading1: 'Mari Mulai Diskusi',
-    contactHeading2: 'Untuk Proyek Anda;',
+    contactTitle: 'Kontak & Diskusi',
+    contactHeadingLead: 'Mari Mulai Diskusi',
+    contactHeadingAccent: 'Untuk Proyek Anda;',
     contactMeetingSub: '30 menit diskusi teknis',
     contactBody:
       'Saya selalu terbuka untuk diskusi proyek baru, kolaborasi teknis, atau peluang kerja penuh waktu. Silakan kirim pesan melalui formulir atau hubungi langsung lewat email dan LinkedIn.',
     contactLocation: 'Jakarta, Indonesia (WIB / UTC+7)',
-    contactStatusOnline: 'Aktif',
+    contactHoursActive: 'Jam kerja aktif · Biasa membalas < 4 jam',
+    contactHoursEvening: 'Sesi malam · Respons mungkin lebih lambat',
+    contactHoursOffline: 'Di luar jam kerja · Dibalas besok pagi WIB',
+    contactStatusBadgeActive: 'Jam Kerja',
+    contactStatusBadgeEvening: 'Sesi Malam',
+    contactStatusBadgeOffline: 'Luar Jam Kerja',
     contactGithubLabel: 'Profil GitHub (@fatidaprilian)',
     contactLinkedinLabel: 'Profil LinkedIn (farid-aprilian)',
     contactCopyEmailAction: 'Salin Email',
@@ -152,6 +188,9 @@ export const copy = {
     drawerLiveSite: 'Buka Situs',
     drawerViewSource: 'Lihat Kode Sumber',
     drawerCloseAria: 'Tutup detail proyek',
+    drawerPrev: 'Proyek Sebelumnya',
+    drawerNext: 'Proyek Berikutnya',
+    drawerReadingProgressAria: 'Progres membaca studi kasus',
 
     backToTop: 'Kembali ke atas',
     footerBackToTopAria: 'Kembali ke atas halaman',
@@ -185,6 +224,17 @@ export const copy = {
     ctaContact: 'Contact',
     ctaDownloadCv: 'Download Full CV',
 
+    introSubtitle: 'Engineering & Web Interface Portfolio',
+    introSkip: 'Skip Intro',
+
+    marqueeItems: [
+      'Production Web Systems',
+      'Agentic AI Tooling',
+      'ERP & Webhook Sync',
+      'OpenWrt Network Daemons',
+      'Neuro-Symbolic AI Research'
+    ],
+
     homeLabel: 'Home',
     aboutLabel: 'About',
     worksLabel: 'Projects',
@@ -200,8 +250,13 @@ export const copy = {
     brandHomeAria: 'Farid Eka Aprilian Home',
     themeActiveAnnouncement: '{theme} theme active',
     chapterRailAria: 'Page section progress',
+    soundToggleOnAria: 'Mute subtle interface click sounds',
+    soundToggleOffAria: 'Enable subtle interface click sounds',
+    soundAnnouncementOn: 'Interface sounds enabled',
+    soundAnnouncementOff: 'Interface sounds muted',
 
     availabilityStatus: 'Open for project discussions & engineering roles',
+    heroStampGpa: 'GPA 3.98',
     viewModeList: 'List View',
     viewModeGrid: 'Grid View',
     cmdPrompt: 'Search projects, skills, or pages...',
@@ -214,6 +269,9 @@ export const copy = {
     cmdToggleTheme: 'Toggle Theme (Light / Dark)',
     cmdThemeCurrentPrefix: 'Current:',
     cmdToggleLang: 'Switch Language (ID / EN)',
+    cmdToggleSound: 'Subtle Click Sounds (On / Muted)',
+    cmdSoundOn: 'On',
+    cmdSoundOff: 'Muted',
     cmdCopied: 'Copied!',
     cmdKeyNavigate: 'Navigate',
     cmdKeySelect: 'Select',
@@ -242,6 +300,9 @@ export const copy = {
     ],
 
     worksTitle: 'Selected Projects',
+    worksFlagshipLabel: 'Flagship Spotlight',
+    worksCopyCmd: 'Copy Command',
+    worksCmdCopied: 'Command Copied!',
     worksMeta: 'Featured Works',
     ctaDetails: 'View Project Details',
     worksViewDetailsAria: 'View details for',
@@ -256,9 +317,14 @@ export const copy = {
     moreProjectsListMeta: 'github.com/fatidaprilian • 20+ Public Repositories & Experiments',
     moreProjectsPreviewSub: '20+ Public Repositories & Experiments ↗',
 
+    cursorCaseStudy: 'Case Study',
+    cursorOpenLink: 'Open Link',
+    cursorCopy: 'Copy',
+
     skillsTitle: 'Technologies & Tools I Use',
     skillsMeta: 'Stack & Capabilities',
     skillsSub: 'Core Capabilities & Domains',
+    skillsProofCta: 'Inspect Proof:',
     skillsItems: [
       {
         id: 'ai-agentic',
@@ -266,7 +332,8 @@ export const copy = {
         title: 'AI Tooling & Multi-Host Plugins',
         description:
           'Designing multi-host plugin architectures, tool-calling protocols, and engineering guardrails that prevent LLMs from over-building and optimize token consumption.',
-        badge: '@ryuenn3123/agentic-senior-core'
+        badge: '@ryuenn3123/agentic-senior-core',
+        proofProjectTitle: 'Agentic Senior Core'
       },
       {
         id: 'backend-distributed',
@@ -274,7 +341,8 @@ export const copy = {
         title: 'Distributed Backend & ERP Integration',
         description:
           'Building production-grade APIs with clean service boundaries, atomic database transactions, and reliable third-party webhook integrations (such as Accurate ERP).',
-        badge: 'Production-Grade'
+        badge: 'Production-Grade',
+        proofProjectTitle: 'Jakarta Scooter Shop'
       },
       {
         id: 'frontend-craft',
@@ -282,7 +350,8 @@ export const copy = {
         title: 'Modern Frontend & Responsive Design',
         description:
           'Crafting fast, user-friendly, and accessible web interfaces with smooth micro-interactions and consistent design token systems.',
-        badge: 'WCAG AA Compliant'
+        badge: 'WCAG AA Compliant',
+        proofProjectTitle: 'Serba Serbi'
       },
       {
         id: 'systems-kernel',
@@ -290,25 +359,31 @@ export const copy = {
         title: 'Systems & Embedded Network Daemons',
         description:
           'Developing lightweight Go binary daemons for embedded OpenWrt bandwidth management, bufferbloat mitigation, and network traffic shaping.',
-        badge: 'Low-Latency'
+        badge: 'Low-Latency',
+        proofProjectTitle: 'Aura SQM'
       }
     ],
 
     experienceTitle: 'Work History & Education',
+    experienceActiveYearLabel: 'Active Year',
     experienceMeta: 'Career Timeline',
     experienceSub: 'Career & Professional Journey',
     educationTitle: 'Formal Education',
     certificationsTitle: 'Certifications & Licenses',
 
-    contactTitle: 'Interested in Collaborating? Let\'s Talk.',
-    contactMeta: 'Get in Touch',
-    contactHeading1: 'Let\'s Discuss',
-    contactHeading2: 'Your Next Project;',
+    contactTitle: 'Contact & Inquiries',
+    contactHeadingLead: "Let's Discuss",
+    contactHeadingAccent: 'Your Next Project;',
     contactMeetingSub: '30 min technical consultation',
     contactBody:
       'I am always open to discussing new software projects, technical collaborations, or full-time opportunities. Feel free to send a message via the form or reach out directly on email or LinkedIn.',
     contactLocation: 'Jakarta, Indonesia (WIB / UTC+7)',
-    contactStatusOnline: 'Online',
+    contactHoursActive: 'Active hours · Usually replies < 4h',
+    contactHoursEvening: 'Evening hours · Replies may take longer',
+    contactHoursOffline: 'Off-hours · Replies next morning (UTC+7)',
+    contactStatusBadgeActive: 'Working Hours',
+    contactStatusBadgeEvening: 'Evening',
+    contactStatusBadgeOffline: 'Off-Hours',
     contactGithubLabel: 'GitHub Profile (@fatidaprilian)',
     contactLinkedinLabel: 'LinkedIn Profile (farid-aprilian)',
     contactCopyEmailAction: 'Copy Email',
@@ -327,6 +402,9 @@ export const copy = {
     drawerLiveSite: 'Live Site',
     drawerViewSource: 'View Source',
     drawerCloseAria: 'Close project details',
+    drawerPrev: 'Previous Project',
+    drawerNext: 'Next Project',
+    drawerReadingProgressAria: 'Case study reading progress',
 
     backToTop: 'Back to top',
     footerBackToTopAria: 'Scroll back to top',

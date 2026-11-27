@@ -4,9 +4,11 @@ import { getCareerProfileByLanguage } from './data/careerProfile'
 import { getProjectsByLanguage } from './data/projects'
 import { copy } from './data/locales.js'
 import { useScrollMotion } from './composables/useScrollMotion'
+import { runThemeTransition } from './composables/useThemeTransition'
 
 import Navbar from './components/layout/Navbar.vue'
 import Hero from './components/sections/Hero.vue'
+import KineticMarquee from './components/sections/KineticMarquee.vue'
 import About from './components/sections/About.vue'
 import Works from './components/sections/Works.vue'
 import Skills from './components/sections/Skills.vue'
@@ -15,19 +17,23 @@ import Contact from './components/sections/Contact.vue'
 import Footer from './components/layout/Footer.vue'
 import SpecDrawer from './components/ui/SpecDrawer.vue'
 import CommandPalette from './components/ui/CommandPalette.vue'
+import IntroCurtain from './components/ui/IntroCurtain.vue'
+import CustomCursorPill from './components/ui/CustomCursorPill.vue'
 
 const currentYear = new Date().getFullYear()
 const lang = ref('id')
 const themePref = ref('auto')
 const resolvedTheme = ref('light')
-const themeAnnouncement = ref('')
+const statusAnnouncement = ref('')
 const activeProject = ref(null)
 const isCommandPaletteOpen = ref(false)
+const introReady = ref(false)
 
 const {
   scrollProgress,
   activeSection,
   isScrolled,
+  prefersReducedMotion,
   initScrollMotion,
   scrollToSection,
   scrollToTop,
@@ -55,7 +61,7 @@ const formatThemeAnnouncement = (pref) => {
   return template.replace('{theme}', label)
 }
 
-const applyTheme = (pref) => {
+const applyThemeDirect = (pref) => {
   themePref.value = pref
   const matches = window.matchMedia('(prefers-color-scheme: dark)').matches
   const next = pref === 'auto' ? (matches ? 'dark' : 'light') : pref
@@ -65,12 +71,16 @@ const applyTheme = (pref) => {
   try {
     localStorage.setItem('portfolio-theme', pref)
   } catch (_) {}
-  themeAnnouncement.value = formatThemeAnnouncement(pref)
+  statusAnnouncement.value = formatThemeAnnouncement(pref)
+}
+
+const handleApplyTheme = (pref, event) => {
+  runThemeTransition(() => applyThemeDirect(pref), event, prefersReducedMotion.value)
 }
 
 let mediaQuery = null
 const onSchemeChange = () => {
-  if (themePref.value === 'auto') applyTheme('auto')
+  if (themePref.value === 'auto') applyThemeDirect('auto')
 }
 
 const toggleLang = () => {
@@ -78,6 +88,23 @@ const toggleLang = () => {
   try {
     localStorage.setItem('portfolio-lang', lang.value)
   } catch (_) {}
+}
+
+const onSoundToggled = (isEnabled) => {
+  statusAnnouncement.value = isEnabled ? c.value.soundAnnouncementOn : c.value.soundAnnouncementOff
+}
+
+const openProjectByTitle = (title) => {
+  const match = projects.value.find((p) => p.title === title)
+  if (match) activeProject.value = match
+}
+
+const navigateActiveProject = (delta) => {
+  if (!activeProject.value || !projects.value.length) return
+  const idx = projects.value.findIndex((p) => p.title === activeProject.value.title)
+  if (idx === -1) return
+  const nextIdx = (idx + delta + projects.value.length) % projects.value.length
+  activeProject.value = projects.value[nextIdx]
 }
 
 const onGlobalKeyDown = (e) => {
@@ -89,7 +116,11 @@ const onGlobalKeyDown = (e) => {
 
 watch(lang, (nextLang) => {
   document.documentElement.setAttribute('lang', nextLang)
-  themeAnnouncement.value = formatThemeAnnouncement(themePref.value)
+  statusAnnouncement.value = formatThemeAnnouncement(themePref.value)
+  if (activeProject.value) {
+    const refreshed = projects.value.find((p) => p.plateCode === activeProject.value.plateCode)
+    if (refreshed) activeProject.value = refreshed
+  }
 })
 
 let overlayLocked = false
@@ -119,7 +150,7 @@ onMounted(() => {
     const saved = localStorage.getItem('portfolio-theme')
     if (saved === 'auto' || saved === 'light' || saved === 'dark') pref = saved
   } catch (_) {}
-  applyTheme(pref)
+  applyThemeDirect(pref)
 
   mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
   if (mediaQuery.addEventListener) mediaQuery.addEventListener('change', onSchemeChange)
@@ -144,6 +175,9 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <IntroCurtain :c="c" @complete="introReady = true" />
+  <CustomCursorPill />
+
   <a
     href="#home"
     class="sr-only focus:not-sr-only fixed top-4 left-4 z-[250] bg-[var(--ink-primary)] text-[var(--ink-inverse)] px-4 py-2 rounded-lg font-semibold focus-visible:ring-2 focus-visible:ring-[var(--brand-coral)] focus-visible:ring-offset-2"
@@ -152,7 +186,7 @@ onUnmounted(() => {
   </a>
 
   <span class="sr-only" role="status" aria-live="polite">
-    {{ themeAnnouncement }}
+    {{ statusAnnouncement }}
   </span>
 
   <Navbar
@@ -163,14 +197,15 @@ onUnmounted(() => {
     :scrollProgress="scrollProgress"
     :isScrolled="isScrolled"
     @goToSection="scrollToSection"
-    @applyTheme="applyTheme"
+    @applyTheme="handleApplyTheme"
     @toggleLang="toggleLang"
     @openCmdPalette="isCommandPaletteOpen = true"
+    @soundToggled="onSoundToggled"
   />
 
-  <!-- Desktop Chapter Rail -->
+  <!-- Desktop Chapter Rail (only on >= 1400px viewports so it never overlaps 1280px content) -->
   <nav
-    class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3"
+    class="hidden min-[1400px]:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3"
     :aria-label="c.chapterRailAria"
   >
     <div class="relative flex flex-col items-end gap-2.5 pr-3">
@@ -215,13 +250,15 @@ onUnmounted(() => {
   </nav>
 
   <main id="main-content">
-    <Hero :c="c" @goToSection="scrollToSection" />
+    <Hero :c="c" :introReady="introReady" @goToSection="scrollToSection" />
+
+    <KineticMarquee :items="c.marqueeItems" />
 
     <About :c="c" />
 
-    <Works :c="c" :projects="projects" @selectProject="(p) => activeProject = p" />
+    <Works :c="c" :projects="projects" :lang="lang" @selectProject="(p) => activeProject = p" />
 
-    <Skills :c="c" :profile="profile" />
+    <Skills :c="c" :profile="profile" @openProjectByTitle="openProjectByTitle" />
 
     <Experience :c="c" :profile="profile" />
 
@@ -235,7 +272,10 @@ onUnmounted(() => {
       v-if="activeProject"
       :activeProject="activeProject"
       :c="c"
+      :lang="lang"
+      :canNavigate="projects.length > 1"
       @close="activeProject = null"
+      @navigate="navigateActiveProject"
     />
   </Transition>
 
@@ -249,8 +289,9 @@ onUnmounted(() => {
     @close="isCommandPaletteOpen = false"
     @goToSection="scrollToSection"
     @selectProject="(p) => { activeProject = p; isCommandPaletteOpen = false }"
-    @applyTheme="applyTheme"
+    @applyTheme="handleApplyTheme"
     @toggleLang="toggleLang"
+    @soundToggled="onSoundToggled"
   />
 </template>
 

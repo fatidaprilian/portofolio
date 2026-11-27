@@ -6,6 +6,7 @@ import ScrollTrigger from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const scrollProgress = ref(0)
+const scrollVelocity = ref(0)
 const activeSection = ref('home')
 const isScrolled = ref(false)
 const prefersReducedMotion = ref(false)
@@ -15,6 +16,7 @@ let motionCtx = null
 let mediaQuery = null
 let resizeRaf = null
 let focusTimer = null
+let velocityDecayTimer = null
 let lockCount = 0
 let trackedSections = ['home', 'about', 'works', 'skills', 'experience', 'contact']
 
@@ -43,6 +45,7 @@ const teardownMotionEngine = () => {
   if (typeof window !== 'undefined') {
     window.removeEventListener('scroll', updateNativeMetrics)
   }
+  scrollVelocity.value = 0
 }
 
 const buildScrollWatchers = () => {
@@ -88,10 +91,16 @@ const setupMotionEngine = () => {
     wheelMultiplier: 0.95
   })
 
-  lenis.on('scroll', ({ scroll, limit }) => {
+  lenis.on('scroll', ({ scroll, limit, velocity }) => {
     ScrollTrigger.update()
     scrollProgress.value = limit > 0 ? Math.min(1, Math.max(0, scroll / limit)) : 0
+    scrollVelocity.value = typeof velocity === 'number' ? velocity : 0
     isScrolled.value = scroll > 24
+
+    if (velocityDecayTimer) clearTimeout(velocityDecayTimer)
+    velocityDecayTimer = window.setTimeout(() => {
+      scrollVelocity.value = 0
+    }, 120)
   })
 
   gsap.ticker.add(lenisTicker)
@@ -213,6 +222,10 @@ export function useScrollMotion() {
       clearTimeout(focusTimer)
       focusTimer = null
     }
+    if (velocityDecayTimer) {
+      clearTimeout(velocityDecayTimer)
+      velocityDecayTimer = null
+    }
     if (resizeRaf) {
       cancelAnimationFrame(resizeRaf)
       resizeRaf = null
@@ -232,6 +245,7 @@ export function useScrollMotion() {
 
   return {
     scrollProgress,
+    scrollVelocity,
     activeSection,
     isScrolled,
     prefersReducedMotion,

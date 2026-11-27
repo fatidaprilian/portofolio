@@ -1,6 +1,8 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import { Menu, Search, X } from 'lucide-vue-next'
+import { Menu, Search, Volume2, VolumeX, X } from 'lucide-vue-next'
+import { spawnInkBurst } from '../../composables/useInkBurst'
+import { useTactileSound } from '../../composables/useTactileSound'
 
 defineProps({
   c: { type: Object, required: true },
@@ -11,12 +13,35 @@ defineProps({
   isScrolled: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['goToSection', 'applyTheme', 'toggleLang', 'openCmdPalette'])
+const emit = defineEmits(['goToSection', 'applyTheme', 'toggleLang', 'openCmdPalette', 'soundToggled'])
 const mobileMenuOpen = ref(false)
+const shortcutHint = ref('Ctrl K')
 
-const navigateTo = (id) => {
+const { soundEnabled, toggleSound, playClick, playTransition } = useTactileSound()
+
+const navigateTo = (id, event) => {
   mobileMenuOpen.value = false
+  if (event) spawnInkBurst(event)
+  playClick()
   emit('goToSection', id)
+}
+
+const onThemeClick = (pref, event) => {
+  if (event) spawnInkBurst(event)
+  playTransition()
+  emit('applyTheme', pref, event)
+}
+
+const onLangClick = (event) => {
+  if (event) spawnInkBurst(event)
+  playClick()
+  emit('toggleLang')
+}
+
+const onSoundClick = (event) => {
+  if (event) spawnInkBurst(event)
+  const next = toggleSound()
+  emit('soundToggled', next)
 }
 
 const onKeyDown = (e) => {
@@ -27,6 +52,14 @@ const onKeyDown = (e) => {
 
 onMounted(() => {
   window.addEventListener('keydown', onKeyDown)
+  const platform =
+    navigator.userAgentData?.platform ||
+    navigator.platform ||
+    navigator.userAgent ||
+    ''
+  if (/mac|iphone|ipad|ipod/i.test(platform)) {
+    shortcutHint.value = '⌘K'
+  }
 })
 
 onUnmounted(() => {
@@ -40,7 +73,7 @@ onUnmounted(() => {
       <button
         type="button"
         class="font-black text-lg sm:text-xl tracking-tight text-[var(--ink-primary)] flex items-center gap-0.5 min-h-[44px]"
-        @click="navigateTo('home')"
+        @click="navigateTo('home', $event)"
         :aria-label="c.brandHomeAria"
       >
         <span>FARID EKA</span><span class="text-[var(--brand-coral)] font-black text-2xl leading-none">;</span>
@@ -49,12 +82,12 @@ onUnmounted(() => {
       <button
         type="button"
         class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 min-h-[38px] rounded-xl bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] border border-[var(--comic-border)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)] text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
-        @click="emit('openCmdPalette')"
+        @click="playClick(); emit('openCmdPalette')"
         :aria-label="c.openCmdPaletteAria"
       >
         <Search class="w-3.5 h-3.5 text-[var(--brand-coral)]" aria-hidden="true" />
         <span class="font-bold text-[var(--ink-primary)]">{{ c.cmdBadge }}</span>
-        <kbd class="font-mono text-[10px] font-bold bg-[var(--canvas-bg)] border border-[var(--comic-border)] px-1.5 py-0.5 rounded text-[var(--ink-muted)]">⌘K</kbd>
+        <kbd class="font-mono text-[10px] font-bold bg-[var(--canvas-bg)] border border-[var(--comic-border)] px-1.5 py-0.5 rounded text-[var(--ink-muted)]">{{ shortcutHint }}</kbd>
       </button>
     </div>
 
@@ -62,48 +95,61 @@ onUnmounted(() => {
       <button
         type="button"
         :class="['nav-link', { 'is-active': activeSection === 'home' }]"
-        @click="navigateTo('home')"
+        @click="navigateTo('home', $event)"
       >
         {{ c.homeLabel }}
       </button>
       <button
         type="button"
         :class="['nav-link', { 'is-active': activeSection === 'about' }]"
-        @click="navigateTo('about')"
+        @click="navigateTo('about', $event)"
       >
         {{ c.aboutLabel }}
       </button>
       <button
         type="button"
         :class="['nav-link', { 'is-active': activeSection === 'works' }]"
-        @click="navigateTo('works')"
+        @click="navigateTo('works', $event)"
       >
         {{ c.worksLabel }}
       </button>
       <button
         type="button"
         :class="['nav-link', { 'is-active': activeSection === 'skills' }]"
-        @click="navigateTo('skills')"
+        @click="navigateTo('skills', $event)"
       >
         {{ c.skillsLabel }}
       </button>
       <button
         type="button"
         :class="['nav-link', { 'is-active': activeSection === 'experience' }]"
-        @click="navigateTo('experience')"
+        @click="navigateTo('experience', $event)"
       >
         {{ c.experienceLabel }}
       </button>
     </nav>
 
-    <div class="flex items-center gap-2 sm:gap-3">
+    <div class="flex items-center gap-2 sm:gap-2.5">
       <button
         type="button"
         class="sm:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-[var(--surface-panel)] border border-[var(--comic-border)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)] text-[var(--ink-primary)]"
-        @click="emit('openCmdPalette')"
+        @click="playClick(); emit('openCmdPalette')"
         :aria-label="c.openCmdPaletteAria"
       >
         <Search class="w-4 h-4 text-[var(--brand-coral)]" aria-hidden="true" />
+      </button>
+
+      <!-- Opt-In Micro Sound Toggle (muted by default) -->
+      <button
+        type="button"
+        class="min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] inline-flex items-center justify-center rounded-xl border border-[var(--comic-border)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)] text-[var(--ink-primary)] transition-colors"
+        :class="soundEnabled ? 'border-[var(--brand-coral)] text-[var(--brand-coral-text)]' : ''"
+        @click="onSoundClick"
+        :aria-pressed="soundEnabled"
+        :aria-label="soundEnabled ? c.soundToggleOnAria : c.soundToggleOffAria"
+      >
+        <Volume2 v-if="soundEnabled" class="w-4 h-4" aria-hidden="true" />
+        <VolumeX v-else class="w-4 h-4 text-[var(--ink-muted)]" aria-hidden="true" />
       </button>
 
       <!-- Theme Switcher (Desktop & Tablet) -->
@@ -116,7 +162,7 @@ onUnmounted(() => {
               ? 'bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
           ]"
-          @click="emit('applyTheme', 'auto')"
+          @click="onThemeClick('auto', $event)"
         >
           {{ c.themeLabels.auto }}
         </button>
@@ -128,7 +174,7 @@ onUnmounted(() => {
               ? 'bg-[var(--brand-coral)] text-[var(--ink-on-coral)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
           ]"
-          @click="emit('applyTheme', 'light')"
+          @click="onThemeClick('light', $event)"
         >
           {{ c.themeLabels.light }}
         </button>
@@ -140,7 +186,7 @@ onUnmounted(() => {
               ? 'bg-[var(--brand-mint)] text-[var(--ink-on-mint)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
           ]"
-          @click="emit('applyTheme', 'dark')"
+          @click="onThemeClick('dark', $event)"
         >
           {{ c.themeLabels.dark }}
         </button>
@@ -149,7 +195,7 @@ onUnmounted(() => {
       <button
         type="button"
         class="hidden sm:inline-flex btn-comic-primary text-xs sm:text-sm py-2 px-4 min-h-[40px]"
-        @click="navigateTo('contact')"
+        @click="navigateTo('contact', $event)"
       >
         {{ c.contactLabel }}
       </button>
@@ -157,7 +203,7 @@ onUnmounted(() => {
       <button
         type="button"
         class="font-mono text-xs font-black min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[40px] px-2.5 py-1.5 rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)] text-[var(--ink-primary)] transition-colors"
-        @click="emit('toggleLang')"
+        @click="onLangClick"
         :aria-label="c.switchLangAria"
       >
         {{ lang === 'id' ? 'EN' : 'ID' }}
@@ -166,7 +212,7 @@ onUnmounted(() => {
       <button
         type="button"
         class="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-[var(--comic-border)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)] text-[var(--ink-primary)] transition-colors"
-        @click="mobileMenuOpen = !mobileMenuOpen"
+        @click="playClick(); mobileMenuOpen = !mobileMenuOpen"
         :aria-expanded="mobileMenuOpen"
         :aria-label="mobileMenuOpen ? c.navCloseMenu : c.navOpenMenu"
       >
@@ -205,7 +251,7 @@ onUnmounted(() => {
               ? 'bg-[var(--brand-coral)] text-[var(--ink-on-coral)] border-[var(--comic-border)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)]'
               : 'bg-[var(--surface-panel)] text-[var(--ink-primary)] border-[var(--comic-border)]/40 hover:bg-[var(--surface-subtle)]'
           ]"
-          @click="navigateTo(sec.id)"
+          @click="navigateTo(sec.id, $event)"
         >
           {{ sec.label }}
         </button>
@@ -221,7 +267,7 @@ onUnmounted(() => {
                 ? 'bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)]'
                 : 'text-[var(--ink-muted)]'
             ]"
-            @click="emit('applyTheme', 'auto')"
+            @click="onThemeClick('auto', $event)"
           >
             {{ c.themeLabels.auto }}
           </button>
@@ -233,7 +279,7 @@ onUnmounted(() => {
                 ? 'bg-[var(--brand-coral)] text-[var(--ink-on-coral)] border border-[var(--comic-border)]'
                 : 'text-[var(--ink-muted)]'
             ]"
-            @click="emit('applyTheme', 'light')"
+            @click="onThemeClick('light', $event)"
           >
             {{ c.themeLabels.light }}
           </button>
@@ -245,7 +291,7 @@ onUnmounted(() => {
                 ? 'bg-[var(--brand-mint)] text-[var(--ink-on-mint)] border border-[var(--comic-border)]'
                 : 'text-[var(--ink-muted)]'
             ]"
-            @click="emit('applyTheme', 'dark')"
+            @click="onThemeClick('dark', $event)"
           >
             {{ c.themeLabels.dark }}
           </button>

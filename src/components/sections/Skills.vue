@@ -1,8 +1,10 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { Bot, Server, LayoutGrid, Activity } from 'lucide-vue-next'
+import { Bot, Server, LayoutGrid, Activity, ArrowUpRight } from 'lucide-vue-next'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
+import { spawnInkBurst } from '../../composables/useInkBurst'
+import { useTactileSound } from '../../composables/useTactileSound'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -11,7 +13,9 @@ const props = defineProps({
   profile: { type: Object, required: true }
 })
 
+const emit = defineEmits(['openProjectByTitle'])
 const sectionRef = ref(null)
+const { playClick } = useTactileSound()
 let mm = null
 
 const iconMap = {
@@ -48,6 +52,13 @@ const capabilities = computed(() => {
     }
   })
 })
+
+const openProofProject = (title, event) => {
+  if (!title) return
+  spawnInkBurst(event)
+  playClick()
+  emit('openProjectByTitle', title)
+}
 
 onMounted(() => {
   if (!sectionRef.value) return
@@ -91,7 +102,10 @@ onUnmounted(() => {
 <template>
   <section id="skills" ref="sectionRef" class="section-container" aria-labelledby="skills-heading">
     <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between pb-4">
-      <h2 id="skills-heading" class="display-section">{{ c.skillsTitle }}</h2>
+      <div class="flex items-baseline gap-3">
+        <span class="fraunces-accent text-2xl sm:text-3xl text-[var(--brand-coral-text)]" aria-hidden="true">04</span>
+        <h2 id="skills-heading" class="display-section">{{ c.skillsTitle }}</h2>
+      </div>
     </div>
 
     <div class="border-b border-[var(--comic-border)]/25">
@@ -99,14 +113,15 @@ onUnmounted(() => {
         v-for="(item, index) in capabilities"
         :key="item.id"
         data-skill-row
+        class="group"
       >
-        <div data-skill-divider class="skill-divider" aria-hidden="true" />
+        <div data-skill-divider class="skill-divider transition-colors group-hover:bg-[var(--brand-coral)]" aria-hidden="true" />
         <div
           data-skill-body
           class="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
         >
           <div class="lg:col-span-5 flex items-start gap-4">
-            <span class="font-mono text-sm font-black text-[var(--brand-coral-text)] pt-1.5 shrink-0">
+            <span class="fraunces-accent text-lg font-bold text-[var(--brand-coral-text)] pt-0.5 shrink-0">
               0{{ index + 1 }}
             </span>
             <div class="w-10 h-10 rounded-xl bg-[var(--surface-panel)] border border-[var(--comic-border)] flex items-center justify-center text-[var(--brand-coral)] shrink-0 shadow-[1.5px_1.5px_0px_var(--shadow-ink)]">
@@ -132,14 +147,27 @@ onUnmounted(() => {
             <p class="text-[var(--ink-muted)] text-sm sm:text-base leading-relaxed">
               {{ item.description }}
             </p>
-            <div class="flex flex-wrap gap-1.5">
-              <span
-                v-for="tech in item.technologies"
-                :key="tech"
-                class="comic-tag text-[10px] sm:text-[11px]"
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                <span
+                  v-for="tech in item.technologies"
+                  :key="tech"
+                  class="comic-tag text-[10px] sm:text-[11px]"
+                >
+                  {{ tech }}
+                </span>
+              </div>
+
+              <button
+                v-if="item.proofProjectTitle"
+                type="button"
+                class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] hover:bg-[var(--brand-sun)] hover:text-[var(--ink-on-sun)] text-[var(--ink-primary)] font-mono text-xs font-bold shadow-[1px_1px_0px_var(--shadow-ink)] transition-colors shrink-0"
+                :data-cursor="c.cursorCaseStudy"
+                @click="openProofProject(item.proofProjectTitle, $event)"
               >
-                {{ tech }}
-              </span>
+                <span>{{ c.skillsProofCta }} {{ item.proofProjectTitle }}</span>
+                <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
             </div>
           </div>
         </div>

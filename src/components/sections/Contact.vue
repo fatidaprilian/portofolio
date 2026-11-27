@@ -1,8 +1,10 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { Mail, Github, Linkedin, Copy, Check, Clock, Video, ArrowUpRight, Send } from 'lucide-vue-next'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
+import { spawnInkBurst } from '../../composables/useInkBurst'
+import { useTactileSound } from '../../composables/useTactileSound'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -17,6 +19,9 @@ const fieldErrors = ref({ name: '', email: '', message: '' })
 const formStatus = ref(null) // 'sending' | 'success' | 'mailto' | 'error'
 const emailCopied = ref(false)
 const currentTimeJakarta = ref('')
+const jakartaAvailabilityMode = ref('active') // 'active' | 'evening' | 'offline'
+
+const { playClick, playSuccess } = useTactileSound()
 
 let clockTimer = null
 let copyTimer = null
@@ -33,22 +38,77 @@ const updateJakartaTime = () => {
       second: '2-digit',
       hour12: false
     }).format(now)
+
+    const jakartaParts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Jakarta',
+      weekday: 'short',
+      hour: 'numeric',
+      hour12: false
+    }).formatToParts(now)
+
+    const weekday = jakartaParts.find((p) => p.type === 'weekday')?.value || 'Mon'
+    const hourNum = Number(jakartaParts.find((p) => p.type === 'hour')?.value || '12') % 24
+    const isSunday = weekday === 'Sun'
+
+    if (isSunday || hourNum < 8 || hourNum >= 22) {
+      jakartaAvailabilityMode.value = 'offline'
+    } else if (hourNum >= 18) {
+      jakartaAvailabilityMode.value = 'evening'
+    } else {
+      jakartaAvailabilityMode.value = 'active'
+    }
   } catch (_) {
     currentTimeJakarta.value = 'UTC+7'
+    jakartaAvailabilityMode.value = 'active'
   }
 }
 
-const copyEmailToClipboard = async () => {
+const availabilityHint = computed(() => {
+  if (jakartaAvailabilityMode.value === 'active') return props.c.contactHoursActive
+  if (jakartaAvailabilityMode.value === 'evening') return props.c.contactHoursEvening
+  return props.c.contactHoursOffline
+})
+
+const availabilityBadge = computed(() => {
+  if (jakartaAvailabilityMode.value === 'active') {
+    return {
+      text: props.c.contactStatusBadgeActive,
+      bg: 'var(--status-success-bg)',
+      fg: 'var(--status-success-text)',
+      border: 'var(--status-success-border)'
+    }
+  }
+  if (jakartaAvailabilityMode.value === 'evening') {
+    return {
+      text: props.c.contactStatusBadgeEvening,
+      bg: 'var(--status-warn-bg)',
+      fg: 'var(--status-warn-text)',
+      border: 'var(--status-warn-border)'
+    }
+  }
+  return {
+    text: props.c.contactStatusBadgeOffline,
+    bg: 'var(--surface-panel)',
+    fg: 'var(--ink-muted)',
+    border: 'var(--comic-border)'
+  }
+})
+
+const copyEmailToClipboard = async (event) => {
   const email = props.profile?.contactActions?.emailValue
   if (!email) return
+  if (event) spawnInkBurst(event)
   try {
     await navigator.clipboard.writeText(email)
     emailCopied.value = true
+    playSuccess()
     if (copyTimer) clearTimeout(copyTimer)
     copyTimer = window.setTimeout(() => {
       emailCopied.value = false
     }, 2500)
-  } catch (_) {}
+  } catch (_) {
+    playClick()
+  }
 }
 
 const validateForm = () => {
@@ -83,12 +143,15 @@ const fallbackToMailto = () => {
   formStatus.value = 'mailto'
 }
 
-const handleFormSubmit = async () => {
+const handleFormSubmit = async (event) => {
+  if (event) spawnInkBurst(event)
   if (!validateForm()) {
+    playClick()
     formStatus.value = 'error'
     return
   }
 
+  playClick()
   formStatus.value = 'sending'
   const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
 
@@ -119,6 +182,7 @@ const handleFormSubmit = async () => {
       const result = await response.json()
       if (result.success) {
         formStatus.value = 'success'
+        playSuccess()
         formState.value = { name: '', email: '', message: '' }
         fieldErrors.value = { name: '', email: '', message: '' }
       } else {
@@ -176,36 +240,44 @@ onUnmounted(() => {
 
 <template>
   <section id="contact" ref="sectionRef" class="section-container" aria-labelledby="contact-heading">
-    <div class="mb-10">
-      <h2 id="contact-heading" class="display-section">{{ c.contactTitle }}</h2>
-    </div>
-
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
       <div data-contact-reveal class="lg:col-span-6 flex flex-col gap-6">
-        <div class="text-3xl sm:text-4xl md:text-5xl font-black text-[var(--ink-primary)] tracking-tight leading-tight">
-          <span>{{ c.contactHeading1 }}</span><br />
-          <span class="text-[var(--brand-coral-text)]">{{ c.contactHeading2 }}</span>
+        <div class="flex items-baseline gap-3">
+          <span class="fraunces-accent text-2xl sm:text-3xl text-[var(--brand-coral-text)]" aria-hidden="true">06</span>
+          <h2 id="contact-heading" class="display-section">
+            <span>{{ c.contactHeadingLead }}</span><br />
+            <span class="fraunces-accent text-[var(--brand-coral-text)]">{{ c.contactHeadingAccent }}</span>
+          </h2>
         </div>
 
         <p class="text-base sm:text-lg text-[var(--ink-muted)] leading-relaxed max-w-lg">
           {{ c.contactBody }}
         </p>
 
-        <!-- Single Timezone Status Line -->
-        <div class="flex items-center justify-between max-w-md py-3 px-4 rounded-xl bg-[var(--surface-subtle)] border border-[var(--comic-border)]">
-          <div class="flex items-center gap-3">
-            <Clock class="w-4 h-4 text-[var(--brand-coral)] shrink-0" aria-hidden="true" />
-            <div class="flex flex-col">
-              <span class="text-xs font-bold text-[var(--ink-muted)]">{{ c.contactLocation }}</span>
-              <span class="font-mono text-sm font-bold text-[var(--ink-primary)]">{{ currentTimeJakarta }} WIB</span>
+        <!-- Realistic Jakarta Timezone & Working Hours Status -->
+        <div class="flex flex-col gap-2 max-w-md py-3.5 px-4 rounded-xl bg-[var(--surface-subtle)] border border-[var(--comic-border)]">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <Clock class="w-4 h-4 text-[var(--brand-coral)] shrink-0" aria-hidden="true" />
+              <div class="flex flex-col">
+                <span class="text-xs font-bold text-[var(--ink-muted)]">{{ c.contactLocation }}</span>
+                <span class="font-mono text-sm font-bold tabular-nums text-[var(--ink-primary)]">{{ currentTimeJakarta }} WIB</span>
+              </div>
             </div>
+            <span
+              class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0"
+              :style="{
+                background: availabilityBadge.bg,
+                color: availabilityBadge.fg,
+                borderColor: availabilityBadge.border
+              }"
+            >
+              {{ availabilityBadge.text }}
+            </span>
           </div>
-          <span
-            class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border"
-            style="background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border);"
-          >
-            {{ c.contactStatusOnline }}
-          </span>
+          <p class="text-xs font-medium text-[var(--ink-muted)] pl-7">
+            {{ availabilityHint }}
+          </p>
         </div>
 
         <!-- Consolidated Contact Channels List -->
@@ -214,6 +286,7 @@ onUnmounted(() => {
             <a
               :href="`mailto:${profile.contactActions.emailValue}`"
               class="flex items-center gap-3 text-[var(--ink-primary)] hover:text-[var(--brand-coral-text)] font-bold text-sm transition-colors truncate min-h-[44px]"
+              :data-cursor="c.cursorOpenLink"
             >
               <Mail class="w-4 h-4 text-[var(--brand-coral)] shrink-0" aria-hidden="true" />
               <span class="truncate">{{ profile.contactActions.emailValue }}</span>
@@ -221,7 +294,8 @@ onUnmounted(() => {
             <button
               type="button"
               class="min-h-[38px] px-3 py-1.5 rounded-lg text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--comic-border)] transition-colors text-xs font-mono font-bold flex items-center gap-1.5 shrink-0"
-              @click="copyEmailToClipboard"
+              :data-cursor="c.cursorCopy"
+              @click="copyEmailToClipboard($event)"
               :aria-label="c.contactCopyEmailAction"
             >
               <Check v-if="emailCopied" class="w-3.5 h-3.5 text-[var(--brand-mint-text)]" aria-hidden="true" />
@@ -236,6 +310,7 @@ onUnmounted(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
+              :data-cursor="c.cursorOpenLink"
             >
               <div class="flex items-center gap-3">
                 <Video class="w-4 h-4 text-[var(--brand-mint-text)] shrink-0" aria-hidden="true" />
@@ -254,6 +329,7 @@ onUnmounted(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
+              :data-cursor="c.cursorOpenLink"
             >
               <div class="flex items-center gap-3">
                 <Github class="w-4 h-4 text-[var(--ink-primary)] shrink-0" aria-hidden="true" />
@@ -269,6 +345,7 @@ onUnmounted(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
+              :data-cursor="c.cursorOpenLink"
             >
               <div class="flex items-center gap-3">
                 <Linkedin class="w-4 h-4 text-[var(--brand-sky)] shrink-0" aria-hidden="true" />
