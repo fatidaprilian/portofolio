@@ -29,7 +29,7 @@ const careerProfileSource = {
         title: 'Web Development Intern',
         role: 'Dinas Komunikasi dan Informatika Kabupaten Bogor (Cibinong, Bogor · Tatap Muka)',
         description:
-          'Membangun ulang dan menyempurnakan satu aplikasi web internal instansi dari sistem lama dengan dokumentasi minimal melalui penelusuran logika bisnis secara mandiri. Memisahkan aturan pembobotan organisasi dan bidang yang sebelumnya ambigu, serta menyempurnakan antarmuka berdasarkan masukan langsung pemangku kepentingan bidang.',
+          'Membangun ulang dan menyempurnakan aplikasi web evaluasi internal instansi melalui penelusuran logika penilaian sistem lama, pengerasan keamanan sesi, validasi input, dan tata letak laporan PDF. Membakukan aturan pembobotan bidang dan indikator di antarmuka, validasi, serta pengujian otomatis berdasarkan masukan langsung pemangku kepentingan.',
         technologies: ['Laravel', 'PHP', 'Tailwind CSS', 'Alpine.js', 'Chart.js', 'Vite'],
         impact: 'Sertifikat Magang Resmi'
       },
@@ -141,7 +141,7 @@ const careerProfileSource = {
         title: 'Web Development Intern',
         role: 'Department of Communication and Informatics, Bogor Regency (Cibinong, Indonesia · On-site)',
         description:
-          'Rebuilt and improved an internal regional government web application from a legacy system with minimal documentation by independently reverse-engineering its business logic. Separated previously conflated organizational and division weighting rules and iterated on the interface based on direct stakeholder feedback.',
+          'Rebuilt and improved an internal evaluation web application by reverse-engineering legacy scoring logic with minimal documentation while hardening session security, input validation, and PDF report layouts. Standardized category/division weights versus indicator weights across UI, validation, and automated tests, iterating from direct stakeholder feedback.',
         technologies: ['Laravel', 'PHP', 'Tailwind CSS', 'Alpine.js', 'Chart.js', 'Vite'],
         impact: 'Official Internship Certificate'
       },
