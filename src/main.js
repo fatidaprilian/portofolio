@@ -1,8 +1,8 @@
 import { createApp } from 'vue'
 
-// Voice triplet — full Fraunces variable axes (SOFT, WONK, opsz, italic) + Inter & JetBrains Mono.
-import '@fontsource-variable/fraunces/full.css'
-import '@fontsource-variable/fraunces/full-italic.css'
+// Voice triplet — lightweight Fraunces weight + italic axes alongside Inter & JetBrains Mono.
+import '@fontsource-variable/fraunces/wght.css'
+import '@fontsource-variable/fraunces/wght-italic.css'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 

@@ -1,9 +1,13 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import { useElementVisibility } from '@vueuse/core'
 
 const props = defineProps({
   lang: { type: String, default: 'id' }
 })
+
+const hostRef = ref(null)
+const isVisible = useElementVisibility(hostRef)
 
 const labels = computed(() =>
   props.lang === 'en'
@@ -27,7 +31,7 @@ const labels = computed(() =>
 </script>
 
 <template>
-  <div class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-4 sm:p-5 select-none">
+  <div ref="hostRef" class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-4 sm:p-5 select-none">
     <div class="flex items-center justify-between gap-2">
       <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)]">
         {{ labels.badge }}
@@ -38,35 +42,35 @@ const labels = computed(() =>
     </div>
 
     <svg
-      viewBox="0 0 400 132"
-      class="w-full h-auto max-h-[135px]"
+      viewBox="0 0 400 156"
+      class="w-full h-auto my-auto"
       role="img"
       :aria-label="labels.footer"
     >
-      <line x1="74" y1="64" x2="326" y2="64" stroke="var(--comic-border)" stroke-width="2" stroke-opacity="0.25" />
+      <line x1="74" y1="78" x2="326" y2="78" stroke="var(--comic-border)" stroke-width="2" stroke-opacity="0.25" />
       <line
         x1="74"
-        y1="64"
+        y1="78"
         x2="326"
-        y2="64"
+        y2="78"
         stroke="var(--brand-coral)"
         stroke-width="2.5"
         stroke-dasharray="8 10"
-        class="chain-pulse"
+        :class="['chain-pulse', { 'is-paused': !isVisible }]"
       />
 
       <!-- Node 1 -->
-      <rect x="14" y="38" width="104" height="52" rx="10" fill="var(--surface-panel)" stroke="var(--comic-border)" stroke-width="1.5" />
-      <text x="66" y="68" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">{{ labels.step1 }}</text>
+      <rect x="14" y="52" width="104" height="52" rx="8" fill="var(--surface-panel)" stroke="var(--comic-border)" stroke-width="1.5" />
+      <text x="66" y="82" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">{{ labels.step1 }}</text>
 
       <!-- Node 2 -->
-      <rect x="146" y="28" width="108" height="72" rx="12" fill="var(--brand-sun)" stroke="var(--comic-border)" stroke-width="1.5" />
-      <text x="200" y="60" text-anchor="middle" class="fill-[var(--ink-on-sun)] font-mono text-[11px] font-black">{{ labels.step2 }}</text>
-      <text x="200" y="78" text-anchor="middle" class="fill-[var(--ink-on-sun)] font-mono text-[9px] font-bold">{{ labels.sub2 }}</text>
+      <rect x="146" y="40" width="108" height="76" rx="8" fill="var(--brand-sun)" stroke="var(--comic-border)" stroke-width="1.5" />
+      <text x="200" y="73" text-anchor="middle" class="fill-[var(--ink-on-sun)] font-mono text-[11px] font-black">{{ labels.step2 }}</text>
+      <text x="200" y="93" text-anchor="middle" class="fill-[var(--ink-on-sun)] font-mono text-[9px] font-bold">{{ labels.sub2 }}</text>
 
       <!-- Node 3 -->
-      <rect x="282" y="38" width="104" height="52" rx="10" fill="var(--brand-mint)" stroke="var(--comic-border)" stroke-width="1.5" />
-      <text x="334" y="68" text-anchor="middle" class="fill-[var(--ink-on-mint)] font-mono text-[10px] font-black">{{ labels.step3 }}</text>
+      <rect x="282" y="52" width="104" height="52" rx="8" fill="var(--brand-mint)" stroke="var(--comic-border)" stroke-width="1.5" />
+      <text x="334" y="82" text-anchor="middle" class="fill-[var(--ink-on-mint)] font-mono text-[10px] font-black">{{ labels.step3 }}</text>
     </svg>
   </div>
 </template>
@@ -74,6 +78,9 @@ const labels = computed(() =>
 <style scoped>
 .chain-pulse {
   animation: chain-flow 1.8s linear infinite;
+}
+.chain-pulse.is-paused {
+  animation-play-state: paused;
 }
 
 @keyframes chain-flow {

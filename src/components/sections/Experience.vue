@@ -181,7 +181,6 @@ onUnmounted(() => {
                     target="_blank"
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--ink-on-mint)] bg-[var(--brand-mint)] hover:bg-[var(--brand-sun)] border border-[var(--comic-border)] px-2.5 py-0.5 rounded shadow-[1px_1px_0px_var(--shadow-ink)] transition-colors"
-                    :data-cursor="c.cursorOpenLink"
                     :aria-label="`${c.verifyRoleAria} ${item.title}`"
                   >
                     <span>{{ item.impact }}</span>

@@ -6,8 +6,6 @@ import Flip from 'gsap/Flip'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import ProjectVisual from '../visuals/ProjectVisual.vue'
 import { useScrollMotion } from '../../composables/useScrollMotion'
-import { spawnInkBurst } from '../../composables/useInkBurst'
-import { useTactileSound } from '../../composables/useTactileSound'
 
 gsap.registerPlugin(ScrollTrigger, Flip)
 
@@ -20,7 +18,6 @@ const props = defineProps({
 const emit = defineEmits(['selectProject'])
 
 const { prefersReducedMotion, refreshScrollTriggers } = useScrollMotion()
-const { playClick, playSuccess } = useTactileSound()
 
 const sectionRef = ref(null)
 const viewMode = ref('grid')
@@ -32,6 +29,11 @@ const hoveredProjectIndex = ref(null)
 
 const flagshipProject = computed(() => props.projects?.[0] || null)
 const secondaryProjects = computed(() => props.projects?.slice(1) || [])
+
+const isWideFeature = (index) =>
+  viewMode.value === 'grid' &&
+  index === secondaryProjects.value.length - 1 &&
+  secondaryProjects.value.length % 2 === 1
 
 let xTo = null
 let yTo = null
@@ -78,10 +80,8 @@ const onProjectLeave = () => {
   if (rotTo) rotTo(0)
 }
 
-const switchViewMode = async (nextMode, event) => {
+const switchViewMode = async (nextMode) => {
   if (viewMode.value === nextMode) return
-  if (event) spawnInkBurst(event)
-  playClick()
   hoveredProjectIndex.value = null
 
   if (prefersReducedMotion.value || !showcaseRef.value) {
@@ -111,25 +111,21 @@ const switchViewMode = async (nextMode, event) => {
   })
 }
 
-const openProject = (project, event) => {
-  if (event) spawnInkBurst(event)
-  playClick()
+const openProject = (project) => {
   emit('selectProject', project)
 }
 
-const copyInstallCommand = async (cmd, event) => {
+const copyInstallCommand = async (cmd) => {
   if (!cmd) return
-  if (event) spawnInkBurst(event)
   try {
     await navigator.clipboard.writeText(cmd)
     cmdCopied.value = true
-    playSuccess()
     if (cmdTimer) clearTimeout(cmdTimer)
     cmdTimer = window.setTimeout(() => {
       cmdCopied.value = false
     }, 2400)
-  } catch (_) {
-    playClick()
+  } catch (err) {
+    console.warn('Clipboard copy failed:', err)
   }
 }
 
@@ -215,16 +211,16 @@ onUnmounted(() => {
         <h2 id="works-heading" class="display-section">{{ c.worksTitle }}</h2>
       </div>
 
-      <div class="flex items-center bg-[var(--surface-panel)] border border-[var(--comic-border)] rounded-xl p-1 shadow-[1px_1px_0px_var(--shadow-ink)] self-start md:self-auto gap-1">
+      <div class="flex items-center bg-[var(--surface-panel)] border border-[var(--comic-border)] rounded-lg p-1 shadow-[1px_1px_0px_var(--shadow-ink)] self-start md:self-auto gap-1">
         <button
           type="button"
           :class="[
-            'flex items-center gap-2 px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-bold transition-colors',
+            'flex items-center gap-2 px-3 py-1.5 min-h-[44px] sm:min-h-[38px] rounded-md text-xs font-bold transition-colors',
             viewMode === 'grid'
               ? 'bg-[var(--brand-coral)] text-[var(--ink-on-coral)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
           ]"
-          @click="switchViewMode('grid', $event)"
+          @click="switchViewMode('grid')"
           :aria-pressed="viewMode === 'grid'"
           :aria-label="c.viewModeGrid"
         >
@@ -234,12 +230,12 @@ onUnmounted(() => {
         <button
           type="button"
           :class="[
-            'flex items-center gap-2 px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-bold transition-colors',
+            'flex items-center gap-2 px-3 py-1.5 min-h-[44px] sm:min-h-[38px] rounded-md text-xs font-bold transition-colors',
             viewMode === 'list'
               ? 'bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
           ]"
-          @click="switchViewMode('list', $event)"
+          @click="switchViewMode('list')"
           :aria-pressed="viewMode === 'list'"
           :aria-label="c.viewModeList"
         >
@@ -249,22 +245,22 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- Flagship Spotlight (Theme-Harmonious Editorial Surface) -->
+    <!-- Flagship Spotlight -->
     <article
       v-if="flagshipProject"
       data-work-card
-      class="comic-panel bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] shadow-comic-lg rounded-[22px] p-6 sm:p-8 lg:p-10 mb-10 relative overflow-hidden"
+      class="specimen-plate p-6 sm:p-8 lg:p-10 mb-10 relative overflow-hidden"
     >
       <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1 bg-[var(--brand-coral)]" />
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div class="lg:col-span-7 flex flex-col gap-5">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span class="font-mono text-xs font-black px-2.5 py-1 rounded-md bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]">
+            <span class="font-mono text-xs font-black px-2.5 py-1 rounded bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]">
               {{ c.worksFlagshipLabel }}
             </span>
             <span class="font-mono text-xs font-bold text-[var(--ink-muted)]">
-              {{ flagshipProject.plateCode }} · {{ flagshipProject.year }}
+              #01 · {{ flagshipProject.plateCode }} · {{ flagshipProject.year }}
             </span>
           </div>
 
@@ -281,16 +277,20 @@ onUnmounted(() => {
             {{ flagshipProject.summary }}
           </p>
 
-          <!-- Factual Architecture Strip -->
+          <!-- Architectural Specification Strip -->
           <dl
             v-if="flagshipProject.flagshipMetrics?.length"
-            class="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-xl bg-[var(--surface-subtle)] border border-[var(--comic-border)]/30 px-4 py-3.5"
+            class="grid grid-cols-1 sm:grid-cols-3 border-y border-[var(--comic-border)]/30 sm:divide-x sm:divide-[var(--comic-border)]/25 py-3.5 gap-3 sm:gap-0"
           >
-            <div v-for="metric in flagshipProject.flagshipMetrics" :key="metric.label">
+            <div
+              v-for="metric in flagshipProject.flagshipMetrics"
+              :key="metric.label"
+              class="sm:px-4 first:sm:pl-0 last:sm:pr-0"
+            >
               <dt class="font-mono text-[11px] font-semibold text-[var(--ink-muted)]">
                 {{ metric.label }}
               </dt>
-              <dd class="mt-1 font-mono text-lg sm:text-xl font-black tabular-nums text-[var(--ink-primary)]">
+              <dd class="mt-1 text-sm sm:text-base font-bold text-[var(--ink-primary)]">
                 {{ metric.value }}
               </dd>
             </div>
@@ -300,8 +300,7 @@ onUnmounted(() => {
             <button
               type="button"
               class="btn-comic-primary min-h-[44px]"
-              :data-cursor="c.cursorCaseStudy"
-              @click="openProject(flagshipProject, $event)"
+              @click="openProject(flagshipProject)"
             >
               <span>{{ c.ctaDetails }}</span>
               <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
@@ -313,8 +312,6 @@ onUnmounted(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="btn-comic-secondary min-h-[44px]"
-              :data-cursor="c.cursorOpenLink"
-              @click="spawnInkBurst($event); playClick()"
             >
               <span>{{ c.drawerLiveSite }}</span>
               <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
@@ -323,9 +320,8 @@ onUnmounted(() => {
             <button
               v-if="flagshipProject.installCmd"
               type="button"
-              class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-[var(--comic-border)] bg-[var(--surface-subtle)] hover:border-[var(--brand-coral)] text-[var(--ink-primary)] font-mono text-xs font-bold transition-colors"
-              :data-cursor="c.cursorCopy"
-              @click="copyInstallCommand(flagshipProject.installCmd, $event)"
+              class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-[var(--comic-border)] bg-[var(--surface-subtle)] hover:border-[var(--brand-coral)] text-[var(--ink-primary)] font-mono text-xs font-bold transition-colors"
+              @click="copyInstallCommand(flagshipProject.installCmd)"
             >
               <Terminal class="w-3.5 h-3.5 text-[var(--brand-coral-text)] shrink-0" aria-hidden="true" />
               <span class="truncate max-w-[210px] sm:max-w-none">{{ flagshipProject.installCmd }}</span>
@@ -343,10 +339,9 @@ onUnmounted(() => {
           <button
             type="button"
             data-work-frame
-            class="w-full aspect-video rounded-2xl overflow-hidden border-[1.5px] border-[var(--comic-border)] bg-[var(--surface-subtle)] block group cursor-pointer shadow-[2px_2px_0px_var(--shadow-ink)]"
-            :data-cursor="c.cursorCaseStudy"
+            class="w-full aspect-video rounded-[8px] overflow-hidden border-[1.5px] border-[var(--comic-border)] bg-[var(--surface-subtle)] block group cursor-pointer shadow-[2px_2px_0px_var(--shadow-ink)]"
             :aria-label="`${c.worksViewDetailsAria} ${flagshipProject.title}`"
-            @click="openProject(flagshipProject, $event)"
+            @click="openProject(flagshipProject)"
           >
             <ProjectVisual :project="flagshipProject" :lang="lang" imgAttr />
           </button>
@@ -354,7 +349,7 @@ onUnmounted(() => {
       </div>
     </article>
 
-    <!-- GSAP Flip Morphing Showcase (Single Multi-Column Card Grid on Page) -->
+    <!-- GSAP Flip Morphing Showcase -->
     <div
       ref="showcaseRef"
       :class="
@@ -371,70 +366,79 @@ onUnmounted(() => {
         :data-flip-id="`work-${project.plateCode}`"
         data-work-flip
         data-work-card
-        :class="
-          viewMode === 'grid'
-            ? 'comic-panel-interactive bg-[var(--surface-panel)]'
-            : ''
-        "
+        :class="[
+          viewMode === 'grid' ? 'comic-panel-interactive bg-[var(--surface-panel)]' : '',
+          isWideFeature(index) ? 'md:col-span-2' : ''
+        ]"
       >
         <!-- Grid Mode Layout -->
         <button
           v-if="viewMode === 'grid'"
           type="button"
-          class="w-full h-full p-5 sm:p-6 flex flex-col justify-between text-left cursor-pointer group rounded-[18px]"
-          :data-cursor="c.cursorCaseStudy"
-          @click="openProject(project, $event)"
+          :class="[
+            'w-full h-full p-5 sm:p-6 text-left cursor-pointer group rounded-[8px]',
+            isWideFeature(index)
+              ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center'
+              : 'flex flex-col justify-between'
+          ]"
+          @click="openProject(project)"
           :aria-label="`${c.worksViewDetailsAria} ${project.title}`"
         >
-          <div class="w-full">
-            <div
-              data-work-frame
-              class="w-full aspect-video rounded-xl overflow-hidden border-[1.5px] border-[var(--comic-border)] bg-[var(--surface-subtle)] mb-5 relative"
-            >
-              <ProjectVisual :project="project" :lang="lang" imgAttr compact />
+          <div
+            data-work-frame
+            :class="[
+              'w-full aspect-video rounded-[8px] overflow-hidden border-[1.5px] border-[var(--comic-border)] bg-[var(--surface-subtle)] relative',
+              isWideFeature(index) ? 'lg:col-span-6' : 'mb-5'
+            ]"
+          >
+            <ProjectVisual :project="project" :lang="lang" imgAttr compact />
+          </div>
 
-              <div class="absolute top-3 right-3">
-                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]">
+          <div
+            :class="
+              isWideFeature(index)
+                ? 'lg:col-span-6 flex flex-col justify-between h-full'
+                : 'w-full flex flex-col flex-1 justify-between'
+            "
+          >
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-[var(--ink-muted)] mb-2">
+                <span>#0{{ index + 2 }} · {{ project.plateCode }}</span>
+                <span class="px-2 py-0.5 rounded bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]">
                   {{ project.year }}
                 </span>
               </div>
 
-              <div class="absolute bottom-3 left-3">
-                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[var(--surface-panel)] text-[var(--ink-primary)] border border-[var(--comic-border)]">
-                  #0{{ index + 2 }}
+              <div class="flex items-start justify-between gap-4 mb-1.5">
+                <h3 class="text-xl sm:text-2xl font-black tracking-tight text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">
+                  {{ project.title }}
+                </h3>
+                <span
+                  aria-hidden="true"
+                  class="w-8 h-8 rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] flex items-center justify-center group-hover:bg-[var(--brand-coral)] group-hover:text-[var(--ink-on-coral)] shadow-[1px_1px_0px_var(--shadow-ink)] transition-colors shrink-0"
+                >
+                  <ArrowUpRight class="w-4 h-4" />
                 </span>
               </div>
+
+              <p class="fraunces-accent text-sm text-[var(--brand-mint-text)] mb-3">
+                {{ project.role }}
+              </p>
+
+              <p class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed mb-6">
+                {{ project.summary }}
+              </p>
             </div>
 
-            <div class="flex items-start justify-between gap-4 mb-1.5">
-              <h3 class="text-xl sm:text-2xl font-black tracking-tight text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">
-                {{ project.title }}
-              </h3>
+            <div class="w-full flex flex-wrap gap-1.5 pt-4 border-t border-[var(--comic-border)]/15">
               <span
-                aria-hidden="true"
-                class="w-8 h-8 rounded-xl border border-[var(--comic-border)] bg-[var(--surface-panel)] flex items-center justify-center group-hover:bg-[var(--brand-coral)] group-hover:text-[var(--ink-on-coral)] shadow-[1px_1px_0px_var(--shadow-ink)] transition-colors shrink-0"
+                v-for="tag in project.tags"
+                :key="tag"
+                class="comic-tag text-[10px] sm:text-[11px]"
               >
-                <ArrowUpRight class="w-4 h-4" />
+                {{ tag }}
               </span>
             </div>
-
-            <p class="fraunces-accent text-sm text-[var(--brand-mint-text)] mb-3">
-              {{ project.role }}
-            </p>
-
-            <p class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed mb-6">
-              {{ project.summary }}
-            </p>
-          </div>
-
-          <div class="w-full flex flex-wrap gap-1.5 pt-4 border-t border-[var(--comic-border)]/15">
-            <span
-              v-for="tag in project.tags"
-              :key="tag"
-              class="comic-tag text-[10px] sm:text-[11px]"
-            >
-              {{ tag }}
-            </span>
           </div>
         </button>
 
@@ -443,9 +447,8 @@ onUnmounted(() => {
           v-else
           type="button"
           class="w-full py-5 px-2 sm:px-3 cursor-pointer hover:bg-[var(--surface-subtle)]/60 transition-colors group text-left"
-          :data-cursor="c.cursorCaseStudy"
           @mouseenter="onProjectEnter($event, index)"
-          @click="openProject(project, $event)"
+          @click="openProject(project)"
           :aria-label="`${c.worksViewDetailsAria} ${project.title}`"
         >
           <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -473,7 +476,7 @@ onUnmounted(() => {
               </div>
               <span
                 aria-hidden="true"
-                class="w-9 h-9 rounded-xl border border-[var(--comic-border)] bg-[var(--surface-panel)] flex items-center justify-center group-hover:bg-[var(--brand-coral)] group-hover:text-[var(--ink-on-coral)] shadow-[1px_1px_0px_var(--shadow-ink)] transition-colors"
+                class="w-9 h-9 rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] flex items-center justify-center group-hover:bg-[var(--brand-coral)] group-hover:text-[var(--ink-on-coral)] shadow-[1px_1px_0px_var(--shadow-ink)] transition-colors"
               >
                 <ArrowUpRight class="w-4 h-4" />
               </span>
@@ -489,12 +492,10 @@ onUnmounted(() => {
       target="_blank"
       rel="noopener noreferrer"
       class="mt-8 comic-panel-interactive p-5 sm:p-6 bg-[var(--surface-panel)] border-dashed hover:border-solid flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group"
-      :data-cursor="c.cursorOpenLink"
       :aria-label="c.moreProjectsTitle"
-      @click="spawnInkBurst($event); playClick()"
     >
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-[var(--surface-subtle)] border border-[var(--comic-border)] flex items-center justify-center text-[var(--brand-coral)] shrink-0 shadow-[1.5px_1.5px_0px_var(--shadow-ink)]">
+        <div class="w-12 h-12 rounded-lg bg-[var(--surface-subtle)] border border-[var(--comic-border)] flex items-center justify-center text-[var(--brand-coral-text)] shrink-0 shadow-[1.5px_1.5px_0px_var(--shadow-ink)]">
           <Github class="w-6 h-6" aria-hidden="true" />
         </div>
         <div>
@@ -523,7 +524,7 @@ onUnmounted(() => {
       v-if="viewMode === 'list' && !prefersReducedMotion"
       ref="revealRef"
       aria-hidden="true"
-      class="pointer-events-none fixed top-0 left-0 z-50 overflow-hidden rounded-2xl border-2 border-[var(--comic-border)] bg-[var(--surface-panel)] shadow-comic-lg transition-opacity duration-200 ease-out hidden md:block will-change-transform"
+      class="pointer-events-none fixed top-0 left-0 z-50 overflow-hidden rounded-[10px] border-2 border-[var(--comic-border)] bg-[var(--surface-panel)] shadow-comic-lg transition-opacity duration-200 ease-out hidden md:block will-change-transform"
       :class="hoveredProjectIndex !== null ? 'opacity-100' : 'opacity-0'"
       style="width: 360px; height: 225px;"
     >

@@ -1,17 +1,12 @@
 export const copy = {
   id: {
     skip: 'Lewati ke konten utama',
-    issue: 'Portofolio Proyek',
-    eyebrow: 'Rekayasa Web & Sistem',
     coverHeadline: ['Farid Eka;', 'Software & Systems Engineer'],
     coverBody:
-      'Software engineer yang berfokus membangun sistem web skala produksi, integrasi backend yang kokoh, dan perangkat rekayasa AI.',
+      'Software engineer yang fokus membangun sistem web skala produksi, integrasi backend yang kokoh, dan perkakas rekayasa AI.',
     ctaView: 'Lihat Proyek',
     ctaContact: 'Hubungi',
     ctaDownloadCv: 'Unduh CV Lengkap',
-
-    introSubtitle: 'Portofolio Rekayasa & Antarmuka Web',
-    introSkip: 'Lewati Intro',
 
     marqueeItems: [
       'Sistem Web Produksi',
@@ -35,29 +30,22 @@ export const copy = {
     switchLangAria: 'Ganti bahasa ke Inggris',
     brandHomeAria: 'Beranda Farid Eka Aprilian',
     themeActiveAnnouncement: 'Tema {theme} aktif',
-    chapterRailAria: 'Progres bagian halaman',
-    soundToggleOnAria: 'Matikan suara klik halus',
-    soundToggleOffAria: 'Aktifkan suara klik halus',
-    soundAnnouncementOn: 'Suara interaksi aktif',
-    soundAnnouncementOff: 'Suara interaksi dibisukan',
+    themeCycleAria: 'Ubah tema tampilan (saat ini: {theme})',
 
     availabilityStatus: 'Terbuka untuk diskusi proyek baru & peluang kerja',
-    heroStampGpa: 'IPK 3.98',
+    heroPlateCaption: 'Edisi 2026 · Depok / Jakarta',
     viewModeList: 'Tampilan Daftar',
     viewModeGrid: 'Tampilan Kisi',
     cmdPrompt: 'Cari proyek, keahlian, atau halaman...',
     cmdBadge: 'Menu Cepat',
     cmdCopyEmail: 'Salin Email',
-    cmdMeeting: 'Jadwalkan Panggilan (Google Meet)',
+    cmdMeeting: 'Jadwalkan Panggilan Google Meet',
     cmdMeetingSub: 'Diskusi teknis 30 menit',
-    cmdDownloadResume: 'Unduh CV (PDF)',
+    cmdDownloadResume: 'Unduh CV PDF',
     cmdResumeSub: 'Dokumen PDF',
-    cmdToggleTheme: 'Ganti Tema (Terang / Gelap)',
+    cmdToggleTheme: 'Ubah Tema Tampilan',
     cmdThemeCurrentPrefix: 'Saat ini:',
-    cmdToggleLang: 'Ganti Bahasa (ID / EN)',
-    cmdToggleSound: 'Suara Klik Halus (Aktif / Bisu)',
-    cmdSoundOn: 'Aktif',
-    cmdSoundOff: 'Bisu',
+    cmdToggleLang: 'Ganti Bahasa Antarmuka',
     cmdCopied: 'Tersalin!',
     cmdKeyNavigate: 'Navigasi',
     cmdKeySelect: 'Pilih',
@@ -68,96 +56,73 @@ export const copy = {
     cmdGroupActions: 'Aksi',
     cmdEmpty: 'Tidak ada hasil yang cocok.',
 
-    quickStatsRole: 'Full-Stack & Systems Engineer',
-
     aboutTitle: 'Latar Belakang & Prinsip Rekayasa',
     aboutBodyP1:
-      'Saya seorang software engineer dari Depok/Jakarta. Keseharian saya banyak berkutat dengan perancangan arsitektur backend, optimasi database, integrasi sistem pihak ketiga (seperti ERP dan webhook), hingga pembuatan antarmuka web yang bersih dan responsif.',
+      'Saya seorang software engineer berbasis di Depok/Jakarta. Keseharian saya berfokus pada perancangan arsitektur backend, pemodelan database, integrasi sistem seperti ERP dan webhook, serta antarmuka web yang bersih dan responsif.',
     aboutBodyP2:
-      'Saya juga mengembangkan paket open-source @ryuenn3123/agentic-senior-core yang digunakan oleh komunitas pengembang AI coding. Bagi saya, kode yang baik adalah kode yang sederhana, mudah dirawat tim, dan benar-benar menyelesaikan masalah nyata.',
+      'Di luar proyek klien, saya juga mengelola library open-source untuk standar kerja AI coding agent. Bagi saya, kode terbaik adalah yang sederhana, mudah dirawat tim, dan menyelesaikan masalah nyata.',
     aboutPullQuote: '“Kode terbaik adalah yang sederhana, mudah dipahami rekan tim, dan tidak berlebihan.”',
 
     highlightsTitle: 'Sekilas Profil',
     highlights: [
       { label: 'Domisili', value: 'Depok / Jakarta, Indonesia' },
       { label: 'Pendidikan', value: 'S1 Teknologi Informasi — UBSI Depok (IPK 3.98)' },
-      { label: 'Fokus Utama', value: 'Full-Stack Web, Backend Terdistribusi & Perkakas AI' },
-      { label: 'Sumber Terbuka', value: 'Pembuat @ryuenn3123/agentic-senior-core' }
+      { label: 'Fokus Utama', value: 'Full-Stack Web, Backend Terdistribusi & AI Tooling' },
+      { label: 'Open Source', value: 'Pembuat @ryuenn3123/agentic-senior-core' }
     ],
 
     worksTitle: 'Proyek Pilihan',
     worksFlagshipLabel: 'Sorotan Utama',
-    worksCopyCmd: 'Salin Perintah',
     worksCmdCopied: 'Perintah Tersalin!',
-    worksMeta: 'Portofolio Proyek',
     ctaDetails: 'Lihat Detail Proyek',
     worksViewDetailsAria: 'Lihat detail proyek',
     worksMoreReposBadge: '20+ Repositori',
-    worksMoreTagGit: 'Repositori Git',
-    worksMoreTagOss: 'Sumber Terbuka',
     moreProjectsTitle: 'Lihat Proyek Lainnya di GitHub',
     moreProjectsSubtitle: 'Eksplorasi eksperimen kode, skrip otomasi, pustaka, dan modul sumber terbuka lainnya di profil GitHub saya.',
     moreProjectsCta: 'Buka Repositori GitHub',
-    moreProjectsTag: 'Lainnya di GitHub',
-    moreProjectsRole: 'Repositori & Eksplorasi Kode',
-    moreProjectsListMeta: 'github.com/fatidaprilian • 20+ Repositori Publik & Eksperimen',
-    moreProjectsPreviewSub: '20+ Repositori & Riset Terbuka ↗',
 
-    cursorCaseStudy: 'Studi Kasus',
-    cursorOpenLink: 'Buka Tautan',
-    cursorCopy: 'Salin',
-
-    skillsTitle: 'Teknologi & Peralatan yang Biasa Saya Gunakan',
-    skillsMeta: 'Stack & Keahlian',
-    skillsSub: 'Keahlian & Bidang Utama',
-    skillsProofCta: 'Lihat Bukti:',
+    skillsTitle: 'Lapisan Sistem & Stack',
+    skillsColLayer: 'Lapisan',
+    skillsColStack: 'Teknologi Utama',
+    skillsColProof: 'Bukti Proyek',
+    skillsRuntimeLabel: 'Bahasa & Runtime',
+    skillsProofAria: 'Buka studi kasus',
     skillsItems: [
       {
-        id: 'ai-agentic',
-        category: 'Arsitektur AI & Perkakas Agen',
-        title: 'Perkakas AI & Plugin Multi-Host',
-        description:
-          'Merancang arsitektur plugin multi-host, protokol pemanggilan alat, serta pagar pengaman rekayasa agar LLM tidak membangun berlebih dan menghemat konsumsi token.',
-        badge: '@ryuenn3123/agentic-senior-core',
-        proofProjectTitle: 'Agentic Senior Core'
-      },
-      {
-        id: 'backend-distributed',
-        category: 'Backend & Sistem Data',
-        title: 'Backend Terdistribusi & Integrasi ERP',
-        description:
-          'Membangun API berskala produksi dengan batasan layanan yang bersih, transaksi basis data atomik, serta integrasi webhook pihak ketiga seperti Accurate ERP.',
-        badge: 'Skala Produksi',
-        proofProjectTitle: 'Jakarta Scooter Shop'
-      },
-      {
         id: 'frontend-craft',
-        category: 'Rekayasa Antarmuka & Frontend',
-        title: 'Frontend Modern & Desain Responsif',
-        description:
-          'Membangun antarmuka web yang cepat, mudah digunakan, dan ramah aksesibilitas dengan mikro-interaksi halus serta sistem token warna yang konsisten.',
-        badge: 'Standar WCAG AA',
+        code: 'L01',
+        title: 'Antarmuka Web',
+        focus: 'UI cepat, responsif, standar WCAG AA',
         proofProjectTitle: 'Serba Serbi'
       },
       {
+        id: 'backend-distributed',
+        code: 'L02',
+        title: 'Backend & Integrasi Data',
+        focus: 'API produksi, transaksi atomik, webhook ERP',
+        proofProjectTitle: 'Jakarta Scooter Shop'
+      },
+      {
         id: 'systems-kernel',
-        category: 'Sistem & Jaringan',
-        title: 'Sistem & Daemon Jaringan Tertanam',
-        description:
-          'Mengembangkan daemon biner ringan menggunakan Go untuk manajemen lebar pita OpenWrt tertanam, mitigasi bufferbloat, dan kendali lalu lintas jaringan.',
-        badge: 'Latensi Rendah',
+        code: 'L03',
+        title: 'Sistem & Jaringan',
+        focus: 'Daemon biner ringan & kendali trafik kernel',
         proofProjectTitle: 'Aura SQM'
+      },
+      {
+        id: 'ai-agentic',
+        code: 'L04',
+        title: 'Perkakas Agen AI',
+        focus: 'Plugin multi-host & pagar pengaman LLM',
+        proofProjectTitle: 'Agentic Senior Core'
       }
     ],
 
     experienceTitle: 'Riwayat Pengalaman & Studi',
     experienceActiveYearLabel: 'Tahun Aktif',
-    experienceMeta: 'Pengalaman Karir',
-    experienceSub: 'Perjalanan Karir & Profesional',
     educationTitle: 'Pendidikan Formal',
     certificationsTitle: 'Sertifikasi & Lisensi',
 
-    contactTitle: 'Kontak & Diskusi',
     contactHeadingLead: 'Mari Mulai Diskusi',
     contactHeadingAccent: 'Untuk Proyek Anda;',
     contactMeetingSub: '30 menit diskusi teknis',
@@ -177,7 +142,6 @@ export const copy = {
     contactValidationError: 'Mohon lengkapi nama, alamat email yang valid, dan pesan Anda.',
     contactFieldRequired: 'Bagian ini wajib diisi.',
     contactEmailInvalid: 'Format alamat email belum valid.',
-    sendEmail: 'Kirim Email',
 
     drawerYear: 'Tahun',
     drawerRole: 'Peran',
@@ -190,15 +154,10 @@ export const copy = {
     drawerCloseAria: 'Tutup detail proyek',
     drawerPrev: 'Proyek Sebelumnya',
     drawerNext: 'Proyek Berikutnya',
-    drawerReadingProgressAria: 'Progres membaca studi kasus',
 
     backToTop: 'Kembali ke atas',
     footerBackToTopAria: 'Kembali ke atas halaman',
     footerLeft: 'Farid Eka Aprilian • Portofolio',
-    footerBadgeTitle: 'Magang AI FlyRank',
-    footerBadgeSub: 'Kredensial terverifikasi',
-    footerBadgeVerify: 'Verifikasi',
-    footerBadgeAria: 'Verifikasi kredensial Magang AI FlyRank Farid Eka Aprilian nomor FR-D1-FBE8F-0F92A',
     verifyCredentialLabel: 'Verifikasi Kredensial',
     verifyRoleAria: 'Verifikasi kredensial',
     themeLabels: { auto: 'Otomatis', light: 'Terang', dark: 'Gelap' },
@@ -215,17 +174,12 @@ export const copy = {
   },
   en: {
     skip: 'Skip to main content',
-    issue: 'Selected Works',
-    eyebrow: 'Web & Systems Engineer',
     coverHeadline: ['Farid Eka;', 'Software & Systems Engineer'],
     coverBody:
       'Software engineer focused on building production-grade web systems, resilient backend integrations, and AI architecture tooling.',
     ctaView: 'View Projects',
     ctaContact: 'Contact',
     ctaDownloadCv: 'Download Full CV',
-
-    introSubtitle: 'Engineering & Web Interface Portfolio',
-    introSkip: 'Skip Intro',
 
     marqueeItems: [
       'Production Web Systems',
@@ -249,29 +203,22 @@ export const copy = {
     switchLangAria: 'Switch language to Indonesian',
     brandHomeAria: 'Farid Eka Aprilian Home',
     themeActiveAnnouncement: '{theme} theme active',
-    chapterRailAria: 'Page section progress',
-    soundToggleOnAria: 'Mute subtle interface click sounds',
-    soundToggleOffAria: 'Enable subtle interface click sounds',
-    soundAnnouncementOn: 'Interface sounds enabled',
-    soundAnnouncementOff: 'Interface sounds muted',
+    themeCycleAria: 'Switch display theme (current: {theme})',
 
     availabilityStatus: 'Open for project discussions & engineering roles',
-    heroStampGpa: 'GPA 3.98',
+    heroPlateCaption: '2026 Edition · Depok / Jakarta',
     viewModeList: 'List View',
     viewModeGrid: 'Grid View',
     cmdPrompt: 'Search projects, skills, or pages...',
     cmdBadge: 'Quick Menu',
     cmdCopyEmail: 'Copy Email',
-    cmdMeeting: 'Schedule Call (Google Meet)',
+    cmdMeeting: 'Schedule Google Meet Call',
     cmdMeetingSub: '30 min technical discussion',
-    cmdDownloadResume: 'Download CV (PDF)',
+    cmdDownloadResume: 'Download PDF Resume',
     cmdResumeSub: 'PDF Document',
-    cmdToggleTheme: 'Toggle Theme (Light / Dark)',
+    cmdToggleTheme: 'Switch Display Theme',
     cmdThemeCurrentPrefix: 'Current:',
-    cmdToggleLang: 'Switch Language (ID / EN)',
-    cmdToggleSound: 'Subtle Click Sounds (On / Muted)',
-    cmdSoundOn: 'On',
-    cmdSoundOff: 'Muted',
+    cmdToggleLang: 'Switch Interface Language',
     cmdCopied: 'Copied!',
     cmdKeyNavigate: 'Navigate',
     cmdKeySelect: 'Select',
@@ -282,13 +229,11 @@ export const copy = {
     cmdGroupActions: 'Actions',
     cmdEmpty: 'No matching results found.',
 
-    quickStatsRole: 'Full-Stack & Systems Engineer',
-
     aboutTitle: 'Background & Engineering Principles',
     aboutBodyP1:
       'I am a software engineer based in Depok/Jakarta. Most of my daily work involves designing backend architectures, database modeling, enterprise webhook integrations (such as ERP workflows), and building clean, responsive user interfaces.',
     aboutBodyP2:
-      'I also author the open-source package @ryuenn3123/agentic-senior-core adopted across AI coding tools. I believe good engineering is simple, easy for teams to maintain, and strictly focused on solving real problems.',
+      'Outside client work, I maintain an open-source package of engineering guardrails for AI coding tools. I believe good engineering is simple, easy for teams to maintain, and focused on solving real problems.',
     aboutPullQuote: '“The best code is simple, clear to the team, and free of unnecessary complexity.”',
 
     highlightsTitle: 'Quick Profile',
@@ -301,77 +246,56 @@ export const copy = {
 
     worksTitle: 'Selected Projects',
     worksFlagshipLabel: 'Flagship Spotlight',
-    worksCopyCmd: 'Copy Command',
     worksCmdCopied: 'Command Copied!',
-    worksMeta: 'Featured Works',
     ctaDetails: 'View Project Details',
     worksViewDetailsAria: 'View details for',
     worksMoreReposBadge: '20+ Repos',
-    worksMoreTagGit: 'Git Repositories',
-    worksMoreTagOss: 'Open Source',
     moreProjectsTitle: 'Explore More Projects on GitHub',
     moreProjectsSubtitle: 'Explore open-source experiments, automation scripts, libraries, and utilities on my GitHub profile.',
     moreProjectsCta: 'Open GitHub Repositories',
-    moreProjectsTag: 'More on GitHub',
-    moreProjectsRole: 'Open-Source & Code Sandbox',
-    moreProjectsListMeta: 'github.com/fatidaprilian • 20+ Public Repositories & Experiments',
-    moreProjectsPreviewSub: '20+ Public Repositories & Experiments ↗',
 
-    cursorCaseStudy: 'Case Study',
-    cursorOpenLink: 'Open Link',
-    cursorCopy: 'Copy',
-
-    skillsTitle: 'Technologies & Tools I Use',
-    skillsMeta: 'Stack & Capabilities',
-    skillsSub: 'Core Capabilities & Domains',
-    skillsProofCta: 'Inspect Proof:',
+    skillsTitle: 'System Layers & Stack',
+    skillsColLayer: 'Layer',
+    skillsColStack: 'Core Stack',
+    skillsColProof: 'Project Proof',
+    skillsRuntimeLabel: 'Languages & Runtime',
+    skillsProofAria: 'Open case study for',
     skillsItems: [
       {
-        id: 'ai-agentic',
-        category: 'AI Architecture & Agentic Tooling',
-        title: 'AI Tooling & Multi-Host Plugins',
-        description:
-          'Designing multi-host plugin architectures, tool-calling protocols, and engineering guardrails that prevent LLMs from over-building and optimize token consumption.',
-        badge: '@ryuenn3123/agentic-senior-core',
-        proofProjectTitle: 'Agentic Senior Core'
-      },
-      {
-        id: 'backend-distributed',
-        category: 'Backend & Data Systems',
-        title: 'Distributed Backend & ERP Integration',
-        description:
-          'Building production-grade APIs with clean service boundaries, atomic database transactions, and reliable third-party webhook integrations (such as Accurate ERP).',
-        badge: 'Production-Grade',
-        proofProjectTitle: 'Jakarta Scooter Shop'
-      },
-      {
         id: 'frontend-craft',
-        category: 'Frontend & Interface Engineering',
-        title: 'Modern Frontend & Responsive Design',
-        description:
-          'Crafting fast, user-friendly, and accessible web interfaces with smooth micro-interactions and consistent design token systems.',
-        badge: 'WCAG AA Compliant',
+        code: 'L01',
+        title: 'Web Interface',
+        focus: 'Fast, responsive UI with WCAG AA craft',
         proofProjectTitle: 'Serba Serbi'
       },
       {
+        id: 'backend-distributed',
+        code: 'L02',
+        title: 'Backend & Data',
+        focus: 'Production APIs, atomic writes, ERP webhooks',
+        proofProjectTitle: 'Jakarta Scooter Shop'
+      },
+      {
         id: 'systems-kernel',
-        category: 'Systems & Networking',
-        title: 'Systems & Embedded Network Daemons',
-        description:
-          'Developing lightweight Go binary daemons for embedded OpenWrt bandwidth management, bufferbloat mitigation, and network traffic shaping.',
-        badge: 'Low-Latency',
+        code: 'L03',
+        title: 'Systems & Networking',
+        focus: 'Low-overhead daemons & kernel traffic control',
         proofProjectTitle: 'Aura SQM'
+      },
+      {
+        id: 'ai-agentic',
+        code: 'L04',
+        title: 'Agentic AI Tooling',
+        focus: 'Multi-host plugins & LLM engineering guardrails',
+        proofProjectTitle: 'Agentic Senior Core'
       }
     ],
 
     experienceTitle: 'Work History & Education',
     experienceActiveYearLabel: 'Active Year',
-    experienceMeta: 'Career Timeline',
-    experienceSub: 'Career & Professional Journey',
     educationTitle: 'Formal Education',
     certificationsTitle: 'Certifications & Licenses',
 
-    contactTitle: 'Contact & Inquiries',
     contactHeadingLead: "Let's Discuss",
     contactHeadingAccent: 'Your Next Project;',
     contactMeetingSub: '30 min technical consultation',
@@ -391,7 +315,6 @@ export const copy = {
     contactValidationError: 'Please complete your name, a valid email address, and your message.',
     contactFieldRequired: 'This field is required.',
     contactEmailInvalid: 'Please enter a valid email address.',
-    sendEmail: 'Send Email',
 
     drawerYear: 'Year',
     drawerRole: 'Role',
@@ -404,15 +327,10 @@ export const copy = {
     drawerCloseAria: 'Close project details',
     drawerPrev: 'Previous Project',
     drawerNext: 'Next Project',
-    drawerReadingProgressAria: 'Case study reading progress',
 
     backToTop: 'Back to top',
     footerBackToTopAria: 'Scroll back to top',
     footerLeft: 'Farid Eka Aprilian • Portfolio',
-    footerBadgeTitle: 'FlyRank AI Internship',
-    footerBadgeSub: 'Verified credential',
-    footerBadgeVerify: 'Verify',
-    footerBadgeAria: 'Verify Farid Eka Aprilian FlyRank AI Internship credential FR-D1-FBE8F-0F92A',
     verifyCredentialLabel: 'Verify Credential',
     verifyRoleAria: 'Verify credential',
     themeLabels: { auto: 'Auto', light: 'Light', dark: 'Dark' },

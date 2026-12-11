@@ -1,9 +1,13 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import { useElementVisibility } from '@vueuse/core'
 
 const props = defineProps({
   lang: { type: String, default: 'id' }
 })
+
+const hostRef = ref(null)
+const isVisible = useElementVisibility(hostRef)
 
 const labels = computed(() =>
   props.lang === 'en'
@@ -27,7 +31,7 @@ const labels = computed(() =>
 </script>
 
 <template>
-  <div class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-4 sm:p-5 select-none">
+  <div ref="hostRef" class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-4 sm:p-5 select-none">
     <div class="flex items-center justify-between gap-2">
       <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)]">
         {{ labels.badge }}
@@ -38,35 +42,35 @@ const labels = computed(() =>
     </div>
 
     <svg
-      viewBox="0 0 400 132"
-      class="w-full h-auto max-h-[135px]"
+      viewBox="0 0 400 156"
+      class="w-full h-auto my-auto"
       role="img"
       :aria-label="labels.stats"
     >
-      <line x1="70" y1="64" x2="330" y2="64" stroke="var(--comic-border)" stroke-width="2" stroke-opacity="0.3" />
+      <line x1="70" y1="78" x2="330" y2="78" stroke="var(--comic-border)" stroke-width="2" stroke-opacity="0.3" />
       <line
         x1="70"
-        y1="64"
+        y1="78"
         x2="330"
-        y2="64"
+        y2="78"
         stroke="var(--brand-mint)"
         stroke-width="2.5"
         stroke-dasharray="7 9"
-        class="neuro-flow"
+        :class="['neuro-flow', { 'is-paused': !isVisible }]"
       />
 
       <!-- Stage 1 -->
-      <rect x="12" y="38" width="108" height="52" rx="10" fill="var(--surface-panel)" stroke="var(--comic-border)" stroke-width="1.5" />
-      <text x="66" y="68" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">{{ labels.stage1 }}</text>
+      <rect x="12" y="52" width="108" height="52" rx="8" fill="var(--surface-panel)" stroke="var(--comic-border)" stroke-width="1.5" />
+      <text x="66" y="82" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">{{ labels.stage1 }}</text>
 
       <!-- Stage 2 -->
-      <rect x="142" y="38" width="112" height="52" rx="10" fill="var(--surface-panel)" stroke="var(--comic-border)" stroke-width="1.5" />
-      <text x="198" y="68" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">{{ labels.stage2 }}</text>
+      <rect x="142" y="52" width="112" height="52" rx="8" fill="var(--surface-panel)" stroke="var(--comic-border)" stroke-width="1.5" />
+      <text x="198" y="82" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">{{ labels.stage2 }}</text>
 
       <!-- Stage 3 Veto -->
-      <rect x="276" y="28" width="112" height="72" rx="12" fill="var(--brand-coral)" stroke="var(--comic-border)" stroke-width="1.5" />
-      <text x="332" y="59" text-anchor="middle" class="fill-[var(--ink-on-coral)] font-mono text-[10px] font-black">{{ labels.stage3 }}</text>
-      <text x="332" y="77" text-anchor="middle" class="fill-[var(--ink-on-coral)] font-mono text-[9px] font-bold">{{ labels.rules }}</text>
+      <rect x="276" y="36" width="112" height="84" rx="8" fill="var(--brand-coral)" stroke="var(--comic-border)" stroke-width="1.5" />
+      <text x="332" y="71" text-anchor="middle" class="fill-[var(--ink-on-coral)] font-mono text-[10px] font-black">{{ labels.stage3 }}</text>
+      <text x="332" y="92" text-anchor="middle" class="fill-[var(--ink-on-coral)] font-mono text-[9px] font-bold">{{ labels.rules }}</text>
     </svg>
   </div>
 </template>
@@ -74,6 +78,9 @@ const labels = computed(() =>
 <style scoped>
 .neuro-flow {
   animation: neuro-flow 1.6s linear infinite;
+}
+.neuro-flow.is-paused {
+  animation-play-state: paused;
 }
 
 @keyframes neuro-flow {

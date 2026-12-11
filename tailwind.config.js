@@ -26,10 +26,10 @@ export default {
         accent: 'var(--brand-coral)',
       },
       boxShadow: {
-        'comic': '3px 3px 0px var(--shadow-ink)',
-        'comic-lg': '5px 5px 0px var(--shadow-ink)',
-        'comic-sm': '2px 2px 0px var(--shadow-ink)',
-        'comic-btn': '2.5px 2.5px 0px var(--shadow-ink)',
+        'comic': 'var(--shadow-comic)',
+        'comic-lg': 'var(--shadow-comic-lg)',
+        'comic-sm': 'var(--shadow-btn)',
+        'comic-btn': 'var(--shadow-btn)',
       },
       fontFamily: {
         sans: ['"Inter Variable"', 'ui-sans-serif', 'system-ui', '"Helvetica Neue"', 'Arial', 'sans-serif'],

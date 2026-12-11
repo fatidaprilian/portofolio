@@ -38,23 +38,23 @@ const careerProfileSource = {
         title: 'Backend AI Engineering Intern',
         role: 'FlyRank AI Internship (Remote, Global Cohort)',
         description:
-          'Mengembangkan arsitektur backend, integrasi LLM/tooling, dan evaluasi model skala produksi dalam program magang AI global terverifikasi.',
+          'Mengembangkan arsitektur backend, integrasi LLM dan perkakas, serta evaluasi model skala produksi dalam program magang AI global terverifikasi.',
         technologies: ['Python', 'FastAPI', 'REST API', 'AI Tooling', 'Docker', 'PostgreSQL'],
         impact: 'Terverifikasi (FR-D1-FBE8F-0F92A)',
         url: 'https://internship.flyrank.ai/verify?id=FR-D1-FBE8F-0F92A&first_name=Farid'
       },
       {
         period: 'Sept. 2025 – Des. 2025',
-        title: 'Pengembang Web Freelance',
+        title: 'Freelance Web Developer',
         role: 'Remote, Indonesia (Tim 3 Orang)',
         description:
-          'Mengembangkan storefront dan alur checkout Next.js untuk situs e-commerce produksi dan menghubungkannya ke API backend. Menggunakan Git untuk koordinasi tim 3 developer dan mencapai setiap milestone selama kontrak 3 bulan.',
+          'Mengembangkan storefront dan alur checkout Next.js untuk situs e-commerce produksi serta menghubungkannya ke API backend. Menggunakan Git untuk koordinasi tim 3 developer dan menuntaskan seluruh milestone selama kontrak 3 bulan.',
         technologies: ['Next.js', 'React', 'Git', 'REST API', 'Tailwind CSS', 'Midtrans'],
         impact: '100% Milestone Tepat Waktu'
       },
       {
         period: '2022 (3 Bulan)',
-        title: 'Magang Web & Konten',
+        title: 'Web & Content Intern',
         role: 'Agronesia, Indonesia',
         description:
           'Membangun landing page produk dengan HTML dan CSS serta memproduksi konten pemasaran untuk media sosial perusahaan.',
@@ -103,7 +103,7 @@ const careerProfileSource = {
       },
       {
         category: 'Lainnya',
-        items: ['REST API design & integration', 'AI-assisted development']
+        items: ['Desain & integrasi REST API', 'AI-assisted development']
       },
       {
         category: 'Bahasa',

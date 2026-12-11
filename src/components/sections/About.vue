@@ -1,31 +1,19 @@
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { Download } from 'lucide-vue-next'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
-import { spawnInkBurst } from '../../composables/useInkBurst'
-import { useTactileSound } from '../../composables/useTactileSound'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const props = defineProps({
+defineProps({
   c: { type: Object, required: true }
 })
 
 const sectionRef = ref(null)
-const { playClick } = useTactileSound()
 let mm = null
 
-const quoteWords = computed(() => {
-  const text = props.c.aboutPullQuote || ''
-  return text.split(/\s+/).filter(Boolean)
-})
-
-const setupMotion = () => {
-  if (mm) {
-    mm.revert()
-    mm = null
-  }
+onMounted(() => {
   if (!sectionRef.value) return
 
   mm = gsap.matchMedia()
@@ -33,33 +21,12 @@ const setupMotion = () => {
     const root = sectionRef.value
     if (!root) return
 
-    const words = root.querySelectorAll('[data-quote-word]')
-    const quoteBox = root.querySelector('[data-about-quote]')
-    const narrativeBlocks = root.querySelectorAll('[data-about-reveal]')
-
-    if (words.length && quoteBox) {
-      gsap.fromTo(
-        words,
-        { opacity: 0.22 },
-        {
-          opacity: 1,
-          stagger: 0.05,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: quoteBox,
-            start: 'top 82%',
-            end: 'bottom 48%',
-            scrub: 0.5
-          }
-        }
-      )
-    }
-
-    if (narrativeBlocks.length) {
-      gsap.from(narrativeBlocks, {
-        y: 20,
+    const blocks = root.querySelectorAll('[data-about-reveal]')
+    if (blocks.length) {
+      gsap.from(blocks, {
+        y: 18,
         opacity: 0,
-        duration: 0.6,
+        duration: 0.55,
         stagger: 0.1,
         ease: 'power2.out',
         clearProps: 'transform',
@@ -71,18 +38,6 @@ const setupMotion = () => {
       })
     }
   })
-}
-
-watch(
-  () => props.c.aboutPullQuote,
-  async () => {
-    await nextTick()
-    setupMotion()
-  }
-)
-
-onMounted(() => {
-  setupMotion()
 })
 
 onUnmounted(() => {
@@ -115,8 +70,6 @@ onUnmounted(() => {
             href="/CV_FaridEkaAprilian_ITDeveloper.pdf"
             download="CV_FaridEkaAprilian_ITDeveloper.pdf"
             class="btn-comic-primary inline-flex min-h-[44px]"
-            :data-cursor="c.cursorOpenLink"
-            @click="spawnInkBurst($event); playClick()"
           >
             <span>{{ c.ctaDownloadCv }}</span>
             <Download class="w-4 h-4" aria-hidden="true" />
@@ -126,16 +79,11 @@ onUnmounted(() => {
 
       <div class="lg:col-span-5 flex flex-col gap-8 w-full mt-2 lg:mt-0">
         <div
-          data-about-quote
-          class="speech-bubble bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] p-6 shadow-comic"
+          data-about-reveal
+          class="rounded-[10px] bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] border-l-[4px] border-l-[var(--brand-coral)] p-6 shadow-comic"
         >
           <blockquote class="font-editorial text-lg md:text-xl italic leading-relaxed text-[var(--ink-primary)]">
-            <span
-              v-for="(word, idx) in quoteWords"
-              :key="`${idx}-${word}`"
-              data-quote-word
-              class="inline-block mr-[0.28em]"
-            >{{ word }}</span>
+            {{ c.aboutPullQuote }}
           </blockquote>
           <p class="mt-3 flex items-center justify-end font-mono text-xs text-[var(--brand-coral-text)] font-bold">
             — Farid Eka Aprilian

@@ -2,8 +2,6 @@
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { X, ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-vue-next'
 import ProjectVisual from '../visuals/ProjectVisual.vue'
-import { spawnInkBurst } from '../../composables/useInkBurst'
-import { useTactileSound } from '../../composables/useTactileSound'
 
 const props = defineProps({
   activeProject: { type: Object, required: true },
@@ -17,7 +15,6 @@ const panelRef = ref(null)
 const scrollBodyRef = ref(null)
 const closeBtnRef = ref(null)
 const readProgress = ref(0)
-const { playClick } = useTactileSound()
 
 let previousFocus = null
 
@@ -40,7 +37,6 @@ const getFocusableElements = () => {
 const handleKeyDown = (e) => {
   if (e.key === 'Escape') {
     e.preventDefault()
-    playClick()
     emit('close')
     return
   }
@@ -49,7 +45,6 @@ const handleKeyDown = (e) => {
     const tag = document.activeElement?.tagName
     if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
       e.preventDefault()
-      playClick()
       emit('navigate', e.key === 'ArrowRight' ? 1 : -1)
       return
     }
@@ -122,26 +117,26 @@ onUnmounted(() => {
           <button
             v-if="canNavigate"
             type="button"
-            class="min-w-[40px] min-h-[40px] rounded-xl border border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors flex items-center justify-center"
+            class="min-w-[44px] min-h-[44px] rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors flex items-center justify-center"
             :aria-label="c.drawerPrev"
-            @click="spawnInkBurst($event); playClick(); emit('navigate', -1)"
+            @click="emit('navigate', -1)"
           >
             <ArrowLeft class="w-4 h-4" aria-hidden="true" />
           </button>
           <button
             v-if="canNavigate"
             type="button"
-            class="min-w-[40px] min-h-[40px] rounded-xl border border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors flex items-center justify-center"
+            class="min-w-[44px] min-h-[44px] rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors flex items-center justify-center"
             :aria-label="c.drawerNext"
-            @click="spawnInkBurst($event); playClick(); emit('navigate', 1)"
+            @click="emit('navigate', 1)"
           >
             <ArrowRight class="w-4 h-4" aria-hidden="true" />
           </button>
           <button
             ref="closeBtnRef"
             type="button"
-            class="min-w-[44px] min-h-[44px] rounded-xl border-2 border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--brand-coral)] hover:text-[var(--ink-on-coral)] transition-colors flex items-center justify-center shadow-[1.5px_1.5px_0px_var(--shadow-ink)] shrink-0"
-            @click="playClick(); emit('close')"
+            class="min-w-[44px] min-h-[44px] rounded-lg border-2 border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--brand-coral)] hover:text-[var(--ink-on-coral)] transition-colors flex items-center justify-center shadow-[1.5px_1.5px_0px_var(--shadow-ink)] shrink-0"
+            @click="emit('close')"
             :aria-label="c.drawerCloseAria"
           >
             <X class="w-5 h-5" aria-hidden="true" />
@@ -162,7 +157,7 @@ onUnmounted(() => {
         class="flex-1 overflow-y-auto p-6 md:p-8 flex flex-col gap-6"
         @scroll="onBodyScroll"
       >
-        <div class="w-full aspect-video rounded-xl overflow-hidden border-[1.5px] border-[var(--comic-border)] bg-[var(--surface-subtle)] flex items-center justify-center relative">
+        <div class="w-full aspect-video rounded-[8px] overflow-hidden border-[1.5px] border-[var(--comic-border)] bg-[var(--surface-subtle)] flex items-center justify-center relative">
           <ProjectVisual :project="activeProject" :lang="lang" />
         </div>
 
@@ -237,7 +232,6 @@ onUnmounted(() => {
             target="_blank"
             rel="noopener noreferrer"
             class="btn-comic-primary flex-1 py-3 min-h-[44px] text-center"
-            @click="spawnInkBurst($event); playClick()"
           >
             <span>{{ c.drawerLiveSite }}</span>
             <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
@@ -248,7 +242,6 @@ onUnmounted(() => {
             target="_blank"
             rel="noopener noreferrer"
             class="btn-comic-secondary flex-1 py-3 min-h-[44px] text-center"
-            @click="spawnInkBurst($event); playClick()"
           >
             <span>{{ c.drawerViewSource }}</span>
             <ArrowUpRight class="w-4 h-4" aria-hidden="true" />

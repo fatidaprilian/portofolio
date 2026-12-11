@@ -3,8 +3,6 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { Mail, Github, Linkedin, Copy, Check, Clock, Video, ArrowUpRight, Send } from 'lucide-vue-next'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
-import { spawnInkBurst } from '../../composables/useInkBurst'
-import { useTactileSound } from '../../composables/useTactileSound'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -20,8 +18,6 @@ const formStatus = ref(null) // 'sending' | 'success' | 'mailto' | 'error'
 const emailCopied = ref(false)
 const currentTimeJakarta = ref('')
 const jakartaAvailabilityMode = ref('active') // 'active' | 'evening' | 'offline'
-
-const { playClick, playSuccess } = useTactileSound()
 
 let clockTimer = null
 let copyTimer = null
@@ -94,20 +90,18 @@ const availabilityBadge = computed(() => {
   }
 })
 
-const copyEmailToClipboard = async (event) => {
+const copyEmailToClipboard = async () => {
   const email = props.profile?.contactActions?.emailValue
   if (!email) return
-  if (event) spawnInkBurst(event)
   try {
     await navigator.clipboard.writeText(email)
     emailCopied.value = true
-    playSuccess()
     if (copyTimer) clearTimeout(copyTimer)
     copyTimer = window.setTimeout(() => {
       emailCopied.value = false
     }, 2500)
-  } catch (_) {
-    playClick()
+  } catch (err) {
+    console.warn('Clipboard copy failed:', err)
   }
 }
 
@@ -143,15 +137,12 @@ const fallbackToMailto = () => {
   formStatus.value = 'mailto'
 }
 
-const handleFormSubmit = async (event) => {
-  if (event) spawnInkBurst(event)
+const handleFormSubmit = async () => {
   if (!validateForm()) {
-    playClick()
     formStatus.value = 'error'
     return
   }
 
-  playClick()
   formStatus.value = 'sending'
   const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
 
@@ -182,13 +173,13 @@ const handleFormSubmit = async (event) => {
       const result = await response.json()
       if (result.success) {
         formStatus.value = 'success'
-        playSuccess()
         formState.value = { name: '', email: '', message: '' }
         fieldErrors.value = { name: '', email: '', message: '' }
       } else {
         formStatus.value = 'error'
       }
-    } catch (_) {
+    } catch (err) {
+      console.warn('Contact form submission failed:', err)
       formStatus.value = 'error'
     } finally {
       clearTimeout(timeoutId)
@@ -286,16 +277,14 @@ onUnmounted(() => {
             <a
               :href="`mailto:${profile.contactActions.emailValue}`"
               class="flex items-center gap-3 text-[var(--ink-primary)] hover:text-[var(--brand-coral-text)] font-bold text-sm transition-colors truncate min-h-[44px]"
-              :data-cursor="c.cursorOpenLink"
             >
-              <Mail class="w-4 h-4 text-[var(--brand-coral)] shrink-0" aria-hidden="true" />
+              <Mail class="w-4 h-4 text-[var(--brand-coral-text)] shrink-0" aria-hidden="true" />
               <span class="truncate">{{ profile.contactActions.emailValue }}</span>
             </a>
             <button
               type="button"
-              class="min-h-[38px] px-3 py-1.5 rounded-lg text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--comic-border)] transition-colors text-xs font-mono font-bold flex items-center gap-1.5 shrink-0"
-              :data-cursor="c.cursorCopy"
-              @click="copyEmailToClipboard($event)"
+              class="min-h-[44px] px-3 py-1.5 rounded-lg text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--comic-border)] transition-colors text-xs font-mono font-bold flex items-center gap-1.5 shrink-0"
+              @click="copyEmailToClipboard"
               :aria-label="c.contactCopyEmailAction"
             >
               <Check v-if="emailCopied" class="w-3.5 h-3.5 text-[var(--brand-mint-text)]" aria-hidden="true" />
@@ -310,7 +299,6 @@ onUnmounted(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
-              :data-cursor="c.cursorOpenLink"
             >
               <div class="flex items-center gap-3">
                 <Video class="w-4 h-4 text-[var(--brand-mint-text)] shrink-0" aria-hidden="true" />
@@ -329,7 +317,6 @@ onUnmounted(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
-              :data-cursor="c.cursorOpenLink"
             >
               <div class="flex items-center gap-3">
                 <Github class="w-4 h-4 text-[var(--ink-primary)] shrink-0" aria-hidden="true" />
@@ -345,7 +332,6 @@ onUnmounted(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
-              :data-cursor="c.cursorOpenLink"
             >
               <div class="flex items-center gap-3">
                 <Linkedin class="w-4 h-4 text-[var(--brand-sky)] shrink-0" aria-hidden="true" />

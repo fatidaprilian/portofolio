@@ -12,11 +12,8 @@ import {
   Check,
   X,
   Compass,
-  Video,
-  Volume2,
-  VolumeX
+  Video
 } from 'lucide-vue-next'
-import { useTactileSound } from '../../composables/useTactileSound'
 
 const props = defineProps({
   isOpen: { type: Boolean, required: true },
@@ -32,8 +29,7 @@ const emit = defineEmits([
   'goToSection',
   'selectProject',
   'applyTheme',
-  'toggleLang',
-  'soundToggled'
+  'toggleLang'
 ])
 
 const searchQuery = ref('')
@@ -42,8 +38,6 @@ const dialogRef = ref(null)
 const inputRef = ref(null)
 const listContainerRef = ref(null)
 const emailCopied = ref(false)
-
-const { soundEnabled, toggleSound, playClick, playSuccess, playTransition } = useTactileSound()
 
 let copyTimer = null
 let previousFocus = null
@@ -73,7 +67,6 @@ const filteredItems = computed(() => {
         sublabel: `#${sec.id}`,
         icon: sec.icon,
         action: () => {
-          playClick()
           emit('goToSection', sec.id)
           emit('close')
         }
@@ -93,7 +86,6 @@ const filteredItems = computed(() => {
         icon: FolderGit2,
         badge: proj.year,
         action: () => {
-          playClick()
           emit('selectProject', proj)
           emit('close')
         }
@@ -117,13 +109,13 @@ const filteredItems = computed(() => {
         try {
           await navigator.clipboard.writeText(contactEmail)
           emailCopied.value = true
-          playSuccess()
           if (copyTimer) clearTimeout(copyTimer)
           copyTimer = window.setTimeout(() => {
             emailCopied.value = false
             emit('close')
           }, 800)
-        } catch (_) {
+        } catch (err) {
+          console.warn('Clipboard copy failed:', err)
           emit('close')
         }
       }
@@ -135,7 +127,6 @@ const filteredItems = computed(() => {
       sublabel: props.c.cmdMeetingSub,
       icon: Video,
       action: () => {
-        playClick()
         window.open(meetingUrl, '_blank', 'noopener,noreferrer')
         emit('close')
       }
@@ -147,7 +138,6 @@ const filteredItems = computed(() => {
       sublabel: props.c.cmdResumeSub,
       icon: Download,
       action: () => {
-        playClick()
         window.open('/CV_FaridEkaAprilian_ITDeveloper.pdf', '_blank', 'noopener,noreferrer')
         emit('close')
       }
@@ -159,7 +149,6 @@ const filteredItems = computed(() => {
       sublabel: `${props.c.cmdThemeCurrentPrefix} ${currentThemeLabel}`,
       icon: props.themePref === 'dark' ? Sun : Moon,
       action: (event) => {
-        playTransition()
         const next = props.themePref === 'dark' ? 'light' : 'dark'
         emit('applyTheme', next, event)
       }
@@ -171,19 +160,7 @@ const filteredItems = computed(() => {
       sublabel: props.lang === 'id' ? 'Bahasa Indonesia → English' : 'English → Bahasa Indonesia',
       icon: Languages,
       action: () => {
-        playClick()
         emit('toggleLang')
-      }
-    },
-    {
-      id: 'act-toggle-sound',
-      group: props.c.cmdGroupActions,
-      label: props.c.cmdToggleSound,
-      sublabel: `${props.c.cmdThemeCurrentPrefix} ${soundEnabled.value ? props.c.cmdSoundOn : props.c.cmdSoundOff}`,
-      icon: soundEnabled.value ? Volume2 : VolumeX,
-      action: () => {
-        const next = toggleSound()
-        emit('soundToggled', next)
       }
     }
   ]
@@ -315,11 +292,11 @@ onUnmounted(() => {
     >
       <div
         ref="dialogRef"
-        class="w-full max-w-xl bg-[var(--surface-panel)] border-2 border-[var(--comic-border)] rounded-2xl shadow-comic-lg overflow-hidden flex flex-col transition-transform duration-200"
+        class="w-full max-w-xl bg-[var(--surface-panel)] border-2 border-[var(--comic-border)] rounded-[10px] shadow-comic-lg overflow-hidden flex flex-col transition-transform duration-200"
         @click.stop
       >
         <div class="relative flex items-center px-4 py-3 border-b-2 border-[var(--comic-border)] bg-[var(--canvas-bg)]">
-          <Search class="w-5 h-5 text-[var(--brand-coral)] shrink-0 mr-3" aria-hidden="true" />
+          <Search class="w-5 h-5 text-[var(--brand-coral-text)] shrink-0 mr-3" aria-hidden="true" />
           <input
             ref="inputRef"
             id="cmd-palette-title"
@@ -333,7 +310,7 @@ onUnmounted(() => {
           />
           <button
             type="button"
-            class="min-w-[40px] min-h-[40px] rounded-lg text-[var(--ink-primary)] hover:bg-[var(--brand-coral)] hover:text-[var(--ink-on-coral)] border border-[var(--comic-border)] transition-colors ml-2 inline-flex items-center justify-center shrink-0"
+            class="min-w-[44px] min-h-[44px] rounded-lg text-[var(--ink-primary)] hover:bg-[var(--brand-coral)] hover:text-[var(--ink-on-coral)] border border-[var(--comic-border)] transition-colors ml-2 inline-flex items-center justify-center shrink-0"
             @click="emit('close')"
             :aria-label="c.cmdCloseAria"
           >
@@ -368,7 +345,7 @@ onUnmounted(() => {
                 type="button"
                 :data-index="index"
                 :class="[
-                  'group w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer border transition-colors duration-150',
+                  'group w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer border transition-colors duration-150',
                   selectedIndex === index
                     ? 'bg-[var(--brand-coral)] text-[var(--ink-on-coral)] border-[var(--comic-border)] shadow-[2px_2px_0px_var(--shadow-ink)]'
                     : 'text-[var(--ink-primary)] bg-[var(--surface-panel)] border-transparent hover:border-[var(--comic-border)] hover:bg-[var(--surface-subtle)]'

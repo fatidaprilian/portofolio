@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8" />
@@ -69,6 +69,10 @@
           : pref;
         document.documentElement.setAttribute('data-theme', resolved);
         document.documentElement.setAttribute('data-theme-pref', pref);
+        var savedLang = localStorage.getItem('portfolio-lang');
+        if (savedLang === 'en' || savedLang === 'id') {
+          document.documentElement.setAttribute('lang', savedLang);
+        }
       } catch (_) {
         document.documentElement.setAttribute('data-theme', 'light');
         document.documentElement.setAttribute('data-theme-pref', 'auto');

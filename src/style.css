@@ -67,8 +67,8 @@
     --surface-sunken: #101118;
 
     --comic-ink: #F4F5FB;
-    --comic-border: #32354A;
-    --shadow-ink: #090A10;
+    --comic-border: #3E4360;
+    --shadow-ink: #05060A;
 
     --ink-primary: #F4F5FB;
     --ink-muted: #A3A7BE;
@@ -77,7 +77,7 @@
 
     --ink-on-sun: #14151F;
     --ink-on-mint: #0F172A;
-    --ink-on-coral: #FFFFFF;
+    --ink-on-coral: #14151F;
 
     --brand-coral: #FF5E7E;
     --brand-coral-text: #FF7893;
@@ -116,6 +116,7 @@
     color: var(--ink-primary);
     overflow-x: clip;
     scroll-behavior: auto;
+    scroll-padding-top: 84px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -140,22 +141,9 @@
     height: 100%;
     pointer-events: none;
     z-index: 1;
-    opacity: 0.28;
+    opacity: 0.22;
     background-image: radial-gradient(var(--comic-border) 0.65px, transparent 0.65px);
     background-size: 24px 24px;
-  }
-
-  /* Risograph tactile paper-grain overlay */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.032;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   h1, h2, h3, h4, p, blockquote, figure {
@@ -239,7 +227,6 @@
   .fraunces-accent {
     font-family: var(--font-editorial);
     font-style: italic;
-    font-variation-settings: 'SOFT' 100, 'WONK' 1;
     font-weight: 600;
     letter-spacing: -0.02em;
   }
@@ -273,7 +260,7 @@
     font-weight: 700;
     font-size: 14px;
     padding: 10px 22px;
-    border-radius: 12px;
+    border-radius: 8px;
     border: 1.5px solid var(--comic-border);
     box-shadow: var(--shadow-btn);
     cursor: pointer;
@@ -302,7 +289,7 @@
     font-weight: 700;
     font-size: 14px;
     padding: 10px 22px;
-    border-radius: 12px;
+    border-radius: 8px;
     border: 1.5px solid var(--comic-border);
     box-shadow: var(--shadow-btn);
     cursor: pointer;
@@ -321,7 +308,7 @@
   .comic-panel {
     background: var(--surface-panel);
     border: 1.5px solid var(--comic-border);
-    border-radius: 20px;
+    border-radius: 10px;
     box-shadow: var(--shadow-comic);
   }
 
@@ -329,13 +316,24 @@
   .comic-panel-interactive {
     background: var(--surface-panel);
     border: 1.5px solid var(--comic-border);
-    border-radius: 20px;
+    border-radius: 10px;
     box-shadow: var(--shadow-comic);
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
   }
   .comic-panel-interactive:hover {
     transform: translate3d(-1.5px, -1.5px, 0);
     border-color: var(--brand-coral);
+  }
+
+  /* Risograph specimen plate for focal portrait and flagship framing */
+  .specimen-plate {
+    background: var(--surface-panel);
+    border: 1.5px solid var(--comic-border);
+    border-radius: 10px;
+    box-shadow: 4px 4px 0px var(--brand-coral);
+  }
+  [data-theme="dark"] .specimen-plate {
+    box-shadow: 4px 4px 0px color-mix(in srgb, var(--brand-coral) 75%, black);
   }
 
   .comic-tag {
@@ -345,44 +343,11 @@
     font-size: 11px;
     font-weight: 600;
     padding: 3px 9px;
-    border-radius: 6px;
+    border-radius: 4px;
     border: 1px solid var(--comic-border);
     background: var(--surface-subtle);
     color: var(--ink-primary);
     box-shadow: 1px 1px 0px var(--shadow-ink);
-  }
-
-  /* Speech Bubble */
-  .speech-bubble {
-    position: relative;
-    background: var(--surface-panel);
-    border: 1.5px solid var(--comic-border);
-    border-radius: 16px;
-    padding: 16px 20px;
-    box-shadow: var(--shadow-comic);
-  }
-  .speech-bubble::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 28px;
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 10px 8px 0 8px;
-    border-color: var(--comic-border) transparent transparent transparent;
-  }
-  .speech-bubble::before {
-    content: '';
-    position: absolute;
-    bottom: -7.5px;
-    left: 29px;
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 8px 7px 0 7px;
-    border-color: var(--surface-panel) transparent transparent transparent;
-    z-index: 1;
   }
 
   /* Navigation Header & GPU Progress Bar (no padding/box-shadow transition) */
@@ -453,62 +418,6 @@
     transform: scaleY(0);
     will-change: transform;
   }
-
-  /* FlyRank Verified Credential Badge */
-  .flyrank-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    padding: 10px 16px;
-    max-width: 100%;
-    border-radius: 16px;
-    background: var(--canvas-bg);
-    border: 1.5px solid var(--comic-border);
-    box-shadow: var(--shadow-btn);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
-  }
-  .flyrank-badge:hover {
-    transform: translate3d(-1px, -1px, 0);
-    border-color: var(--brand-mint);
-  }
-  .flyrank-badge-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 11px;
-    border-radius: 9999px;
-    background: var(--status-success-bg);
-    border: 1px solid var(--status-success-border);
-    color: var(--status-success-text);
-    font-size: 12px;
-    font-weight: 700;
-    flex: none;
-  }
-
-  /* Click Ink-Burst Ring */
-  .ink-burst-ring {
-    position: fixed;
-    width: 34px;
-    height: 34px;
-    border-radius: 9999px;
-    border: 2px solid var(--brand-coral);
-    pointer-events: none;
-    z-index: 350;
-    transform: translate3d(-50%, -50%, 0) scale(0.35);
-    animation: ink-burst-ring 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    will-change: transform, opacity;
-  }
-}
-
-@keyframes ink-burst-ring {
-  0% {
-    opacity: 0.65;
-    transform: translate3d(-50%, -50%, 0) scale(0.35);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(-50%, -50%, 0) scale(2.35);
-  }
 }
 
 @keyframes hero-cursor-blink {
@@ -525,9 +434,7 @@
     scroll-behavior: auto;
   }
 
-  .animate-pulse,
-  .hero-semicolon-blink,
-  .ink-burst-ring {
+  .hero-semicolon-blink {
     animation: none !important;
   }
 
@@ -535,8 +442,7 @@
   .btn-comic-primary:hover:not(:disabled),
   .btn-comic-primary:active:not(:disabled),
   .btn-comic-secondary:hover:not(:disabled),
-  .btn-comic-secondary:active:not(:disabled),
-  .flyrank-badge:hover {
+  .btn-comic-secondary:active:not(:disabled) {
     transform: none;
   }
 
