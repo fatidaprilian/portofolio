@@ -53,12 +53,9 @@ onUnmounted(() => {
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
       <div data-about-reveal class="lg:col-span-7 flex flex-col gap-6">
-        <div class="flex items-baseline gap-3">
-          <span class="fraunces-accent text-2xl sm:text-3xl text-[var(--brand-coral-text)]" aria-hidden="true">02</span>
-          <h2 id="about-heading" class="display-section">
-            {{ c.aboutTitle }}
-          </h2>
-        </div>
+        <h2 id="about-heading" class="display-section">
+          {{ c.aboutTitle }}
+        </h2>
 
         <div class="flex flex-col gap-5 text-[var(--ink-muted)] text-base sm:text-lg leading-relaxed">
           <p>{{ c.aboutBodyP1 }}</p>
@@ -78,18 +75,6 @@ onUnmounted(() => {
       </div>
 
       <div class="lg:col-span-5 flex flex-col gap-8 w-full mt-2 lg:mt-0">
-        <div
-          data-about-reveal
-          class="rounded-[10px] bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] border-l-[4px] border-l-[var(--brand-coral)] p-6 shadow-comic"
-        >
-          <blockquote class="font-editorial text-lg md:text-xl italic leading-relaxed text-[var(--ink-primary)]">
-            {{ c.aboutPullQuote }}
-          </blockquote>
-          <p class="mt-3 flex items-center justify-end font-mono text-xs text-[var(--brand-coral-text)] font-bold">
-            — Farid Eka Aprilian
-          </p>
-        </div>
-
         <div data-about-reveal class="flex flex-col gap-3">
           <h3 class="font-mono text-xs font-bold text-[var(--ink-muted)]">
             {{ c.highlightsTitle }}

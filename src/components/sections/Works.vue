@@ -206,10 +206,7 @@ onUnmounted(() => {
 <template>
   <section id="works" ref="sectionRef" class="section-container" aria-labelledby="works-heading">
     <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-[var(--comic-border)]/25 pb-6 gap-6">
-      <div class="flex items-baseline gap-3">
-        <span class="fraunces-accent text-2xl sm:text-3xl text-[var(--brand-coral-text)]" aria-hidden="true">03</span>
-        <h2 id="works-heading" class="display-section">{{ c.worksTitle }}</h2>
-      </div>
+      <h2 id="works-heading" class="display-section">{{ c.worksTitle }}</h2>
 
       <div class="flex items-center bg-[var(--surface-panel)] border border-[var(--comic-border)] rounded-lg p-1 shadow-[1px_1px_0px_var(--shadow-ink)] self-start md:self-auto gap-1">
         <button
@@ -260,7 +257,7 @@ onUnmounted(() => {
               {{ c.worksFlagshipLabel }}
             </span>
             <span class="font-mono text-xs font-bold text-[var(--ink-muted)]">
-              #01 · {{ flagshipProject.plateCode }} · {{ flagshipProject.year }}
+              {{ flagshipProject.year }}
             </span>
           </div>
 
@@ -362,8 +359,8 @@ onUnmounted(() => {
     >
       <article
         v-for="(project, index) in secondaryProjects"
-        :key="project.title"
-        :data-flip-id="`work-${project.plateCode}`"
+        :key="project.id"
+        :data-flip-id="`work-${project.id}`"
         data-work-flip
         data-work-card
         :class="[
@@ -402,13 +399,6 @@ onUnmounted(() => {
             "
           >
             <div>
-              <div class="flex items-center justify-between font-mono text-xs font-bold text-[var(--ink-muted)] mb-2">
-                <span>#0{{ index + 2 }} · {{ project.plateCode }}</span>
-                <span class="px-2 py-0.5 rounded bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]">
-                  {{ project.year }}
-                </span>
-              </div>
-
               <div class="flex items-start justify-between gap-4 mb-1.5">
                 <h3 class="text-xl sm:text-2xl font-black tracking-tight text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">
                   {{ project.title }}
@@ -422,7 +412,7 @@ onUnmounted(() => {
               </div>
 
               <p class="fraunces-accent text-sm text-[var(--brand-mint-text)] mb-3">
-                {{ project.role }}
+                {{ project.role }} <span class="font-mono not-italic text-xs font-semibold text-[var(--ink-muted)]">· {{ project.year }}</span>
               </p>
 
               <p class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed mb-6">
@@ -452,16 +442,11 @@ onUnmounted(() => {
           :aria-label="`${c.worksViewDetailsAria} ${project.title}`"
         >
           <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div class="flex items-center gap-4 sm:gap-6">
-              <span class="font-mono text-sm sm:text-base font-black px-2.5 py-1 rounded bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)] shrink-0">
-                #0{{ index + 2 }}
-              </span>
-              <div>
-                <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">
-                  {{ project.title }}
-                </h3>
-                <p class="text-xs text-[var(--ink-muted)] font-medium mt-0.5">{{ project.role }} • {{ project.year }}</p>
-              </div>
+            <div>
+              <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">
+                {{ project.title }}
+              </h3>
+              <p class="text-xs text-[var(--ink-muted)] font-medium mt-0.5">{{ project.role }} • {{ project.year }}</p>
             </div>
 
             <div class="flex items-center gap-4 self-end md:self-center">
@@ -530,7 +515,7 @@ onUnmounted(() => {
     >
       <div
         v-for="(project, index) in secondaryProjects"
-        :key="'preview-' + project.plateCode"
+        :key="'preview-' + project.id"
         class="absolute inset-0 w-full h-full transition-opacity duration-200 ease-in-out"
         :class="hoveredProjectIndex === index ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'"
       >

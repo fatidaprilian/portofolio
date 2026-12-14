@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { GraduationCap, Award, ExternalLink } from 'lucide-vue-next'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
@@ -12,16 +12,7 @@ const props = defineProps({
 })
 
 const sectionRef = ref(null)
-const activeItemIndex = ref(0)
 let mm = null
-
-const timelineYears = computed(() => {
-  const items = props.profile?.timelineItems || []
-  return items.map((item) => {
-    const match = String(item.period || '').match(/\b(20\d{2})\b/)
-    return match ? match[1] : '2026'
-  })
-})
 
 const setupMotion = () => {
   if (mm) {
@@ -56,7 +47,7 @@ const setupMotion = () => {
       )
     }
 
-    items.forEach((item, idx) => {
+    items.forEach((item) => {
       const node = item.querySelector('[data-timeline-node]')
       const cardBody = item.querySelector('[data-timeline-content]')
 
@@ -80,15 +71,12 @@ const setupMotion = () => {
         start: 'top 58%',
         end: 'bottom 58%',
         onEnter: () => {
-          activeItemIndex.value = idx
           if (node) node.setAttribute('data-active', 'true')
         },
         onEnterBack: () => {
-          activeItemIndex.value = idx
           if (node) node.setAttribute('data-active', 'true')
         },
         onLeaveBack: () => {
-          if (idx > 0) activeItemIndex.value = idx - 1
           if (node) node.setAttribute('data-active', 'false')
         }
       })
@@ -119,36 +107,9 @@ onUnmounted(() => {
 <template>
   <section id="experience" ref="sectionRef" class="section-container" aria-labelledby="experience-heading">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-16">
-      <!-- Sticky Left Editorial Column with Rolling-Year Odometer -->
-      <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-5">
-        <div class="flex items-baseline gap-3">
-          <span class="fraunces-accent text-2xl sm:text-3xl text-[var(--brand-coral-text)]" aria-hidden="true">05</span>
-          <h2 id="experience-heading" class="display-section">{{ c.experienceTitle }}</h2>
-        </div>
-
-        <div
-          v-if="timelineYears.length"
-          class="hidden lg:flex flex-col gap-1 border-t border-[var(--comic-border)]/25 pt-5"
-          aria-hidden="true"
-        >
-          <span class="font-mono text-xs font-bold text-[var(--ink-muted)]">
-            {{ c.experienceActiveYearLabel }}
-          </span>
-          <div class="h-16 overflow-hidden">
-            <div
-              class="transition-transform duration-300 ease-out will-change-transform"
-              :style="{ transform: `translate3d(0, -${activeItemIndex * 64}px, 0)` }"
-            >
-              <div
-                v-for="(yr, idx) in timelineYears"
-                :key="`${idx}-${yr}`"
-                class="h-16 flex items-center fraunces-accent text-5xl font-bold tabular-nums text-[var(--ink-primary)] leading-none"
-              >
-                {{ yr }}
-              </div>
-            </div>
-          </div>
-        </div>
+      <!-- Sticky Left Editorial Column -->
+      <div class="lg:col-span-4 lg:sticky lg:top-28">
+        <h2 id="experience-heading" class="display-section">{{ c.experienceTitle }}</h2>
       </div>
 
       <!-- Connected Vertical Timeline -->

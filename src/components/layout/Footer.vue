@@ -32,12 +32,10 @@ onUnmounted(() => {
         <span class="font-black text-base text-[var(--ink-primary)] tracking-tight">
           FARID EKA<span class="text-[var(--brand-coral-text)] font-black">;</span>
         </span>
-        <span class="text-[var(--comic-border)]" aria-hidden="true">•</span>
-        <span class="text-[var(--ink-muted)]">{{ c.footerLeft }}</span>
       </div>
 
       <div class="flex items-center gap-4 text-center sm:text-right">
-        <div class="font-mono text-xs hidden sm:block">
+        <div class="font-mono text-xs">
           <span>© {{ currentYear }} <strong class="text-[var(--ink-primary)]">Farid Eka Aprilian</strong></span>
         </div>
 

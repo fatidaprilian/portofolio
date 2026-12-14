@@ -3,14 +3,14 @@ export const copy = {
     skip: 'Lewati ke konten utama',
     coverHeadline: ['Farid Eka;', 'Software & Systems Engineer'],
     coverBody:
-      'Software engineer yang fokus membangun sistem web skala produksi, integrasi backend yang kokoh, dan perkakas rekayasa AI.',
+      'Software engineer yang fokus membangun sistem web skala produksi, integrasi backend, dan AI tooling.',
     ctaView: 'Lihat Proyek',
     ctaContact: 'Hubungi',
     ctaDownloadCv: 'Unduh CV Lengkap',
 
     marqueeItems: [
       'Sistem Web Produksi',
-      'Perkakas Agen AI',
+      'AI Agent Tooling',
       'Integrasi ERP & Webhook',
       'Daemon Jaringan OpenWrt',
       'Riset AI Neuro-Simbolik'
@@ -32,8 +32,7 @@ export const copy = {
     themeActiveAnnouncement: 'Tema {theme} aktif',
     themeCycleAria: 'Ubah tema tampilan (saat ini: {theme})',
 
-    availabilityStatus: 'Terbuka untuk diskusi proyek baru & peluang kerja',
-    heroPlateCaption: 'Edisi 2026 · Depok / Jakarta',
+    availabilityStatus: 'Terbuka untuk proyek baru & peluang kerja',
     viewModeList: 'Tampilan Daftar',
     viewModeGrid: 'Tampilan Kisi',
     cmdPrompt: 'Cari proyek, keahlian, atau halaman...',
@@ -56,12 +55,11 @@ export const copy = {
     cmdGroupActions: 'Aksi',
     cmdEmpty: 'Tidak ada hasil yang cocok.',
 
-    aboutTitle: 'Latar Belakang & Prinsip Rekayasa',
+    aboutTitle: 'Tentang Saya',
     aboutBodyP1:
-      'Saya seorang software engineer berbasis di Depok/Jakarta. Keseharian saya berfokus pada perancangan arsitektur backend, pemodelan database, integrasi sistem seperti ERP dan webhook, serta antarmuka web yang bersih dan responsif.',
+      'Saya software engineer berbasis di Depok/Jakarta. Fokus kerja saya ada di arsitektur backend, pemodelan database, integrasi ERP dan webhook, serta antarmuka web yang responsif.',
     aboutBodyP2:
-      'Di luar proyek klien, saya juga mengelola library open-source untuk standar kerja AI coding agent. Bagi saya, kode terbaik adalah yang sederhana, mudah dirawat tim, dan menyelesaikan masalah nyata.',
-    aboutPullQuote: '“Kode terbaik adalah yang sederhana, mudah dipahami rekan tim, dan tidak berlebihan.”',
+      'Di luar proyek klien, saya mengelola library open-source untuk standar kerja AI coding agent. Bagi saya, kode yang baik itu sederhana, mudah dirawat tim, dan menyelesaikan masalah nyata.',
 
     highlightsTitle: 'Sekilas Profil',
     highlights: [
@@ -72,17 +70,17 @@ export const copy = {
     ],
 
     worksTitle: 'Proyek Pilihan',
-    worksFlagshipLabel: 'Sorotan Utama',
+    worksFlagshipLabel: 'Proyek Utama',
     worksCmdCopied: 'Perintah Tersalin!',
     ctaDetails: 'Lihat Detail Proyek',
     worksViewDetailsAria: 'Lihat detail proyek',
     worksMoreReposBadge: '20+ Repositori',
     moreProjectsTitle: 'Lihat Proyek Lainnya di GitHub',
-    moreProjectsSubtitle: 'Eksplorasi eksperimen kode, skrip otomasi, pustaka, dan modul sumber terbuka lainnya di profil GitHub saya.',
+    moreProjectsSubtitle: 'Eksperimen kode, skrip otomasi, dan proyek open-source lainnya di GitHub.',
     moreProjectsCta: 'Buka Repositori GitHub',
 
-    skillsTitle: 'Lapisan Sistem & Stack',
-    skillsColLayer: 'Lapisan',
+    skillsTitle: 'Keahlian & Teknologi',
+    skillsColLayer: 'Bidang',
     skillsColStack: 'Teknologi Utama',
     skillsColProof: 'Bukti Proyek',
     skillsRuntimeLabel: 'Bahasa & Runtime',
@@ -90,51 +88,39 @@ export const copy = {
     skillsItems: [
       {
         id: 'frontend-craft',
-        code: 'L01',
         title: 'Antarmuka Web',
         focus: 'UI cepat, responsif, standar WCAG AA',
         proofProjectTitle: 'Serba Serbi'
       },
       {
         id: 'backend-distributed',
-        code: 'L02',
         title: 'Backend & Integrasi Data',
         focus: 'API produksi, transaksi atomik, webhook ERP',
         proofProjectTitle: 'Jakarta Scooter Shop'
       },
       {
         id: 'systems-kernel',
-        code: 'L03',
         title: 'Sistem & Jaringan',
         focus: 'Daemon biner ringan & kendali trafik kernel',
         proofProjectTitle: 'Aura SQM'
       },
       {
         id: 'ai-agentic',
-        code: 'L04',
-        title: 'Perkakas Agen AI',
-        focus: 'Plugin multi-host & pagar pengaman LLM',
+        title: 'AI Tooling',
+        focus: 'Plugin multi-host & guardrail LLM',
         proofProjectTitle: 'Agentic Senior Core'
       }
     ],
 
-    experienceTitle: 'Riwayat Pengalaman & Studi',
-    experienceActiveYearLabel: 'Tahun Aktif',
-    educationTitle: 'Pendidikan Formal',
-    certificationsTitle: 'Sertifikasi & Lisensi',
+    experienceTitle: 'Pengalaman',
+    educationTitle: 'Pendidikan',
+    certificationsTitle: 'Sertifikasi',
 
-    contactHeadingLead: 'Mari Mulai Diskusi',
-    contactHeadingAccent: 'Untuk Proyek Anda;',
+    contactTitle: 'Hubungi Saya',
     contactMeetingSub: '30 menit diskusi teknis',
     contactBody:
-      'Saya selalu terbuka untuk diskusi proyek baru, kolaborasi teknis, atau peluang kerja penuh waktu. Silakan kirim pesan melalui formulir atau hubungi langsung lewat email dan LinkedIn.',
+      'Terbuka untuk proyek baru, kolaborasi teknis, atau posisi full-time.',
     contactLocation: 'Jakarta, Indonesia (WIB / UTC+7)',
-    contactHoursActive: 'Jam kerja aktif · Biasa membalas < 4 jam',
-    contactHoursEvening: 'Sesi malam · Respons mungkin lebih lambat',
-    contactHoursOffline: 'Di luar jam kerja · Dibalas besok pagi WIB',
-    contactStatusBadgeActive: 'Jam Kerja',
-    contactStatusBadgeEvening: 'Sesi Malam',
-    contactStatusBadgeOffline: 'Luar Jam Kerja',
     contactGithubLabel: 'Profil GitHub (@fatidaprilian)',
     contactLinkedinLabel: 'Profil LinkedIn (farid-aprilian)',
     contactCopyEmailAction: 'Salin Email',
@@ -146,9 +132,9 @@ export const copy = {
     drawerYear: 'Tahun',
     drawerRole: 'Peran',
     drawerCaseStudyTitle: 'Studi Kasus',
-    drawerConstraint: 'Tantangan & Batasan',
-    drawerDecision: 'Keputusan Rekayasa',
-    drawerOutcome: 'Hasil Akhir',
+    drawerConstraint: 'Masalah',
+    drawerDecision: 'Solusi',
+    drawerOutcome: 'Hasil',
     drawerLiveSite: 'Buka Situs',
     drawerViewSource: 'Lihat Kode Sumber',
     drawerCloseAria: 'Tutup detail proyek',
@@ -157,7 +143,6 @@ export const copy = {
 
     backToTop: 'Kembali ke atas',
     footerBackToTopAria: 'Kembali ke atas halaman',
-    footerLeft: 'Farid Eka Aprilian • Portofolio',
     verifyCredentialLabel: 'Verifikasi Kredensial',
     verifyRoleAria: 'Verifikasi kredensial',
     themeLabels: { auto: 'Otomatis', light: 'Terang', dark: 'Gelap' },
@@ -176,7 +161,7 @@ export const copy = {
     skip: 'Skip to main content',
     coverHeadline: ['Farid Eka;', 'Software & Systems Engineer'],
     coverBody:
-      'Software engineer focused on building production-grade web systems, resilient backend integrations, and AI architecture tooling.',
+      'Software engineer building production web systems, backend integrations, and AI tooling.',
     ctaView: 'View Projects',
     ctaContact: 'Contact',
     ctaDownloadCv: 'Download Full CV',
@@ -205,8 +190,7 @@ export const copy = {
     themeActiveAnnouncement: '{theme} theme active',
     themeCycleAria: 'Switch display theme (current: {theme})',
 
-    availabilityStatus: 'Open for project discussions & engineering roles',
-    heroPlateCaption: '2026 Edition · Depok / Jakarta',
+    availabilityStatus: 'Open to new projects & engineering roles',
     viewModeList: 'List View',
     viewModeGrid: 'Grid View',
     cmdPrompt: 'Search projects, skills, or pages...',
@@ -229,12 +213,11 @@ export const copy = {
     cmdGroupActions: 'Actions',
     cmdEmpty: 'No matching results found.',
 
-    aboutTitle: 'Background & Engineering Principles',
+    aboutTitle: 'About',
     aboutBodyP1:
-      'I am a software engineer based in Depok/Jakarta. Most of my daily work involves designing backend architectures, database modeling, enterprise webhook integrations (such as ERP workflows), and building clean, responsive user interfaces.',
+      'I am a software engineer based in Depok/Jakarta, working on backend architecture, database modeling, ERP and webhook integrations, and responsive web interfaces.',
     aboutBodyP2:
-      'Outside client work, I maintain an open-source package of engineering guardrails for AI coding tools. I believe good engineering is simple, easy for teams to maintain, and focused on solving real problems.',
-    aboutPullQuote: '“The best code is simple, clear to the team, and free of unnecessary complexity.”',
+      'Outside client work, I maintain an open-source ruleset for AI coding agents. Good code should be simple, easy for a team to maintain, and focused on real problems.',
 
     highlightsTitle: 'Quick Profile',
     highlights: [
@@ -245,17 +228,17 @@ export const copy = {
     ],
 
     worksTitle: 'Selected Projects',
-    worksFlagshipLabel: 'Flagship Spotlight',
+    worksFlagshipLabel: 'Featured',
     worksCmdCopied: 'Command Copied!',
     ctaDetails: 'View Project Details',
     worksViewDetailsAria: 'View details for',
     worksMoreReposBadge: '20+ Repos',
     moreProjectsTitle: 'Explore More Projects on GitHub',
-    moreProjectsSubtitle: 'Explore open-source experiments, automation scripts, libraries, and utilities on my GitHub profile.',
+    moreProjectsSubtitle: 'Other open-source projects, experiments, and scripts on GitHub.',
     moreProjectsCta: 'Open GitHub Repositories',
 
-    skillsTitle: 'System Layers & Stack',
-    skillsColLayer: 'Layer',
+    skillsTitle: 'Skills & Stack',
+    skillsColLayer: 'Area',
     skillsColStack: 'Core Stack',
     skillsColProof: 'Project Proof',
     skillsRuntimeLabel: 'Languages & Runtime',
@@ -263,51 +246,39 @@ export const copy = {
     skillsItems: [
       {
         id: 'frontend-craft',
-        code: 'L01',
         title: 'Web Interface',
         focus: 'Fast, responsive UI with WCAG AA craft',
         proofProjectTitle: 'Serba Serbi'
       },
       {
         id: 'backend-distributed',
-        code: 'L02',
         title: 'Backend & Data',
         focus: 'Production APIs, atomic writes, ERP webhooks',
         proofProjectTitle: 'Jakarta Scooter Shop'
       },
       {
         id: 'systems-kernel',
-        code: 'L03',
         title: 'Systems & Networking',
         focus: 'Low-overhead daemons & kernel traffic control',
         proofProjectTitle: 'Aura SQM'
       },
       {
         id: 'ai-agentic',
-        code: 'L04',
         title: 'Agentic AI Tooling',
         focus: 'Multi-host plugins & LLM engineering guardrails',
         proofProjectTitle: 'Agentic Senior Core'
       }
     ],
 
-    experienceTitle: 'Work History & Education',
-    experienceActiveYearLabel: 'Active Year',
-    educationTitle: 'Formal Education',
-    certificationsTitle: 'Certifications & Licenses',
+    experienceTitle: 'Experience',
+    educationTitle: 'Education',
+    certificationsTitle: 'Certifications',
 
-    contactHeadingLead: "Let's Discuss",
-    contactHeadingAccent: 'Your Next Project;',
+    contactTitle: 'Get in Touch',
     contactMeetingSub: '30 min technical consultation',
     contactBody:
-      'I am always open to discussing new software projects, technical collaborations, or full-time opportunities. Feel free to send a message via the form or reach out directly on email or LinkedIn.',
+      'Open to new projects, technical collaborations, or full-time roles.',
     contactLocation: 'Jakarta, Indonesia (WIB / UTC+7)',
-    contactHoursActive: 'Active hours · Usually replies < 4h',
-    contactHoursEvening: 'Evening hours · Replies may take longer',
-    contactHoursOffline: 'Off-hours · Replies next morning (UTC+7)',
-    contactStatusBadgeActive: 'Working Hours',
-    contactStatusBadgeEvening: 'Evening',
-    contactStatusBadgeOffline: 'Off-Hours',
     contactGithubLabel: 'GitHub Profile (@fatidaprilian)',
     contactLinkedinLabel: 'LinkedIn Profile (farid-aprilian)',
     contactCopyEmailAction: 'Copy Email',
@@ -319,9 +290,9 @@ export const copy = {
     drawerYear: 'Year',
     drawerRole: 'Role',
     drawerCaseStudyTitle: 'Case Study',
-    drawerConstraint: 'The Constraint',
-    drawerDecision: 'The Decision',
-    drawerOutcome: 'The Outcome',
+    drawerConstraint: 'Problem',
+    drawerDecision: 'Approach',
+    drawerOutcome: 'Result',
     drawerLiveSite: 'Live Site',
     drawerViewSource: 'View Source',
     drawerCloseAria: 'Close project details',
@@ -330,7 +301,6 @@ export const copy = {
 
     backToTop: 'Back to top',
     footerBackToTopAria: 'Scroll back to top',
-    footerLeft: 'Farid Eka Aprilian • Portfolio',
     verifyCredentialLabel: 'Verify Credential',
     verifyRoleAria: 'Verify credential',
     themeLabels: { auto: 'Auto', light: 'Light', dark: 'Dark' },

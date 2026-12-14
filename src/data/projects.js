@@ -2,7 +2,7 @@ const projectSource = [
   {
     title: 'Jakarta Scooter Shop',
     year: '2026',
-    plateCode: 'PR.0226',
+    id: 'jakarta-scooter-shop',
     type: 'featured',
     accent: 'clay',
     link: 'https://jakartascootershop.com',
@@ -57,7 +57,7 @@ const projectSource = [
   {
     title: 'Agentic Senior Core',
     year: '2026',
-    plateCode: 'PR.0126',
+    id: 'agentic-senior-core',
     type: 'featured',
     accent: 'copper',
     link: 'https://github.com/fatidaprilian/Agentic-Senior-Core',
@@ -113,7 +113,7 @@ const projectSource = [
   {
     title: 'Digital Credential Platform',
     year: '2025',
-    plateCode: 'PR.0325',
+    id: 'digital-credential-platform',
     type: 'standard',
     accent: 'bark',
     schematic: 'credential-chain',
@@ -155,7 +155,7 @@ const projectSource = [
   {
     title: 'Serba Serbi',
     year: '2026',
-    plateCode: 'PR.0426',
+    id: 'serba-serbi',
     type: 'standard',
     accent: 'copper',
     link: 'https://github.com/fatidaprilian/serbaserbi',
@@ -198,7 +198,7 @@ const projectSource = [
   {
     title: 'Aura SQM',
     year: '2026',
-    plateCode: 'PR.0526',
+    id: 'aura-sqm',
     type: 'standard',
     accent: 'bark',
     schematic: 'aura-sqm',
@@ -232,7 +232,7 @@ const projectSource = [
   {
     title: 'Neuro-Symbolic AI Trading',
     year: '2026',
-    plateCode: 'PR.0626',
+    id: 'neuro-symbolic-ai-trading',
     type: 'standard',
     accent: 'copper',
     schematic: 'neuro-symbolic',
@@ -279,7 +279,7 @@ export const getProjectsByLanguage = (language = 'id') => {
   return projectSource.map((projectItem) => ({
     title: projectItem.title,
     year: projectItem.year,
-    plateCode: projectItem.plateCode,
+    id: projectItem.id,
     type: projectItem.type,
     accent: projectItem.accent,
     link: projectItem.link,

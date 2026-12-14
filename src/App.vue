@@ -102,7 +102,7 @@ watch(lang, (nextLang) => {
   document.documentElement.setAttribute('lang', nextLang)
   statusAnnouncement.value = formatThemeAnnouncement(themePref.value)
   if (activeProject.value) {
-    const refreshed = projects.value.find((p) => p.plateCode === activeProject.value.plateCode)
+    const refreshed = projects.value.find((p) => p.id === activeProject.value.id)
     if (refreshed) activeProject.value = refreshed
   }
 })

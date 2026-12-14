@@ -105,9 +105,6 @@ onUnmounted(() => {
     >
       <div class="relative flex justify-between items-start gap-4 p-6 md:p-8 border-b-2 border-[var(--comic-border)] bg-[var(--canvas-bg)] shrink-0">
         <div class="min-w-0">
-          <span class="font-mono text-xs font-bold text-[var(--brand-coral-text)]">
-            {{ activeProject.plateCode }}
-          </span>
           <h2 id="drawer-title" class="text-2xl sm:text-3xl font-black tracking-tight text-[var(--ink-primary)]">
             {{ activeProject.title }}
           </h2>
@@ -188,36 +185,27 @@ onUnmounted(() => {
           </h3>
           <ol class="border-y border-[var(--comic-border)] divide-y divide-[var(--comic-border)]/20">
             <li v-if="activeProject.caseStudy.constraint" class="py-4 flex flex-col gap-1.5">
-              <div class="flex items-center gap-2">
-                <span class="fraunces-accent text-sm font-bold text-[var(--brand-coral-text)]">01</span>
-                <span class="font-mono text-xs font-bold text-[var(--ink-primary)]">
-                  {{ c.drawerConstraint }}
-                </span>
-              </div>
+              <span class="font-mono text-xs font-bold text-[var(--brand-coral-text)]">
+                {{ c.drawerConstraint }}
+              </span>
               <p class="text-[var(--ink-muted)] text-sm sm:text-base leading-relaxed">
                 {{ activeProject.caseStudy.constraint }}
               </p>
             </li>
 
             <li v-if="activeProject.caseStudy.decision" class="py-4 flex flex-col gap-1.5">
-              <div class="flex items-center gap-2">
-                <span class="fraunces-accent text-sm font-bold text-[var(--brand-coral-text)]">02</span>
-                <span class="font-mono text-xs font-bold text-[var(--ink-primary)]">
-                  {{ c.drawerDecision }}
-                </span>
-              </div>
+              <span class="font-mono text-xs font-bold text-[var(--brand-coral-text)]">
+                {{ c.drawerDecision }}
+              </span>
               <p class="text-[var(--ink-muted)] text-sm sm:text-base leading-relaxed">
                 {{ activeProject.caseStudy.decision }}
               </p>
             </li>
 
             <li v-if="activeProject.caseStudy.outcome" class="py-4 flex flex-col gap-1.5">
-              <div class="flex items-center gap-2">
-                <span class="fraunces-accent text-sm font-bold text-[var(--brand-mint-text)]">03</span>
-                <span class="font-mono text-xs font-bold text-[var(--ink-primary)]">
-                  {{ c.drawerOutcome }}
-                </span>
-              </div>
+              <span class="font-mono text-xs font-bold text-[var(--brand-mint-text)]">
+                {{ c.drawerOutcome }}
+              </span>
               <p class="text-[var(--ink-muted)] text-sm sm:text-base leading-relaxed">
                 {{ activeProject.caseStudy.outcome }}
               </p>

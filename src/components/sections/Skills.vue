@@ -67,8 +67,7 @@ onUnmounted(() => {
 
 <template>
   <section id="skills" ref="sectionRef" class="section-container" aria-labelledby="skills-heading">
-    <div class="mb-10 flex items-baseline gap-3">
-      <span class="fraunces-accent text-2xl sm:text-3xl text-[var(--brand-coral-text)]" aria-hidden="true">04</span>
+    <div class="mb-10">
       <h2 id="skills-heading" class="display-section">{{ c.skillsTitle }}</h2>
     </div>
 
@@ -89,21 +88,16 @@ onUnmounted(() => {
         data-skill-row
         class="py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center hover:bg-[var(--surface-subtle)]/55 transition-colors px-2 -mx-2 rounded-md"
       >
-        <div class="md:col-span-4 flex items-baseline gap-3 min-w-0">
-          <span class="fraunces-accent text-base font-bold text-[var(--brand-coral-text)] w-8 shrink-0">
-            {{ item.code }}
-          </span>
-          <div class="min-w-0">
-            <h3 class="text-lg sm:text-xl font-black tracking-tight text-[var(--ink-primary)]">
-              {{ item.title }}
-            </h3>
-            <p class="text-xs text-[var(--ink-muted)] mt-0.5 leading-relaxed">
-              {{ item.focus }}
-            </p>
-          </div>
+        <div class="md:col-span-4 min-w-0">
+          <h3 class="text-lg sm:text-xl font-black tracking-tight text-[var(--ink-primary)]">
+            {{ item.title }}
+          </h3>
+          <p class="text-xs text-[var(--ink-muted)] mt-0.5 leading-relaxed">
+            {{ item.focus }}
+          </p>
         </div>
 
-        <div class="md:col-span-5 pl-11 md:pl-0">
+        <div class="md:col-span-5">
           <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs sm:text-[13px] font-semibold text-[var(--ink-primary)]">
             <template v-for="(tech, idx) in item.technologies" :key="tech">
               <span>{{ tech }}</span>
@@ -112,7 +106,7 @@ onUnmounted(() => {
           </p>
         </div>
 
-        <div class="md:col-span-3 pl-11 md:pl-0 md:text-right">
+        <div class="md:col-span-3 md:text-right">
           <button
             v-if="item.proofProjectTitle"
             type="button"

@@ -215,10 +215,6 @@ onUnmounted(() => {
             class="relative w-full max-w-[290px] sm:max-w-[340px]"
             style="perspective: 900px;"
           >
-            <!-- Print Registration Crop Marks -->
-            <span aria-hidden="true" class="hidden sm:block absolute -top-3.5 -left-3.5 font-mono text-xs font-bold text-[var(--ink-muted)]/60 select-none">+</span>
-            <span aria-hidden="true" class="hidden sm:block absolute -bottom-3.5 -right-3.5 font-mono text-xs font-bold text-[var(--ink-muted)]/60 select-none">+</span>
-
             <div ref="cardStageRef" class="relative will-change-transform" style="transform-style: preserve-3d;">
               <figure
                 data-hero-card
@@ -240,11 +236,6 @@ onUnmounted(() => {
                     fetchpriority="high"
                   />
                 </div>
-
-                <figcaption class="pt-3 px-0.5 flex items-center justify-between gap-2 font-mono text-[11px] font-semibold text-[var(--ink-muted)]">
-                  <span>{{ c.heroPlateCaption }}</span>
-                  <span class="text-[var(--brand-coral-text)] font-bold">PT.01</span>
-                </figcaption>
               </figure>
             </div>
           </div>
