@@ -10,7 +10,7 @@ const props = defineProps({
   c: { type: Object, required: true }
 })
 
-const emit = defineEmits(['openProjectByTitle'])
+const emit = defineEmits(['openProjectById'])
 const sectionRef = ref(null)
 let mm = null
 
@@ -30,9 +30,9 @@ const layers = computed(() =>
   }))
 )
 
-const openProofProject = (title) => {
-  if (!title) return
-  emit('openProjectByTitle', title)
+const openProofProject = (id) => {
+  if (!id) return
+  emit('openProjectById', id)
 }
 
 onMounted(() => {
@@ -42,15 +42,14 @@ onMounted(() => {
     const rows = sectionRef.value.querySelectorAll('[data-skill-row]')
     if (!rows.length) return
     gsap.from(rows, {
-      y: 16,
-      opacity: 0,
-      duration: 0.45,
-      stagger: 0.08,
+      y: 14,
+      duration: 0.4,
+      stagger: 0.07,
       ease: 'power2.out',
       clearProps: 'transform',
       scrollTrigger: {
         trigger: sectionRef.value,
-        start: 'top 80%',
+        start: 'top 84%',
         once: true
       }
     })
@@ -74,45 +73,50 @@ onUnmounted(() => {
     <!-- Desktop Spec Header -->
     <div
       aria-hidden="true"
-      class="hidden md:grid md:grid-cols-12 gap-6 pb-3 font-mono text-xs font-bold text-[var(--ink-muted)] border-b-[1.5px] border-[var(--comic-border)]"
+      class="hidden md:grid md:grid-cols-12 gap-6 pb-3 font-mono text-xs font-semibold text-[var(--ink-muted)] border-b border-[var(--border-strong)]"
     >
       <div class="md:col-span-4">{{ c.skillsColLayer }}</div>
       <div class="md:col-span-5">{{ c.skillsColStack }}</div>
       <div class="md:col-span-3 text-right">{{ c.skillsColProof }}</div>
     </div>
 
-    <ol class="border-y-[1.5px] md:border-t-0 border-[var(--comic-border)] divide-y divide-[var(--comic-border)]/25">
+    <ol class="border-y md:border-t-0 border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
       <li
         v-for="item in layers"
         :key="item.id"
         data-skill-row
-        class="py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center hover:bg-[var(--surface-subtle)]/55 transition-colors px-2 -mx-2 rounded-md"
+        class="group relative py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center hover:bg-[var(--surface-subtle)]/55 transition-colors px-3 -mx-3 rounded-lg"
       >
+        <span
+          aria-hidden="true"
+          class="hidden md:block absolute left-0 top-3 bottom-3 w-[2.5px] rounded-full bg-[var(--accent-select)] origin-top scale-y-0 group-hover:scale-y-100 group-focus-within:scale-y-100 transition-transform duration-200"
+        />
+
         <div class="md:col-span-4 min-w-0">
-          <h3 class="text-lg sm:text-xl font-black tracking-tight text-[var(--ink-primary)]">
+          <h3 class="text-lg sm:text-xl font-extrabold tracking-tight text-[var(--ink-primary)]">
             {{ item.title }}
           </h3>
-          <p class="text-xs text-[var(--ink-muted)] mt-0.5 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--ink-muted)] mt-0.5 leading-relaxed">
             {{ item.focus }}
           </p>
         </div>
 
         <div class="md:col-span-5">
-          <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs sm:text-[13px] font-semibold text-[var(--ink-primary)]">
+          <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs sm:text-[13px] font-medium text-[var(--ink-primary)]">
             <template v-for="(tech, idx) in item.technologies" :key="tech">
               <span>{{ tech }}</span>
-              <span v-if="idx < item.technologies.length - 1" class="text-[var(--ink-muted)]" aria-hidden="true">·</span>
+              <span v-if="idx < item.technologies.length - 1" class="text-[var(--ink-subtle)]" aria-hidden="true">·</span>
             </template>
           </p>
         </div>
 
         <div class="md:col-span-3 md:text-right">
           <button
-            v-if="item.proofProjectTitle"
+            v-if="item.proofProjectId"
             type="button"
-            class="min-h-[44px] md:min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] hover:bg-[var(--brand-sun)] hover:text-[var(--ink-on-sun)] text-[var(--ink-primary)] font-mono text-xs font-bold shadow-[1px_1px_0px_var(--shadow-ink)] transition-colors"
+            class="min-h-[44px] md:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] hover:bg-[var(--accent-select)] hover:text-[var(--ink-on-select)] hover:border-transparent text-[var(--ink-primary)] font-mono text-xs font-semibold transition-colors"
             :aria-label="`${c.skillsProofAria} ${item.proofProjectTitle}`"
-            @click="openProofProject(item.proofProjectTitle)"
+            @click="openProofProject(item.proofProjectId)"
           >
             <span>{{ item.proofProjectTitle }}</span>
             <ArrowUpRight class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -122,8 +126,8 @@ onUnmounted(() => {
     </ol>
 
     <div class="mt-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6 font-mono text-xs">
-      <span class="text-[var(--ink-muted)] font-bold shrink-0">{{ c.skillsRuntimeLabel }}</span>
-      <span class="text-[var(--ink-primary)] font-semibold sm:text-right">{{ runtimeStrip.join(' · ') }}</span>
+      <span class="text-[var(--ink-muted)] font-semibold shrink-0">{{ c.skillsRuntimeLabel }}</span>
+      <span class="text-[var(--ink-primary)] font-medium sm:text-right">{{ runtimeStrip.join(' · ') }}</span>
     </div>
   </section>
 </template>

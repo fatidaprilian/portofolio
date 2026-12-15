@@ -5,8 +5,8 @@ export const copy = {
     coverBody:
       'Software engineer yang fokus membangun sistem web skala produksi, integrasi backend, dan AI tooling.',
     ctaView: 'Lihat Proyek',
-    ctaContact: 'Hubungi',
-    ctaDownloadCv: 'Unduh CV Lengkap',
+    ctaContact: 'Hubungi Saya',
+    ctaDownloadCv: 'Unduh CV',
 
     marqueeItems: [
       'Sistem Web Produksi',
@@ -14,6 +14,14 @@ export const copy = {
       'Integrasi ERP & Webhook',
       'Daemon Jaringan OpenWrt',
       'Riset AI Neuro-Simbolik'
+    ],
+    marqueeItemsSecondary: [
+      'TypeScript',
+      'Next.js & Vue 3',
+      'NestJS & Laravel',
+      'PostgreSQL',
+      'Golang',
+      'Docker & Linux'
     ],
 
     homeLabel: 'Beranda',
@@ -26,30 +34,30 @@ export const copy = {
     navAriaLabel: 'Navigasi utama',
     navOpenMenu: 'Buka menu navigasi',
     navCloseMenu: 'Tutup menu navigasi',
-    openCmdPaletteAria: 'Buka menu cepat',
+    openCmdPaletteAria: 'Buka Quick Menu',
     switchLangAria: 'Ganti bahasa ke Inggris',
     brandHomeAria: 'Beranda Farid Eka Aprilian',
     themeActiveAnnouncement: 'Tema {theme} aktif',
     themeCycleAria: 'Ubah tema tampilan (saat ini: {theme})',
 
-    availabilityStatus: 'Terbuka untuk proyek baru & peluang kerja',
-    viewModeList: 'Tampilan Daftar',
-    viewModeGrid: 'Tampilan Kisi',
-    cmdPrompt: 'Cari proyek, keahlian, atau halaman...',
-    cmdBadge: 'Menu Cepat',
+    availabilityStatus: 'Terbuka untuk proyek baru & peluang full-time',
+    viewModeList: 'Indeks',
+    viewModeGrid: 'Galeri',
+    cmdPrompt: 'Cari proyek, skill, atau bagian halaman...',
+    cmdBadge: 'Quick Menu',
     cmdCopyEmail: 'Salin Email',
-    cmdMeeting: 'Jadwalkan Panggilan Google Meet',
+    cmdMeeting: 'Jadwalkan Google Meet',
     cmdMeetingSub: 'Diskusi teknis 30 menit',
     cmdDownloadResume: 'Unduh CV PDF',
     cmdResumeSub: 'Dokumen PDF',
-    cmdToggleTheme: 'Ubah Tema Tampilan',
+    cmdToggleTheme: 'Ganti Tema Tampilan',
     cmdThemeCurrentPrefix: 'Saat ini:',
-    cmdToggleLang: 'Ganti Bahasa Antarmuka',
+    cmdToggleLang: 'Ganti Bahasa',
     cmdCopied: 'Tersalin!',
     cmdKeyNavigate: 'Navigasi',
     cmdKeySelect: 'Pilih',
     cmdKeyClose: 'Tutup',
-    cmdCloseAria: 'Tutup menu cepat',
+    cmdCloseAria: 'Tutup Quick Menu',
     cmdGroupNav: 'Navigasi',
     cmdGroupProjects: 'Proyek',
     cmdGroupActions: 'Aksi',
@@ -71,13 +79,15 @@ export const copy = {
 
     worksTitle: 'Proyek Pilihan',
     worksFlagshipLabel: 'Proyek Utama',
-    worksCmdCopied: 'Perintah Tersalin!',
-    ctaDetails: 'Lihat Detail Proyek',
-    worksViewDetailsAria: 'Lihat detail proyek',
+    worksCmdCopied: 'Perintah tersalin!',
+    worksSlidePrev: 'Proyek sebelumnya',
+    worksSlideNext: 'Proyek berikutnya',
+    ctaDetails: 'Baca Studi Kasus',
+    worksViewDetailsAria: 'Baca studi kasus',
     worksMoreReposBadge: '20+ Repositori',
     moreProjectsTitle: 'Lihat Proyek Lainnya di GitHub',
     moreProjectsSubtitle: 'Eksperimen kode, skrip otomasi, dan proyek open-source lainnya di GitHub.',
-    moreProjectsCta: 'Buka Repositori GitHub',
+    moreProjectsCta: 'Buka GitHub',
 
     skillsTitle: 'Keahlian & Teknologi',
     skillsColLayer: 'Bidang',
@@ -90,37 +100,41 @@ export const copy = {
         id: 'frontend-craft',
         title: 'Antarmuka Web',
         focus: 'UI cepat, responsif, standar WCAG AA',
+        proofProjectId: 'serba-serbi',
         proofProjectTitle: 'Serba Serbi'
       },
       {
         id: 'backend-distributed',
         title: 'Backend & Integrasi Data',
         focus: 'API produksi, transaksi atomik, webhook ERP',
+        proofProjectId: 'jakarta-scooter-shop',
         proofProjectTitle: 'Jakarta Scooter Shop'
       },
       {
         id: 'systems-kernel',
         title: 'Sistem & Jaringan',
-        focus: 'Daemon biner ringan & kendali trafik kernel',
+        focus: 'Daemon ringan & kendali trafik kernel',
+        proofProjectId: 'aura-sqm',
         proofProjectTitle: 'Aura SQM'
       },
       {
         id: 'ai-agentic',
         title: 'AI Tooling',
         focus: 'Plugin multi-host & guardrail LLM',
+        proofProjectId: 'agentic-senior-core',
         proofProjectTitle: 'Agentic Senior Core'
       }
     ],
 
     experienceTitle: 'Pengalaman',
+    experienceActiveYearLabel: 'Periode Aktif',
     educationTitle: 'Pendidikan',
     certificationsTitle: 'Sertifikasi',
 
     contactTitle: 'Hubungi Saya',
-    contactMeetingSub: '30 menit diskusi teknis',
+    contactMeetingSub: 'Diskusi teknis 30 menit',
     contactBody:
-      'Terbuka untuk proyek baru, kolaborasi teknis, atau posisi full-time.',
-    contactLocation: 'Jakarta, Indonesia (WIB / UTC+7)',
+      'Terbuka untuk proyek baru, kolaborasi teknis, atau peluang full-time.',
     contactGithubLabel: 'Profil GitHub (@fatidaprilian)',
     contactLinkedinLabel: 'Profil LinkedIn (farid-aprilian)',
     contactCopyEmailAction: 'Salin Email',
@@ -131,13 +145,14 @@ export const copy = {
 
     drawerYear: 'Tahun',
     drawerRole: 'Peran',
+    drawerKeyPointsTitle: 'Poin Utama',
     drawerCaseStudyTitle: 'Studi Kasus',
     drawerConstraint: 'Masalah',
     drawerDecision: 'Solusi',
     drawerOutcome: 'Hasil',
-    drawerLiveSite: 'Buka Situs',
-    drawerViewSource: 'Lihat Kode Sumber',
-    drawerCloseAria: 'Tutup detail proyek',
+    drawerLiveSite: 'Buka Live Site',
+    drawerViewSource: 'Lihat Source Code',
+    drawerCloseAria: 'Tutup studi kasus',
     drawerPrev: 'Proyek Sebelumnya',
     drawerNext: 'Proyek Berikutnya',
 
@@ -155,7 +170,9 @@ export const copy = {
     formSending: 'Mengirim...',
     formSuccess: 'Pesan berhasil terkirim. Terima kasih.',
     formMailtoNotice: 'Membuka aplikasi email untuk mengirim pesan Anda...',
-    formError: 'Gagal mengirim pesan ke server. Silakan coba lagi atau kirim email langsung.'
+    formError: 'Gagal mengirim pesan ke server. Silakan coba lagi atau kirim email langsung.',
+    mailtoSubject: 'Pesan Portofolio dari {name}',
+    mailtoBodyTemplate: 'Nama: {name}\nEmail: {email}\n\nPesan:\n{message}'
   },
   en: {
     skip: 'Skip to main content',
@@ -163,8 +180,8 @@ export const copy = {
     coverBody:
       'Software engineer building production web systems, backend integrations, and AI tooling.',
     ctaView: 'View Projects',
-    ctaContact: 'Contact',
-    ctaDownloadCv: 'Download Full CV',
+    ctaContact: 'Get in Touch',
+    ctaDownloadCv: 'Download CV',
 
     marqueeItems: [
       'Production Web Systems',
@@ -172,6 +189,14 @@ export const copy = {
       'ERP & Webhook Sync',
       'OpenWrt Network Daemons',
       'Neuro-Symbolic AI Research'
+    ],
+    marqueeItemsSecondary: [
+      'TypeScript',
+      'Next.js & Vue 3',
+      'NestJS & Laravel',
+      'PostgreSQL',
+      'Golang',
+      'Docker & Linux'
     ],
 
     homeLabel: 'Home',
@@ -184,21 +209,21 @@ export const copy = {
     navAriaLabel: 'Main Navigation',
     navOpenMenu: 'Open navigation menu',
     navCloseMenu: 'Close navigation menu',
-    openCmdPaletteAria: 'Open quick menu',
+    openCmdPaletteAria: 'Open Quick Menu',
     switchLangAria: 'Switch language to Indonesian',
     brandHomeAria: 'Farid Eka Aprilian Home',
     themeActiveAnnouncement: '{theme} theme active',
     themeCycleAria: 'Switch display theme (current: {theme})',
 
-    availabilityStatus: 'Open to new projects & engineering roles',
-    viewModeList: 'List View',
-    viewModeGrid: 'Grid View',
-    cmdPrompt: 'Search projects, skills, or pages...',
+    availabilityStatus: 'Open to new projects & full-time roles',
+    viewModeList: 'Index',
+    viewModeGrid: 'Gallery',
+    cmdPrompt: 'Search projects, skills, or sections...',
     cmdBadge: 'Quick Menu',
     cmdCopyEmail: 'Copy Email',
-    cmdMeeting: 'Schedule Google Meet Call',
-    cmdMeetingSub: '30 min technical discussion',
-    cmdDownloadResume: 'Download PDF Resume',
+    cmdMeeting: 'Schedule Google Meet',
+    cmdMeetingSub: '30 min technical call',
+    cmdDownloadResume: 'Download PDF CV',
     cmdResumeSub: 'PDF Document',
     cmdToggleTheme: 'Switch Display Theme',
     cmdThemeCurrentPrefix: 'Current:',
@@ -207,7 +232,7 @@ export const copy = {
     cmdKeyNavigate: 'Navigate',
     cmdKeySelect: 'Select',
     cmdKeyClose: 'Close',
-    cmdCloseAria: 'Close navigator',
+    cmdCloseAria: 'Close Quick Menu',
     cmdGroupNav: 'Navigation',
     cmdGroupProjects: 'Projects',
     cmdGroupActions: 'Actions',
@@ -230,12 +255,14 @@ export const copy = {
     worksTitle: 'Selected Projects',
     worksFlagshipLabel: 'Featured',
     worksCmdCopied: 'Command Copied!',
-    ctaDetails: 'View Project Details',
-    worksViewDetailsAria: 'View details for',
+    worksSlidePrev: 'Previous project',
+    worksSlideNext: 'Next project',
+    ctaDetails: 'Read Case Study',
+    worksViewDetailsAria: 'Read case study for',
     worksMoreReposBadge: '20+ Repos',
     moreProjectsTitle: 'Explore More Projects on GitHub',
     moreProjectsSubtitle: 'Other open-source projects, experiments, and scripts on GitHub.',
-    moreProjectsCta: 'Open GitHub Repositories',
+    moreProjectsCta: 'Open GitHub',
 
     skillsTitle: 'Skills & Stack',
     skillsColLayer: 'Area',
@@ -248,29 +275,34 @@ export const copy = {
         id: 'frontend-craft',
         title: 'Web Interface',
         focus: 'Fast, responsive UI with WCAG AA craft',
+        proofProjectId: 'serba-serbi',
         proofProjectTitle: 'Serba Serbi'
       },
       {
         id: 'backend-distributed',
         title: 'Backend & Data',
         focus: 'Production APIs, atomic writes, ERP webhooks',
+        proofProjectId: 'jakarta-scooter-shop',
         proofProjectTitle: 'Jakarta Scooter Shop'
       },
       {
         id: 'systems-kernel',
         title: 'Systems & Networking',
         focus: 'Low-overhead daemons & kernel traffic control',
+        proofProjectId: 'aura-sqm',
         proofProjectTitle: 'Aura SQM'
       },
       {
         id: 'ai-agentic',
         title: 'Agentic AI Tooling',
         focus: 'Multi-host plugins & LLM engineering guardrails',
+        proofProjectId: 'agentic-senior-core',
         proofProjectTitle: 'Agentic Senior Core'
       }
     ],
 
     experienceTitle: 'Experience',
+    experienceActiveYearLabel: 'Active Period',
     educationTitle: 'Education',
     certificationsTitle: 'Certifications',
 
@@ -278,7 +310,6 @@ export const copy = {
     contactMeetingSub: '30 min technical consultation',
     contactBody:
       'Open to new projects, technical collaborations, or full-time roles.',
-    contactLocation: 'Jakarta, Indonesia (WIB / UTC+7)',
     contactGithubLabel: 'GitHub Profile (@fatidaprilian)',
     contactLinkedinLabel: 'LinkedIn Profile (farid-aprilian)',
     contactCopyEmailAction: 'Copy Email',
@@ -289,13 +320,14 @@ export const copy = {
 
     drawerYear: 'Year',
     drawerRole: 'Role',
+    drawerKeyPointsTitle: 'Key Highlights',
     drawerCaseStudyTitle: 'Case Study',
     drawerConstraint: 'Problem',
     drawerDecision: 'Approach',
     drawerOutcome: 'Result',
     drawerLiveSite: 'Live Site',
     drawerViewSource: 'View Source',
-    drawerCloseAria: 'Close project details',
+    drawerCloseAria: 'Close case study',
     drawerPrev: 'Previous Project',
     drawerNext: 'Next Project',
 
@@ -313,6 +345,8 @@ export const copy = {
     formSending: 'Sending...',
     formSuccess: 'Message sent successfully. Thank you.',
     formMailtoNotice: 'Opening email client to send your message...',
-    formError: 'Failed to send message to the server. Please try again or email directly.'
+    formError: 'Failed to send message to the server. Please try again or email directly.',
+    mailtoSubject: 'Portfolio Inquiry from {name}',
+    mailtoBodyTemplate: 'Name: {name}\nEmail: {email}\n\nMessage:\n{message}'
   }
 }

@@ -78,14 +78,14 @@ const toggleLang = () => {
   } catch (_) {}
 }
 
-const openProjectByTitle = (title) => {
-  const match = projects.value.find((p) => p.title === title)
+const openProjectById = (id) => {
+  const match = projects.value.find((p) => p.id === id)
   if (match) activeProject.value = match
 }
 
 const navigateActiveProject = (delta) => {
   if (!activeProject.value || !projects.value.length) return
-  const idx = projects.value.findIndex((p) => p.title === activeProject.value.title)
+  const idx = projects.value.findIndex((p) => p.id === activeProject.value.id)
   if (idx === -1) return
   const nextIdx = (idx + delta + projects.value.length) % projects.value.length
   activeProject.value = projects.value[nextIdx]
@@ -187,13 +187,13 @@ onUnmounted(() => {
   <main id="main-content">
     <Hero :c="c" @goToSection="scrollToSection" />
 
-    <KineticMarquee :items="c.marqueeItems" />
+    <KineticMarquee :items="c.marqueeItems" :secondaryItems="c.marqueeItemsSecondary" />
 
     <About :c="c" />
 
     <Works :c="c" :projects="projects" :lang="lang" @selectProject="(p) => activeProject = p" />
 
-    <Skills :c="c" @openProjectByTitle="openProjectByTitle" />
+    <Skills :c="c" @openProjectById="openProjectById" />
 
     <Experience :c="c" :profile="profile" />
 

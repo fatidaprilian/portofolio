@@ -1,13 +1,12 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { ArrowUpRight, Check, Copy, Github, LayoutGrid, List, Terminal } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Github, LayoutGrid, List, Terminal } from 'lucide-vue-next'
 import gsap from 'gsap'
-import Flip from 'gsap/Flip'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import ProjectVisual from '../visuals/ProjectVisual.vue'
 import { useScrollMotion } from '../../composables/useScrollMotion'
 
-gsap.registerPlugin(ScrollTrigger, Flip)
+gsap.registerPlugin(ScrollTrigger)
 
 const props = defineProps({
   c: { type: Object, required: true },
@@ -17,24 +16,40 @@ const props = defineProps({
 
 const emit = defineEmits(['selectProject'])
 
-const { prefersReducedMotion, refreshScrollTriggers } = useScrollMotion()
+const { prefersReducedMotion, refreshScrollTriggers, scrollToY } = useScrollMotion()
 
 const sectionRef = ref(null)
-const viewMode = ref('grid')
-const cmdCopied = ref(false)
-
-const showcaseRef = ref(null)
+const pinWrapRef = ref(null)
+const pinViewportRef = ref(null)
+const pinTrackRef = ref(null)
 const revealRef = ref(null)
+
+const viewMode = ref('gallery') // 'gallery' | 'list'
+const isDesktopTall = ref(false)
+const activeSlideIndex = ref(0)
 const hoveredProjectIndex = ref(null)
+const copiedId = ref(null)
 
 const flagshipProject = computed(() => props.projects?.[0] || null)
 const secondaryProjects = computed(() => props.projects?.slice(1) || [])
+const isPinnedLayout = computed(
+  () => viewMode.value === 'gallery' && isDesktopTall.value && !prefersReducedMotion.value
+)
+
+const formattedSlideCounter = computed(() => {
+  const total = String(secondaryProjects.value.length).padStart(2, '0')
+  const current = String(activeSlideIndex.value + 1).padStart(2, '0')
+  return `${current} / ${total}`
+})
 
 const isWideFeature = (index) =>
-  viewMode.value === 'grid' &&
+  viewMode.value === 'gallery' &&
+  !isPinnedLayout.value &&
   index === secondaryProjects.value.length - 1 &&
   secondaryProjects.value.length % 2 === 1
 
+let desktopMedia = null
+let pinTrigger = null
 let xTo = null
 let yTo = null
 let rotTo = null
@@ -42,14 +57,26 @@ let lastPointerX = 0
 let cmdTimer = null
 let mm = null
 
+const updateDesktopQuery = () => {
+  if (typeof window === 'undefined') return
+  isDesktopTall.value = window.matchMedia('(min-width: 1024px) and (min-height: 680px)').matches
+}
+
 const initQuickTo = () => {
-  if (prefersReducedMotion.value) return
+  if (prefersReducedMotion.value || viewMode.value !== 'list') return
   if (revealRef.value && typeof window !== 'undefined') {
     gsap.set(revealRef.value, { xPercent: -50, yPercent: -50 })
-    xTo = gsap.quickTo(revealRef.value, 'x', { duration: 0.24, ease: 'power2.out' })
-    yTo = gsap.quickTo(revealRef.value, 'y', { duration: 0.24, ease: 'power2.out' })
-    rotTo = gsap.quickTo(revealRef.value, 'rotation', { duration: 0.35, ease: 'power2.out' })
+    xTo = gsap.quickTo(revealRef.value, 'x', { duration: 0.22, ease: 'power2.out' })
+    yTo = gsap.quickTo(revealRef.value, 'y', { duration: 0.22, ease: 'power2.out' })
+    rotTo = gsap.quickTo(revealRef.value, 'rotation', { duration: 0.32, ease: 'power2.out' })
   }
+}
+
+const resetQuickTo = () => {
+  hoveredProjectIndex.value = null
+  xTo = null
+  yTo = null
+  rotTo = null
 }
 
 const onProjectEnter = (e, index) => {
@@ -68,7 +95,7 @@ const handleMouseMove = (e) => {
   if (xTo && yTo && hoveredProjectIndex.value !== null) {
     const dx = e.clientX - lastPointerX
     lastPointerX = e.clientX
-    const tilt = Math.max(-7, Math.min(7, dx * 0.3))
+    const tilt = Math.max(-7, Math.min(7, dx * 0.28))
     xTo(e.clientX)
     yTo(e.clientY)
     if (rotTo) rotTo(tilt)
@@ -82,47 +109,46 @@ const onProjectLeave = () => {
 
 const switchViewMode = async (nextMode) => {
   if (viewMode.value === nextMode) return
-  hoveredProjectIndex.value = null
+  resetQuickTo()
 
-  if (prefersReducedMotion.value || !showcaseRef.value) {
-    viewMode.value = nextMode
-    await nextTick()
-    refreshScrollTriggers()
-    return
+  if (mm) {
+    mm.revert()
+    mm = null
   }
-
-  const flipTargets = showcaseRef.value.querySelectorAll('[data-work-flip]')
-  const state = Flip.getState(flipTargets)
+  pinTrigger = null
 
   viewMode.value = nextMode
   await nextTick()
 
-  if (nextMode === 'list') initQuickTo()
+  if (nextMode === 'list') {
+    initQuickTo()
+  }
 
-  Flip.from(state, {
-    duration: 0.48,
-    ease: 'power3.inOut',
-    stagger: 0.03,
-    nested: true,
-    simple: true,
-    onComplete: () => {
-      refreshScrollTriggers()
-    }
-  })
+  setupMotion()
+  refreshScrollTriggers()
+}
+
+const scrollToSlide = (delta) => {
+  const total = secondaryProjects.value.length
+  if (total <= 1 || !pinTrigger) return
+  const nextIndex = Math.max(0, Math.min(total - 1, activeSlideIndex.value + delta))
+  const progress = nextIndex / (total - 1)
+  const targetY = pinTrigger.start + progress * (pinTrigger.end - pinTrigger.start)
+  scrollToY(targetY)
 }
 
 const openProject = (project) => {
   emit('selectProject', project)
 }
 
-const copyInstallCommand = async (cmd) => {
+const copyInstallCommand = async (id, cmd) => {
   if (!cmd) return
   try {
     await navigator.clipboard.writeText(cmd)
-    cmdCopied.value = true
+    copiedId.value = id
     if (cmdTimer) clearTimeout(cmdTimer)
     cmdTimer = window.setTimeout(() => {
-      cmdCopied.value = false
+      copiedId.value = null
     }, 2400)
   } catch (err) {
     console.warn('Clipboard copy failed:', err)
@@ -134,6 +160,7 @@ const setupMotion = () => {
     mm.revert()
     mm = null
   }
+  pinTrigger = null
   if (!sectionRef.value) return
 
   mm = gsap.matchMedia()
@@ -141,33 +168,78 @@ const setupMotion = () => {
     const root = sectionRef.value
     if (!root) return
 
-    const cards = root.querySelectorAll('[data-work-card]')
-    if (cards.length) {
-      gsap.set(cards, { y: 26, opacity: 0 })
-      ScrollTrigger.batch(cards, {
-        start: 'top 86%',
-        once: true,
-        onEnter: (batch) => {
-          gsap.to(batch, {
-            y: 0,
-            opacity: 1,
-            duration: 0.55,
-            stagger: 0.08,
-            ease: 'power2.out',
-            clearProps: 'transform'
-          })
+    const flagship = root.querySelector('[data-flagship-plate]')
+    if (flagship) {
+      gsap.fromTo(
+        flagship,
+        { clipPath: 'inset(3% 2% 3% 2% round 16px)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 14px)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: flagship,
+            start: 'top 90%',
+            end: 'top 42%',
+            scrub: 0.45
+          }
+        }
+      )
+    }
+
+    if (isPinnedLayout.value && pinWrapRef.value && pinViewportRef.value && pinTrackRef.value) {
+      const getScrollAmount = () =>
+        Math.max(0, pinTrackRef.value.scrollWidth - pinViewportRef.value.clientWidth)
+
+      const tween = gsap.to(pinTrackRef.value, {
+        x: () => -getScrollAmount(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: pinWrapRef.value,
+          pin: true,
+          scrub: 0.65,
+          start: 'top 82px',
+          end: () => `+=${Math.max(360, getScrollAmount())}`,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const total = secondaryProjects.value.length
+            if (total > 1) {
+              activeSlideIndex.value = Math.min(
+                total - 1,
+                Math.max(0, Math.round(self.progress * (total - 1)))
+              )
+            }
+          }
         }
       })
+      pinTrigger = tween.scrollTrigger
+    } else {
+      const cards = root.querySelectorAll('[data-work-card]')
+      if (cards.length) {
+        gsap.set(cards, { y: 18 })
+        ScrollTrigger.batch(cards, {
+          start: 'top 88%',
+          once: true,
+          onEnter: (batch) => {
+            gsap.to(batch, {
+              y: 0,
+              duration: 0.45,
+              stagger: 0.07,
+              ease: 'power2.out',
+              clearProps: 'transform'
+            })
+          }
+        })
+      }
     }
 
     const images = root.querySelectorAll('[data-work-img]')
     images.forEach((img) => {
       gsap.fromTo(
         img,
-        { scale: 1.1, yPercent: -5 },
+        { scale: 1.08, yPercent: -4 },
         {
-          scale: 1.1,
-          yPercent: 5,
+          scale: 1.08,
+          yPercent: 4,
           ease: 'none',
           scrollTrigger: {
             trigger: img.closest('[data-work-frame]') || img,
@@ -182,43 +254,57 @@ const setupMotion = () => {
 }
 
 watch(
-  () => props.lang,
+  [isPinnedLayout, () => props.lang],
   async () => {
     await nextTick()
+    setupMotion()
     refreshScrollTriggers()
   }
 )
 
-onMounted(() => {
+onMounted(async () => {
+  updateDesktopQuery()
+  if (typeof window !== 'undefined') {
+    desktopMedia = window.matchMedia('(min-width: 1024px) and (min-height: 680px)')
+    if (desktopMedia.addEventListener) desktopMedia.addEventListener('change', updateDesktopQuery)
+    else desktopMedia.addListener(updateDesktopQuery)
+  }
+
+  await nextTick()
   initQuickTo()
   setupMotion()
 })
 
 onUnmounted(() => {
   if (cmdTimer) clearTimeout(cmdTimer)
+  if (desktopMedia) {
+    if (desktopMedia.removeEventListener) desktopMedia.removeEventListener('change', updateDesktopQuery)
+    else desktopMedia.removeListener(updateDesktopQuery)
+  }
   if (mm) {
     mm.revert()
     mm = null
   }
+  pinTrigger = null
 })
 </script>
 
 <template>
-  <section id="works" ref="sectionRef" class="section-container" aria-labelledby="works-heading">
-    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-[var(--comic-border)]/25 pb-6 gap-6">
+  <section id="works" ref="sectionRef" class="section-container overflow-x-clip" aria-labelledby="works-heading">
+    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-[var(--border-hairline)] pb-6 gap-6">
       <h2 id="works-heading" class="display-section">{{ c.worksTitle }}</h2>
 
-      <div class="flex items-center bg-[var(--surface-panel)] border border-[var(--comic-border)] rounded-lg p-1 shadow-[1px_1px_0px_var(--shadow-ink)] self-start md:self-auto gap-1">
+      <div class="flex items-center bg-[var(--surface-panel)] border border-[var(--border-hairline)] rounded-full p-1 self-start md:self-auto gap-1 shadow-[var(--shadow-surface)]">
         <button
           type="button"
           :class="[
-            'flex items-center gap-2 px-3 py-1.5 min-h-[44px] sm:min-h-[38px] rounded-md text-xs font-bold transition-colors',
-            viewMode === 'grid'
-              ? 'bg-[var(--brand-coral)] text-[var(--ink-on-coral)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]'
+            'flex items-center gap-2 px-3.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold transition-colors',
+            viewMode === 'gallery'
+              ? 'bg-[var(--ink-primary)] text-[var(--ink-inverse)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
           ]"
-          @click="switchViewMode('grid')"
-          :aria-pressed="viewMode === 'grid'"
+          @click="switchViewMode('gallery')"
+          :aria-pressed="viewMode === 'gallery'"
           :aria-label="c.viewModeGrid"
         >
           <LayoutGrid class="w-3.5 h-3.5" aria-hidden="true" />
@@ -227,9 +313,9 @@ onUnmounted(() => {
         <button
           type="button"
           :class="[
-            'flex items-center gap-2 px-3 py-1.5 min-h-[44px] sm:min-h-[38px] rounded-md text-xs font-bold transition-colors',
+            'flex items-center gap-2 px-3.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold transition-colors',
             viewMode === 'list'
-              ? 'bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]'
+              ? 'bg-[var(--ink-primary)] text-[var(--ink-inverse)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
           ]"
           @click="switchViewMode('list')"
@@ -245,27 +331,27 @@ onUnmounted(() => {
     <!-- Flagship Spotlight -->
     <article
       v-if="flagshipProject"
-      data-work-card
-      class="specimen-plate p-6 sm:p-8 lg:p-10 mb-10 relative overflow-hidden"
+      data-flagship-plate
+      class="studio-panel p-6 sm:p-8 lg:p-10 mb-12 relative overflow-hidden"
     >
-      <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1 bg-[var(--brand-coral)]" />
+      <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-[2px] bg-[var(--accent-primary)]" />
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div class="lg:col-span-7 flex flex-col gap-5">
           <div class="flex flex-wrap items-center gap-2.5">
-            <span class="font-mono text-xs font-black px-2.5 py-1 rounded bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)] shadow-[1px_1px_0px_var(--shadow-ink)]">
+            <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)]">
               {{ c.worksFlagshipLabel }}
             </span>
-            <span class="font-mono text-xs font-bold text-[var(--ink-muted)]">
+            <span class="font-mono text-xs font-medium text-[var(--ink-muted)] tabular-nums">
               {{ flagshipProject.year }}
             </span>
           </div>
 
           <div>
-            <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[var(--ink-primary)]">
+            <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[var(--ink-primary)]">
               {{ flagshipProject.title }}
             </h3>
-            <p class="fraunces-accent text-base sm:text-lg text-[var(--brand-mint-text)] mt-1">
+            <p class="fraunces-accent text-base sm:text-lg text-[var(--accent-verify-text)] mt-1">
               {{ flagshipProject.role }}
             </p>
           </div>
@@ -274,17 +360,17 @@ onUnmounted(() => {
             {{ flagshipProject.summary }}
           </p>
 
-          <!-- Architectural Specification Strip -->
+          <!-- Architectural Spec Strip -->
           <dl
             v-if="flagshipProject.flagshipMetrics?.length"
-            class="grid grid-cols-1 sm:grid-cols-3 border-y border-[var(--comic-border)]/30 sm:divide-x sm:divide-[var(--comic-border)]/25 py-3.5 gap-3 sm:gap-0"
+            class="grid grid-cols-1 sm:grid-cols-3 border-y border-[var(--border-hairline)] sm:divide-x sm:divide-[var(--border-hairline)] py-3.5 gap-3 sm:gap-0"
           >
             <div
               v-for="metric in flagshipProject.flagshipMetrics"
               :key="metric.label"
               class="sm:px-4 first:sm:pl-0 last:sm:pr-0"
             >
-              <dt class="font-mono text-[11px] font-semibold text-[var(--ink-muted)]">
+              <dt class="font-mono text-[11px] font-medium text-[var(--ink-muted)]">
                 {{ metric.label }}
               </dt>
               <dd class="mt-1 text-sm sm:text-base font-bold text-[var(--ink-primary)]">
@@ -296,7 +382,7 @@ onUnmounted(() => {
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
-              class="btn-comic-primary min-h-[44px]"
+              class="btn-studio-primary min-h-[44px]"
               @click="openProject(flagshipProject)"
             >
               <span>{{ c.ctaDetails }}</span>
@@ -308,27 +394,11 @@ onUnmounted(() => {
               :href="flagshipProject.liveUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-comic-secondary min-h-[44px]"
+              class="btn-studio-secondary min-h-[44px]"
             >
               <span>{{ c.drawerLiveSite }}</span>
               <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
             </a>
-
-            <button
-              v-if="flagshipProject.installCmd"
-              type="button"
-              class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-[var(--comic-border)] bg-[var(--surface-subtle)] hover:border-[var(--brand-coral)] text-[var(--ink-primary)] font-mono text-xs font-bold transition-colors"
-              @click="copyInstallCommand(flagshipProject.installCmd)"
-            >
-              <Terminal class="w-3.5 h-3.5 text-[var(--brand-coral-text)] shrink-0" aria-hidden="true" />
-              <span class="truncate max-w-[210px] sm:max-w-none">{{ flagshipProject.installCmd }}</span>
-              <Check v-if="cmdCopied" class="w-3.5 h-3.5 text-[var(--brand-mint-text)] shrink-0" aria-hidden="true" />
-              <Copy v-else class="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
-            </button>
-
-            <span class="sr-only" role="status" aria-live="polite">
-              {{ cmdCopied ? c.worksCmdCopied : '' }}
-            </span>
           </div>
         </div>
 
@@ -336,23 +406,162 @@ onUnmounted(() => {
           <button
             type="button"
             data-work-frame
-            class="w-full aspect-video rounded-[8px] overflow-hidden border-[1.5px] border-[var(--comic-border)] bg-[var(--surface-subtle)] block group cursor-pointer shadow-[2px_2px_0px_var(--shadow-ink)]"
+            class="figma-frame w-full aspect-video rounded-[12px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-subtle)] block group cursor-pointer"
             :aria-label="`${c.worksViewDetailsAria} ${flagshipProject.title}`"
             @click="openProject(flagshipProject)"
           >
+            <span class="figma-handle -top-[4px] -left-[4px]" aria-hidden="true" />
+            <span class="figma-handle -top-[4px] -right-[4px]" aria-hidden="true" />
+            <span class="figma-handle -bottom-[4px] -left-[4px]" aria-hidden="true" />
+            <span class="figma-handle -bottom-[4px] -right-[4px]" aria-hidden="true" />
             <ProjectVisual :project="flagshipProject" :lang="lang" imgAttr />
           </button>
         </div>
       </div>
     </article>
 
-    <!-- GSAP Flip Morphing Showcase -->
+    <!-- Desktop Pinned Horizontal Showcase (Gallery Mode) -->
     <div
-      ref="showcaseRef"
+      v-if="isPinnedLayout"
+      ref="pinWrapRef"
+      class="relative"
+    >
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <span class="font-mono text-xs font-bold text-[var(--ink-primary)] tabular-nums">
+          {{ formattedSlideCounter }}
+        </span>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            class="min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] text-[var(--ink-primary)] disabled:opacity-40 flex items-center justify-center transition-colors"
+            :disabled="activeSlideIndex <= 0"
+            :aria-label="c.worksSlidePrev"
+            @click="scrollToSlide(-1)"
+          >
+            <ArrowLeft class="w-4 h-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            class="min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] text-[var(--ink-primary)] disabled:opacity-40 flex items-center justify-center transition-colors"
+            :disabled="activeSlideIndex >= secondaryProjects.length - 1"
+            :aria-label="c.worksSlideNext"
+            @click="scrollToSlide(1)"
+          >
+            <ArrowRight class="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div ref="pinViewportRef" class="-mx-2 px-2 py-2">
+        <div
+          ref="pinTrackRef"
+          class="flex gap-7 w-max will-change-transform"
+        >
+          <article
+            v-for="(project, index) in secondaryProjects"
+            :key="project.id"
+            class="studio-panel-interactive w-[clamp(360px,41vw,500px)] shrink-0 p-5 sm:p-6 flex flex-col justify-between gap-5"
+          >
+            <div>
+              <!-- Index & Year Metadata Outside Visual Frame -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] font-semibold text-[var(--ink-muted)] tabular-nums">
+                  {{ String(index + 1).padStart(2, '0') }} · {{ project.year }}
+                </span>
+                <button
+                  type="button"
+                  class="min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] hover:bg-[var(--accent-select)] hover:text-[var(--ink-on-select)] hover:border-transparent flex items-center justify-center transition-colors"
+                  :aria-label="`${c.worksViewDetailsAria} ${project.title}`"
+                  @click="openProject(project)"
+                >
+                  <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              <!-- Visual Frame -->
+              <button
+                v-if="project.screenshot"
+                type="button"
+                data-work-frame
+                class="figma-frame w-full aspect-video rounded-[10px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-subtle)] mb-5 block cursor-pointer"
+                :aria-label="`${c.worksViewDetailsAria} ${project.title}`"
+                @click="openProject(project)"
+              >
+                <span class="figma-handle -top-[4px] -left-[4px]" aria-hidden="true" />
+                <span class="figma-handle -top-[4px] -right-[4px]" aria-hidden="true" />
+                <span class="figma-handle -bottom-[4px] -left-[4px]" aria-hidden="true" />
+                <span class="figma-handle -bottom-[4px] -right-[4px]" aria-hidden="true" />
+                <ProjectVisual :project="project" :lang="lang" imgAttr compact />
+              </button>
+              <div
+                v-else
+                data-work-frame
+                class="figma-frame w-full aspect-video rounded-[10px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-subtle)] mb-5"
+              >
+                <span class="figma-handle -top-[4px] -left-[4px]" aria-hidden="true" />
+                <span class="figma-handle -top-[4px] -right-[4px]" aria-hidden="true" />
+                <span class="figma-handle -bottom-[4px] -left-[4px]" aria-hidden="true" />
+                <span class="figma-handle -bottom-[4px] -right-[4px]" aria-hidden="true" />
+                <ProjectVisual :project="project" :lang="lang" />
+              </div>
+
+              <button
+                type="button"
+                class="text-left group block w-full"
+                @click="openProject(project)"
+              >
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--ink-primary)] group-hover:text-[var(--accent-select)] transition-colors">
+                  {{ project.title }}
+                </h3>
+              </button>
+
+              <p class="fraunces-accent text-sm text-[var(--accent-verify-text)] mt-0.5 mb-2.5">
+                {{ project.role }}
+              </p>
+
+              <p class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
+                {{ project.summary }}
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-4 border-t border-[var(--border-hairline)]">
+              <button
+                v-if="project.installCmd"
+                type="button"
+                class="inline-flex items-center justify-between gap-2 w-full px-3 py-2 min-h-[40px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:border-[var(--accent-select)] text-[var(--ink-primary)] font-mono text-[11px] font-semibold transition-colors"
+                @click="copyInstallCommand(project.id, project.installCmd)"
+              >
+                <span class="inline-flex items-center gap-2 min-w-0">
+                  <Terminal class="w-3.5 h-3.5 text-[var(--accent-primary-text)] shrink-0" aria-hidden="true" />
+                  <span class="truncate">{{ project.installCmd }}</span>
+                </span>
+                <Check v-if="copiedId === project.id" class="w-3.5 h-3.5 text-[var(--accent-verify-text)] shrink-0" aria-hidden="true" />
+                <Copy v-else class="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
+              </button>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span
+                  v-for="tag in project.tags"
+                  :key="tag"
+                  class="studio-tag text-[10px] sm:text-[11px]"
+                >
+                  {{ tag }}
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive Grid Fallback (<1024px, short screens, or Reduced Motion) & Studio Index Mode -->
+    <div
+      v-else
       :class="
-        viewMode === 'grid'
+        viewMode === 'gallery'
           ? 'grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8'
-          : 'relative border-y border-[var(--comic-border)] divide-y divide-[var(--comic-border)]/25'
+          : 'relative border-y border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]'
       "
       @mousemove="handleMouseMove"
       @mouseleave="onProjectLeave"
@@ -360,79 +569,111 @@ onUnmounted(() => {
       <article
         v-for="(project, index) in secondaryProjects"
         :key="project.id"
-        :data-flip-id="`work-${project.id}`"
-        data-work-flip
         data-work-card
         :class="[
-          viewMode === 'grid' ? 'comic-panel-interactive bg-[var(--surface-panel)]' : '',
+          viewMode === 'gallery' ? 'studio-panel-interactive p-5 sm:p-6' : '',
           isWideFeature(index) ? 'md:col-span-2' : ''
         ]"
       >
-        <!-- Grid Mode Layout -->
-        <button
-          v-if="viewMode === 'grid'"
-          type="button"
-          :class="[
-            'w-full h-full p-5 sm:p-6 text-left cursor-pointer group rounded-[8px]',
+        <!-- Responsive Gallery Card -->
+        <div
+          v-if="viewMode === 'gallery'"
+          :class="
             isWideFeature(index)
               ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center'
-              : 'flex flex-col justify-between'
-          ]"
-          @click="openProject(project)"
-          :aria-label="`${c.worksViewDetailsAria} ${project.title}`"
+              : 'flex flex-col justify-between h-full gap-5'
+          "
         >
-          <div
-            data-work-frame
-            :class="[
-              'w-full aspect-video rounded-[8px] overflow-hidden border-[1.5px] border-[var(--comic-border)] bg-[var(--surface-subtle)] relative',
-              isWideFeature(index) ? 'lg:col-span-6' : 'mb-5'
-            ]"
-          >
-            <ProjectVisual :project="project" :lang="lang" imgAttr compact />
+          <div :class="isWideFeature(index) ? 'lg:col-span-6' : ''">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] font-semibold text-[var(--ink-muted)] tabular-nums">
+                {{ String(index + 1).padStart(2, '0') }} · {{ project.year }}
+              </span>
+              <button
+                type="button"
+                class="min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] hover:bg-[var(--accent-select)] hover:text-[var(--ink-on-select)] hover:border-transparent flex items-center justify-center transition-colors"
+                :aria-label="`${c.worksViewDetailsAria} ${project.title}`"
+                @click="openProject(project)"
+              >
+                <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <button
+              v-if="project.screenshot"
+              type="button"
+              data-work-frame
+              class="figma-frame w-full aspect-video rounded-[10px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-subtle)] block cursor-pointer"
+              :aria-label="`${c.worksViewDetailsAria} ${project.title}`"
+              @click="openProject(project)"
+            >
+              <ProjectVisual :project="project" :lang="lang" imgAttr compact />
+            </button>
+            <div
+              v-else
+              data-work-frame
+              class="figma-frame w-full aspect-video rounded-[10px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-subtle)]"
+            >
+              <ProjectVisual :project="project" :lang="lang" />
+            </div>
           </div>
 
           <div
             :class="
               isWideFeature(index)
-                ? 'lg:col-span-6 flex flex-col justify-between h-full'
-                : 'w-full flex flex-col flex-1 justify-between'
+                ? 'lg:col-span-6 flex flex-col justify-between h-full gap-4'
+                : 'flex flex-col flex-1 justify-between gap-4'
             "
           >
             <div>
-              <div class="flex items-start justify-between gap-4 mb-1.5">
-                <h3 class="text-xl sm:text-2xl font-black tracking-tight text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">
+              <button
+                type="button"
+                class="text-left group block w-full"
+                @click="openProject(project)"
+              >
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--ink-primary)] group-hover:text-[var(--accent-select)] transition-colors">
                   {{ project.title }}
                 </h3>
-                <span
-                  aria-hidden="true"
-                  class="w-8 h-8 rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] flex items-center justify-center group-hover:bg-[var(--brand-coral)] group-hover:text-[var(--ink-on-coral)] shadow-[1px_1px_0px_var(--shadow-ink)] transition-colors shrink-0"
-                >
-                  <ArrowUpRight class="w-4 h-4" />
-                </span>
-              </div>
+              </button>
 
-              <p class="fraunces-accent text-sm text-[var(--brand-mint-text)] mb-3">
-                {{ project.role }} <span class="font-mono not-italic text-xs font-semibold text-[var(--ink-muted)]">· {{ project.year }}</span>
+              <p class="fraunces-accent text-sm text-[var(--accent-verify-text)] mt-0.5 mb-2.5">
+                {{ project.role }}
               </p>
 
-              <p class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed mb-6">
+              <p class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
                 {{ project.summary }}
               </p>
             </div>
 
-            <div class="w-full flex flex-wrap gap-1.5 pt-4 border-t border-[var(--comic-border)]/15">
-              <span
-                v-for="tag in project.tags"
-                :key="tag"
-                class="comic-tag text-[10px] sm:text-[11px]"
+            <div class="flex flex-col gap-3 pt-4 border-t border-[var(--border-hairline)]">
+              <button
+                v-if="project.installCmd"
+                type="button"
+                class="inline-flex items-center justify-between gap-2 w-full px-3 py-2 min-h-[40px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:border-[var(--accent-select)] text-[var(--ink-primary)] font-mono text-[11px] font-semibold transition-colors"
+                @click="copyInstallCommand(project.id, project.installCmd)"
               >
-                {{ tag }}
-              </span>
+                <span class="inline-flex items-center gap-2 min-w-0">
+                  <Terminal class="w-3.5 h-3.5 text-[var(--accent-primary-text)] shrink-0" aria-hidden="true" />
+                  <span class="truncate">{{ project.installCmd }}</span>
+                </span>
+                <Check v-if="copiedId === project.id" class="w-3.5 h-3.5 text-[var(--accent-verify-text)] shrink-0" aria-hidden="true" />
+                <Copy v-else class="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
+              </button>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span
+                  v-for="tag in project.tags"
+                  :key="tag"
+                  class="studio-tag text-[10px] sm:text-[11px]"
+                >
+                  {{ tag }}
+                </span>
+              </div>
             </div>
           </div>
-        </button>
+        </div>
 
-        <!-- List Mode Layout -->
+        <!-- Studio Index Row (List Mode) -->
         <button
           v-else
           type="button"
@@ -442,26 +683,33 @@ onUnmounted(() => {
           :aria-label="`${c.worksViewDetailsAria} ${project.title}`"
         >
           <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div>
-              <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">
-                {{ project.title }}
-              </h3>
-              <p class="text-xs text-[var(--ink-muted)] font-medium mt-0.5">{{ project.role }} • {{ project.year }}</p>
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-xs font-semibold text-[var(--ink-muted)] tabular-nums shrink-0">
+                {{ String(index + 1).padStart(2, '0') }}
+              </span>
+              <div>
+                <h3 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-[var(--ink-primary)] group-hover:text-[var(--accent-select)] transition-colors">
+                  {{ project.title }}
+                </h3>
+                <p class="text-xs text-[var(--ink-muted)] font-medium mt-0.5 tabular-nums">
+                  {{ project.role }} · {{ project.year }}
+                </p>
+              </div>
             </div>
 
             <div class="flex items-center gap-4 self-end md:self-center">
-              <div class="hidden sm:flex flex-wrap gap-1">
+              <div class="hidden sm:flex flex-wrap gap-1.5">
                 <span
                   v-for="tag in project.tags.slice(0, 3)"
                   :key="tag"
-                  class="comic-tag text-[10px]"
+                  class="studio-tag text-[10px]"
                 >
                   {{ tag }}
                 </span>
               </div>
               <span
                 aria-hidden="true"
-                class="w-9 h-9 rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] flex items-center justify-center group-hover:bg-[var(--brand-coral)] group-hover:text-[var(--ink-on-coral)] shadow-[1px_1px_0px_var(--shadow-ink)] transition-colors"
+                class="w-9 h-9 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] flex items-center justify-center group-hover:bg-[var(--accent-select)] group-hover:text-[var(--ink-on-select)] group-hover:border-transparent transition-colors"
               >
                 <ArrowUpRight class="w-4 h-4" />
               </span>
@@ -471,24 +719,28 @@ onUnmounted(() => {
       </article>
     </div>
 
+    <span class="sr-only" role="status" aria-live="polite">
+      {{ copiedId ? c.worksCmdCopied : '' }}
+    </span>
+
     <!-- Full-Width GitHub Repositories Footer Strip -->
     <a
       href="https://github.com/fatidaprilian?tab=repositories"
       target="_blank"
       rel="noopener noreferrer"
-      class="mt-8 comic-panel-interactive p-5 sm:p-6 bg-[var(--surface-panel)] border-dashed hover:border-solid flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group"
+      class="mt-10 studio-panel-interactive p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group"
       :aria-label="c.moreProjectsTitle"
     >
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-lg bg-[var(--surface-subtle)] border border-[var(--comic-border)] flex items-center justify-center text-[var(--brand-coral-text)] shrink-0 shadow-[1.5px_1.5px_0px_var(--shadow-ink)]">
-          <Github class="w-6 h-6" aria-hidden="true" />
+        <div class="w-11 h-11 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-hairline)] flex items-center justify-center text-[var(--ink-primary)] shrink-0">
+          <Github class="w-5 h-5" aria-hidden="true" />
         </div>
         <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h3 class="text-lg sm:text-xl font-black text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h3 class="text-base sm:text-lg font-extrabold text-[var(--ink-primary)] group-hover:text-[var(--accent-select)] transition-colors">
               {{ c.moreProjectsTitle }}
             </h3>
-            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)]">
+            <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-primary)] border border-[var(--border-hairline)]">
               {{ c.worksMoreReposBadge }}
             </span>
           </div>
@@ -498,18 +750,18 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <span class="font-mono text-xs font-bold text-[var(--brand-coral-text)] flex items-center gap-1.5 shrink-0 group-hover:underline">
+      <span class="font-mono text-xs font-semibold text-[var(--accent-select)] flex items-center gap-1.5 shrink-0 group-hover:underline">
         <span>{{ c.moreProjectsCta }}</span>
         <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
       </span>
     </a>
 
-    <!-- Floating Preview Card (List View only, velocity-tilted, skipped under reduced motion) -->
+    <!-- Floating Preview Stage (Index View only, velocity-tilted, skipped under reduced motion) -->
     <div
       v-if="viewMode === 'list' && !prefersReducedMotion"
       ref="revealRef"
       aria-hidden="true"
-      class="pointer-events-none fixed top-0 left-0 z-50 overflow-hidden rounded-[10px] border-2 border-[var(--comic-border)] bg-[var(--surface-panel)] shadow-comic-lg transition-opacity duration-200 ease-out hidden md:block will-change-transform"
+      class="pointer-events-none fixed top-0 left-0 z-50 overflow-hidden rounded-[12px] border border-[var(--accent-select)] bg-[var(--surface-panel)] shadow-[var(--shadow-float)] transition-opacity duration-200 ease-out hidden md:block will-change-transform"
       :class="hoveredProjectIndex !== null ? 'opacity-100' : 'opacity-0'"
       style="width: 360px; height: 225px;"
     >
@@ -519,7 +771,7 @@ onUnmounted(() => {
         class="absolute inset-0 w-full h-full transition-opacity duration-200 ease-in-out"
         :class="hoveredProjectIndex === index ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'"
       >
-        <ProjectVisual :project="project" :lang="lang" compact />
+        <ProjectVisual :project="project" :lang="lang" compact :interactive="false" />
       </div>
     </div>
   </section>

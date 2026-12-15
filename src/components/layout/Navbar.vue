@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Menu, Monitor, Moon, Search, Sun, X } from 'lucide-vue-next'
 
 const props = defineProps({
@@ -15,6 +15,14 @@ const props = defineProps({
 const emit = defineEmits(['goToSection', 'applyTheme', 'toggleLang', 'openCmdPalette'])
 const mobileMenuOpen = ref(false)
 const shortcutHint = ref('Ctrl K')
+const navRef = ref(null)
+const navBtnMap = ref({})
+const pillStyle = ref({
+  opacity: 0,
+  transform: 'translate3d(0px, 0, 0) scaleX(0)'
+})
+
+let resizeObserver = null
 
 const themeOrder = ['auto', 'light', 'dark']
 const currentThemeLabel = computed(() => props.c.themeLabels?.[props.themePref] || props.themePref)
@@ -29,6 +37,24 @@ const navItems = computed(() => [
   { id: 'experience', label: props.c.experienceLabel },
   { id: 'contact', label: props.c.contactLabel }
 ])
+
+const setNavBtnRef = (id, el) => {
+  if (el) navBtnMap.value[id] = el
+}
+
+const updatePillPosition = async () => {
+  await nextTick()
+  const activeEl = navBtnMap.value[props.activeSection]
+  if (!activeEl || !navRef.value) return
+  const left = activeEl.offsetLeft
+  const width = activeEl.offsetWidth
+  if (width <= 0) return
+  // Base width of indicator element is 100px so scaleX stays strictly GPU-composited.
+  pillStyle.value = {
+    opacity: 1,
+    transform: `translate3d(${left}px, 0, 0) scaleX(${(width / 100).toFixed(4)})`
+  }
+}
 
 const navigateTo = (id) => {
   mobileMenuOpen.value = false
@@ -51,6 +77,10 @@ const onKeyDown = (e) => {
   }
 }
 
+watch([() => props.activeSection, () => props.lang], () => {
+  updatePillPosition()
+})
+
 onMounted(() => {
   window.addEventListener('keydown', onKeyDown)
   const platform =
@@ -61,10 +91,23 @@ onMounted(() => {
   if (/mac|iphone|ipad|ipod/i.test(platform)) {
     shortcutHint.value = '⌘K'
   }
+
+  updatePillPosition()
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updatePillPosition)
+  }
+  if (navRef.value && typeof ResizeObserver !== 'undefined') {
+    resizeObserver = new ResizeObserver(updatePillPosition)
+    resizeObserver.observe(navRef.value)
+  }
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', onKeyDown)
+  if (resizeObserver) {
+    resizeObserver.disconnect()
+    resizeObserver = null
+  }
 })
 </script>
 
@@ -73,29 +116,39 @@ onUnmounted(() => {
     <div class="flex items-center gap-3 sm:gap-4">
       <button
         type="button"
-        class="font-black text-lg sm:text-xl tracking-tight text-[var(--ink-primary)] flex items-center gap-0.5 min-h-[44px]"
+        class="font-black text-base sm:text-lg tracking-[-0.04em] text-[var(--ink-primary)] flex items-center gap-0.5 min-h-[44px]"
         @click="navigateTo('home')"
         :aria-label="c.brandHomeAria"
       >
-        <span>FARID EKA</span><span class="text-[var(--brand-coral-text)] font-black text-2xl leading-none">;</span>
+        <span>FARID EKA</span><span class="text-[var(--accent-primary-text)] font-black text-xl leading-none">;</span>
       </button>
 
       <button
         type="button"
-        class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 min-h-[40px] rounded-lg bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] border border-[var(--comic-border)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)] text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
+        class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 min-h-[38px] rounded-full bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
         @click="emit('openCmdPalette')"
         :aria-label="c.openCmdPaletteAria"
       >
-        <Search class="w-3.5 h-3.5 text-[var(--brand-coral-text)]" aria-hidden="true" />
-        <span class="font-bold text-[var(--ink-primary)]">{{ c.cmdBadge }}</span>
-        <kbd class="font-mono text-[10px] font-bold bg-[var(--canvas-bg)] border border-[var(--comic-border)] px-1.5 py-0.5 rounded text-[var(--ink-muted)]">{{ shortcutHint }}</kbd>
+        <Search class="w-3.5 h-3.5 text-[var(--accent-primary-text)]" aria-hidden="true" />
+        <span class="font-semibold text-[var(--ink-primary)]">{{ c.cmdBadge }}</span>
+        <kbd class="font-mono text-[10px] font-semibold bg-[var(--surface-subtle)] border border-[var(--border-hairline)] px-1.5 py-0.5 rounded-full text-[var(--ink-muted)]">{{ shortcutHint }}</kbd>
       </button>
     </div>
 
-    <nav class="hidden lg:flex items-center gap-6" :aria-label="c.navAriaLabel">
+    <nav
+      ref="navRef"
+      class="hidden lg:flex relative items-center gap-1 p-1 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)]/70"
+      :aria-label="c.navAriaLabel"
+    >
+      <span
+        aria-hidden="true"
+        class="absolute top-1 bottom-1 left-0 w-[100px] rounded-full bg-[var(--surface-subtle)] origin-left transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
+        :style="pillStyle"
+      />
       <button
         v-for="item in navItems"
         :key="item.id"
+        :ref="(el) => setNavBtnRef(item.id, el)"
         type="button"
         :class="['nav-link', { 'is-active': activeSection === item.id }]"
         @click="navigateTo(item.id)"
@@ -107,28 +160,28 @@ onUnmounted(() => {
     <div class="flex items-center gap-2">
       <button
         type="button"
-        class="sm:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg bg-[var(--surface-panel)] border border-[var(--comic-border)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)] text-[var(--ink-primary)]"
+        class="sm:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full bg-[var(--surface-panel)] border border-[var(--border-hairline)] text-[var(--ink-primary)]"
         @click="emit('openCmdPalette')"
         :aria-label="c.openCmdPaletteAria"
       >
-        <Search class="w-4 h-4 text-[var(--brand-coral-text)]" aria-hidden="true" />
+        <Search class="w-4 h-4 text-[var(--accent-primary-text)]" aria-hidden="true" />
       </button>
 
       <button
         type="button"
-        class="hidden md:inline-flex items-center gap-2 min-h-[40px] px-3 py-1.5 rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)] text-xs font-bold text-[var(--ink-primary)] transition-colors"
+        class="hidden md:inline-flex items-center gap-2 min-h-[38px] px-3 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] text-xs font-semibold text-[var(--ink-primary)] transition-colors"
         @click="cycleTheme($event)"
         :aria-label="themeCycleAriaLabel"
       >
-        <Monitor v-if="themePref === 'auto'" class="w-3.5 h-3.5 text-[var(--brand-coral-text)]" aria-hidden="true" />
-        <Sun v-else-if="themePref === 'light'" class="w-3.5 h-3.5 text-[var(--brand-coral-text)]" aria-hidden="true" />
-        <Moon v-else class="w-3.5 h-3.5 text-[var(--brand-mint-text)]" aria-hidden="true" />
+        <Monitor v-if="themePref === 'auto'" class="w-3.5 h-3.5 text-[var(--accent-select)]" aria-hidden="true" />
+        <Sun v-else-if="themePref === 'light'" class="w-3.5 h-3.5 text-[var(--accent-primary-text)]" aria-hidden="true" />
+        <Moon v-else class="w-3.5 h-3.5 text-[var(--accent-verify-text)]" aria-hidden="true" />
         <span>{{ currentThemeLabel }}</span>
       </button>
 
       <button
         type="button"
-        class="font-mono text-xs font-black min-h-[44px] min-w-[44px] md:min-h-[40px] md:min-w-[40px] px-2.5 py-1.5 rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)] text-[var(--ink-primary)] transition-colors"
+        class="font-mono text-xs font-bold min-h-[44px] min-w-[44px] md:min-h-[38px] md:min-w-[40px] px-2.5 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] transition-colors"
         @click="emit('toggleLang')"
         :aria-label="c.switchLangAria"
       >
@@ -137,7 +190,7 @@ onUnmounted(() => {
 
       <button
         type="button"
-        class="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)] text-[var(--ink-primary)] transition-colors"
+        class="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] text-[var(--ink-primary)] transition-colors"
         @click="mobileMenuOpen = !mobileMenuOpen"
         :aria-expanded="mobileMenuOpen"
         :aria-label="mobileMenuOpen ? c.navCloseMenu : c.navOpenMenu"
@@ -157,7 +210,7 @@ onUnmounted(() => {
     <!-- Mobile Navigation Panel -->
     <div
       v-if="mobileMenuOpen"
-      class="lg:hidden absolute top-full left-0 right-0 bg-[var(--canvas-bg)] border-b-[1.5px] border-[var(--comic-border)] shadow-[0_12px_24px_-8px_color-mix(in_srgb,var(--shadow-ink)_35%,transparent)] px-5 py-4 flex flex-col gap-4 z-50"
+      class="lg:hidden absolute top-full left-0 right-0 bg-[var(--canvas-bg)] border-b border-[var(--border-hairline)] shadow-[var(--shadow-float)] px-5 py-4 flex flex-col gap-4 z-50"
     >
       <nav class="grid grid-cols-2 gap-2" :aria-label="c.navAriaLabel">
         <button
@@ -165,10 +218,10 @@ onUnmounted(() => {
           :key="sec.id"
           type="button"
           :class="[
-            'min-h-[44px] px-3 py-2 rounded-lg border text-left text-sm font-bold transition-colors',
+            'min-h-[44px] px-3.5 py-2 rounded-xl border text-left text-sm font-semibold transition-colors',
             activeSection === sec.id
-              ? 'bg-[var(--brand-coral)] text-[var(--ink-on-coral)] border-[var(--comic-border)] shadow-[1.5px_1.5px_0px_var(--shadow-ink)]'
-              : 'bg-[var(--surface-panel)] text-[var(--ink-primary)] border-[var(--comic-border)]/40 hover:bg-[var(--surface-subtle)]'
+              ? 'bg-[var(--accent-primary)] text-[var(--ink-on-accent)] border-transparent'
+              : 'bg-[var(--surface-panel)] text-[var(--ink-primary)] border-[var(--border-hairline)] hover:bg-[var(--surface-subtle)]'
           ]"
           @click="navigateTo(sec.id)"
         >
@@ -176,14 +229,14 @@ onUnmounted(() => {
         </button>
       </nav>
 
-      <div class="md:hidden flex items-center justify-between gap-2 pt-3 border-t border-[var(--comic-border)]/20">
-        <div class="grid grid-cols-3 w-full gap-1.5 bg-[var(--surface-panel)] border border-[var(--comic-border)] rounded-lg p-1">
+      <div class="md:hidden flex items-center justify-between gap-2 pt-3 border-t border-[var(--border-hairline)]">
+        <div class="grid grid-cols-3 w-full gap-1.5 bg-[var(--surface-panel)] border border-[var(--border-hairline)] rounded-xl p-1">
           <button
             type="button"
             :class="[
-              'min-h-[44px] px-2 py-1.5 rounded-md text-xs font-bold transition-colors',
+              'min-h-[44px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors',
               themePref === 'auto'
-                ? 'bg-[var(--brand-sun)] text-[var(--ink-on-sun)] border border-[var(--comic-border)]'
+                ? 'bg-[var(--accent-select)] text-[var(--ink-on-select)]'
                 : 'text-[var(--ink-muted)]'
             ]"
             @click="onThemeSelect('auto', $event)"
@@ -193,9 +246,9 @@ onUnmounted(() => {
           <button
             type="button"
             :class="[
-              'min-h-[44px] px-2 py-1.5 rounded-md text-xs font-bold transition-colors',
+              'min-h-[44px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors',
               themePref === 'light'
-                ? 'bg-[var(--brand-coral)] text-[var(--ink-on-coral)] border border-[var(--comic-border)]'
+                ? 'bg-[var(--accent-primary)] text-[var(--ink-on-accent)]'
                 : 'text-[var(--ink-muted)]'
             ]"
             @click="onThemeSelect('light', $event)"
@@ -205,9 +258,9 @@ onUnmounted(() => {
           <button
             type="button"
             :class="[
-              'min-h-[44px] px-2 py-1.5 rounded-md text-xs font-bold transition-colors',
+              'min-h-[44px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors',
               themePref === 'dark'
-                ? 'bg-[var(--brand-mint)] text-[var(--ink-on-mint)] border border-[var(--comic-border)]'
+                ? 'bg-[var(--accent-verify)] text-[var(--ink-on-verify)]'
                 : 'text-[var(--ink-muted)]'
             ]"
             @click="onThemeSelect('dark', $event)"

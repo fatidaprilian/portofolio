@@ -3,11 +3,14 @@ import { computed, ref } from 'vue'
 import { useElementVisibility } from '@vueuse/core'
 
 const props = defineProps({
-  lang: { type: String, default: 'id' }
+  lang: { type: String, default: 'id' },
+  compact: { type: Boolean, default: false },
+  interactive: { type: Boolean, default: true }
 })
 
 const hostRef = ref(null)
 const isVisible = useElementVisibility(hostRef)
+const activeStep = ref(1) // 0 | 1 | 2
 
 const labels = computed(() =>
   props.lang === 'en'
@@ -17,7 +20,11 @@ const labels = computed(() =>
         step2: 'Polygon Hash',
         step3: 'Employer Verify',
         sub2: '+ IPFS Storage',
-        footer: 'Direct On-Chain Authenticity'
+        notes: [
+          'Institution signs & issues credential payload via JWT.',
+          'Credential hash anchored on Polygon with file stored on IPFS.',
+          'Employers verify authenticity directly on-chain.'
+        ]
       }
     : {
         badge: 'POLYGON + IPFS',
@@ -25,19 +32,32 @@ const labels = computed(() =>
         step2: 'Hash Polygon',
         step3: 'Cek Mandiri',
         sub2: '+ Berkas IPFS',
-        footer: 'Verifikasi Keaslian On-Chain'
+        notes: [
+          'Institusi menandatangani dan menerbitkan kredensial via JWT.',
+          'Hash tercatat di jaringan Polygon dan berkas disimpan di IPFS.',
+          'Pemberi kerja memverifikasi keaslian sertifikat langsung on-chain.'
+        ]
       }
 )
+
+const selectStep = (idx) => {
+  if (!props.interactive) return
+  activeStep.value = idx
+}
 </script>
 
 <template>
-  <div ref="hostRef" class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-4 sm:p-5 select-none">
+  <div
+    ref="hostRef"
+    class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-4 sm:p-5 select-none"
+  >
+    <!-- Header Strip Outside SVG -->
     <div class="flex items-center justify-between gap-2">
-      <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)]">
+      <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)]">
         {{ labels.badge }}
       </span>
-      <span class="font-mono text-[10px] font-bold text-[var(--brand-coral-text)]">
-        {{ labels.footer }}
+      <span v-if="!compact" class="font-mono text-[10px] font-semibold text-[var(--accent-select)] truncate">
+        {{ labels.notes[activeStep] }}
       </span>
     </div>
 
@@ -45,32 +65,117 @@ const labels = computed(() =>
       viewBox="0 0 400 156"
       class="w-full h-auto my-auto"
       role="img"
-      :aria-label="labels.footer"
+      :aria-label="labels.notes[activeStep]"
     >
-      <line x1="74" y1="78" x2="326" y2="78" stroke="var(--comic-border)" stroke-width="2" stroke-opacity="0.25" />
+      <line x1="74" y1="78" x2="326" y2="78" stroke="var(--border-strong)" stroke-width="1.5" />
       <line
         x1="74"
         y1="78"
         x2="326"
         y2="78"
-        stroke="var(--brand-coral)"
+        stroke="var(--accent-select)"
         stroke-width="2.5"
         stroke-dasharray="8 10"
         :class="['chain-pulse', { 'is-paused': !isVisible }]"
       />
 
       <!-- Node 1 -->
-      <rect x="14" y="52" width="104" height="52" rx="8" fill="var(--surface-panel)" stroke="var(--comic-border)" stroke-width="1.5" />
-      <text x="66" y="82" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">{{ labels.step1 }}</text>
+      <g
+        :role="interactive ? 'button' : undefined"
+        :tabindex="interactive ? 0 : undefined"
+        :aria-label="labels.step1"
+        :class="interactive ? 'cursor-pointer' : ''"
+        @click.stop="selectStep(0)"
+        @keydown.enter.stop="selectStep(0)"
+        @keydown.space.prevent.stop="selectStep(0)"
+      >
+        <rect
+          x="14"
+          y="52"
+          width="104"
+          height="52"
+          rx="10"
+          :fill="activeStep === 0 ? 'var(--accent-select)' : 'var(--surface-panel)'"
+          :stroke="activeStep === 0 ? 'var(--accent-select)' : 'var(--border-strong)'"
+          stroke-width="1.5"
+        />
+        <text
+          x="66"
+          y="82"
+          text-anchor="middle"
+          :class="activeStep === 0 ? 'fill-[var(--ink-on-select)] font-mono text-[10px] font-bold' : 'fill-[var(--ink-primary)] font-mono text-[10px] font-semibold'"
+        >
+          {{ labels.step1 }}
+        </text>
+      </g>
 
       <!-- Node 2 -->
-      <rect x="146" y="40" width="108" height="76" rx="8" fill="var(--brand-sun)" stroke="var(--comic-border)" stroke-width="1.5" />
-      <text x="200" y="73" text-anchor="middle" class="fill-[var(--ink-on-sun)] font-mono text-[11px] font-black">{{ labels.step2 }}</text>
-      <text x="200" y="93" text-anchor="middle" class="fill-[var(--ink-on-sun)] font-mono text-[9px] font-bold">{{ labels.sub2 }}</text>
+      <g
+        :role="interactive ? 'button' : undefined"
+        :tabindex="interactive ? 0 : undefined"
+        :aria-label="labels.step2"
+        :class="interactive ? 'cursor-pointer' : ''"
+        @click.stop="selectStep(1)"
+        @keydown.enter.stop="selectStep(1)"
+        @keydown.space.prevent.stop="selectStep(1)"
+      >
+        <rect
+          x="146"
+          y="40"
+          width="108"
+          height="76"
+          rx="10"
+          :fill="activeStep === 1 ? 'var(--accent-select)' : 'var(--surface-panel)'"
+          :stroke="activeStep === 1 ? 'var(--accent-select)' : 'var(--border-strong)'"
+          stroke-width="1.5"
+        />
+        <text
+          x="200"
+          y="73"
+          text-anchor="middle"
+          :class="activeStep === 1 ? 'fill-[var(--ink-on-select)] font-mono text-[11px] font-bold' : 'fill-[var(--ink-primary)] font-mono text-[11px] font-bold'"
+        >
+          {{ labels.step2 }}
+        </text>
+        <text
+          x="200"
+          y="93"
+          text-anchor="middle"
+          :class="activeStep === 1 ? 'fill-[var(--ink-on-select)] font-mono text-[9px] font-medium' : 'fill-[var(--ink-muted)] font-mono text-[9px] font-medium'"
+        >
+          {{ labels.sub2 }}
+        </text>
+      </g>
 
       <!-- Node 3 -->
-      <rect x="282" y="52" width="104" height="52" rx="8" fill="var(--brand-mint)" stroke="var(--comic-border)" stroke-width="1.5" />
-      <text x="334" y="82" text-anchor="middle" class="fill-[var(--ink-on-mint)] font-mono text-[10px] font-black">{{ labels.step3 }}</text>
+      <g
+        :role="interactive ? 'button' : undefined"
+        :tabindex="interactive ? 0 : undefined"
+        :aria-label="labels.step3"
+        :class="interactive ? 'cursor-pointer' : ''"
+        @click.stop="selectStep(2)"
+        @keydown.enter.stop="selectStep(2)"
+        @keydown.space.prevent.stop="selectStep(2)"
+      >
+        <rect
+          x="282"
+          y="52"
+          width="104"
+          height="52"
+          rx="10"
+          :fill="activeStep === 2 ? 'var(--accent-verify)' : 'var(--surface-panel)'"
+          :stroke="activeStep === 2 ? 'var(--accent-verify)' : 'var(--border-strong)'"
+          stroke-width="1.5"
+        />
+        <text
+          x="334"
+          y="82"
+          text-anchor="middle"
+          :class="activeStep === 2 ? 'fill-[var(--ink-on-verify)] font-mono text-[10px] font-bold' : 'fill-[var(--ink-primary)] font-mono text-[10px] font-semibold'"
+        >
+          {{ labels.step3 }}
+        </text>
+      </g>
     </svg>
   </div>
 </template>

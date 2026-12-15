@@ -44,6 +44,7 @@ const teardownMotionEngine = () => {
   gsap.ticker.remove(lenisTicker)
   if (typeof window !== 'undefined') {
     window.removeEventListener('scroll', updateNativeMetrics)
+    window.removeEventListener('scroll', ScrollTrigger.update)
   }
   scrollVelocity.value = 0
 }
@@ -105,6 +106,8 @@ const setupMotionEngine = () => {
 
   gsap.ticker.add(lenisTicker)
   gsap.ticker.lagSmoothing(0)
+  // Keep ScrollTrigger synced on programmatic window.scrollTo jumps too.
+  window.addEventListener('scroll', ScrollTrigger.update, { passive: true })
 
   if (lockCount > 0) {
     lenis.stop()
@@ -195,6 +198,18 @@ export function useScrollMotion() {
     }
   }
 
+  const scrollToY = (targetY) => {
+    if (typeof window === 'undefined') return
+    if (lenis && !prefersReducedMotion.value) {
+      lenis.scrollTo(targetY, { duration: 0.75 })
+    } else {
+      window.scrollTo({
+        top: targetY,
+        behavior: prefersReducedMotion.value ? 'auto' : 'smooth'
+      })
+    }
+  }
+
   // Reference-counted scroll lock prevents overlapping modals from unlocking prematurely.
   const lockScroll = () => {
     lockCount += 1
@@ -252,6 +267,7 @@ export function useScrollMotion() {
     initScrollMotion,
     scrollToSection,
     scrollToTop,
+    scrollToY,
     lockScroll,
     unlockScroll,
     refreshScrollTriggers,

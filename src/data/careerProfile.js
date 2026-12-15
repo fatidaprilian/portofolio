@@ -1,15 +1,6 @@
 const careerProfileSource = {
   id: {
-    heroLabel: 'Perjalanan Karir',
-    heroTitle: 'Perjalanan profesional yang dibangun lewat produk nyata.',
-    heroSummary:
-      'Mahasiswa Teknologi Informasi semester akhir (IPK 3.98/4.00) di UBSI Depok yang membangun proyek lengkap end-to-end: frontend di Next.js dan React, backend di NestJS dan Laravel, data di PostgreSQL, dan dijalankan dengan Docker. Maintainer package open-source npm (@ryuenn3123/agentic-senior-core) yang digunakan di 20+ alat AI coding dengan pengguna nyata. Terbiasa membaca kode orang lain, mengintegrasikannya ke API, dan mengubah database kosong menjadi demo yang berfungsi.',
-    quickFactsLabel: 'Fakta Singkat',
-    quickFacts: [
-      'S1 Teknologi Informasi, UBSI Depok (Semester 7 | IPK 3.98/4.00)',
-      'Creator & Maintainer @ryuenn3123/agentic-senior-core (20+ AI Tools)',
-      'Freelance Web Developer (Remote, Tim 3 orang | 2025)'
-    ],
+    location: 'Depok / Jakarta, Indonesia (WIB / UTC+7)',
     contactActions: {
       emailLabel: 'Email',
       emailValue: 'faridaprilian214@gmail.com',
@@ -17,7 +8,7 @@ const careerProfileSource = {
       linkedinValue: 'linkedin.com/in/farid-aprilian',
       githubLabel: 'GitHub',
       githubValue: 'github.com/fatidaprilian',
-      meetingLabel: 'Jadwalkan Panggilan (Google Meet)',
+      meetingLabel: 'Jadwalkan Google Meet',
       meetingValue: 'calendar.app.google/yND5q1Mz91fp9CP8A',
       meetingUrl: 'https://calendar.app.google/yND5q1Mz91fp9CP8A',
       portfolioValue: 'faridekaaprilian.dev'
@@ -38,7 +29,7 @@ const careerProfileSource = {
         title: 'Backend AI Engineering Intern',
         role: 'FlyRank AI Internship (Remote, Global Cohort)',
         description:
-          'Mengembangkan arsitektur backend, integrasi LLM dan perkakas, serta evaluasi model skala produksi dalam program magang AI global terverifikasi.',
+          'Mengembangkan arsitektur backend, integrasi LLM dan tooling, serta evaluasi model skala produksi dalam program magang AI global terverifikasi.',
         technologies: ['Python', 'FastAPI', 'REST API', 'AI Tooling', 'Docker', 'PostgreSQL'],
         impact: 'Terverifikasi (FR-D1-FBE8F-0F92A)',
         url: 'https://internship.flyrank.ai/verify?id=FR-D1-FBE8F-0F92A&first_name=Farid'
@@ -86,42 +77,10 @@ const careerProfileSource = {
         degree: 'S1 Teknologi Informasi | IPK: 3.98 / 4.00 (Semester 7)',
         details: 'Mata Kuliah: Struktur Data, Sistem Basis Data, Rekayasa Perangkat Lunak, Kriptografi, Pengolahan Citra.'
       }
-    ],
-    skillsLabel: 'Keahlian Teknis',
-    skillGroups: [
-      {
-        category: 'Bahasa Pemrograman',
-        items: ['TypeScript', 'JavaScript', 'Python', 'PHP', 'SQL']
-      },
-      {
-        category: 'Framework & Library',
-        items: ['Next.js', 'React', 'NestJS', 'Laravel', 'FastAPI', 'Vitest', 'Tailwind CSS']
-      },
-      {
-        category: 'Basis Data & Infrastruktur',
-        items: ['PostgreSQL', 'MySQL', 'Prisma', 'Docker', 'Git', 'Linux']
-      },
-      {
-        category: 'Lainnya',
-        items: ['Desain & integrasi REST API', 'AI-assisted development']
-      },
-      {
-        category: 'Bahasa',
-        items: ['Indonesia (Penutur Asli)', 'Inggris (Membaca & Komunikasi Tertulis)']
-      }
     ]
   },
   en: {
-    heroLabel: 'Career Story',
-    heroTitle: 'A professional journey built through real product delivery.',
-    heroSummary:
-      'Final-year Information Technology student (GPA 3.98/4.00) at UBSI Depok who builds full projects end to end: frontend in Next.js and React, backend in NestJS and Laravel, data in PostgreSQL, shipped with Docker. Maintainer of an open-source npm package (@ryuenn3123/agentic-senior-core) now used inside 20+ different AI coding tools, with real users outside my own computer. Comfortable opening up someone else’s code, connecting it to an API, and turning a blank database into a working demo.',
-    quickFactsLabel: 'Quick Facts',
-    quickFacts: [
-      'B.S. Information Technology, UBSI Depok (7th Semester | GPA 3.98/4.00)',
-      'Creator & Maintainer @ryuenn3123/agentic-senior-core (20+ AI Tools)',
-      'Freelance Web Developer (Remote, Team of 3 | 2025)'
-    ],
+    location: 'Depok / Jakarta, Indonesia (WIB / UTC+7)',
     contactActions: {
       emailLabel: 'Email',
       emailValue: 'faridaprilian214@gmail.com',
@@ -129,7 +88,7 @@ const careerProfileSource = {
       linkedinValue: 'linkedin.com/in/farid-aprilian',
       githubLabel: 'GitHub',
       githubValue: 'github.com/fatidaprilian',
-      meetingLabel: 'Schedule a Call (Google Meet)',
+      meetingLabel: 'Schedule Google Meet',
       meetingValue: 'calendar.app.google/yND5q1Mz91fp9CP8A',
       meetingUrl: 'https://calendar.app.google/yND5q1Mz91fp9CP8A',
       portfolioValue: 'faridekaaprilian.dev'
@@ -192,34 +151,11 @@ const careerProfileSource = {
     educationLabel: 'Education',
     educationItems: [
       {
-        tier: 'Bachelor\'s',
+        tier: "Bachelor's",
         period: 'Sept. 2023 – Present',
         institution: 'Universitas Bina Sarana Informatika (UBSI) Depok, Indonesia',
         degree: 'Bachelor’s Degree in Information Technology | GPA: 3.98 / 4.00 (7th Semester)',
         details: 'Coursework: Data Structures, Database Systems, Software Engineering, Cryptography, Image Processing.'
-      }
-    ],
-    skillsLabel: 'Technical Skills',
-    skillGroups: [
-      {
-        category: 'Languages',
-        items: ['TypeScript', 'JavaScript', 'Python', 'PHP', 'SQL']
-      },
-      {
-        category: 'Frameworks & Libraries',
-        items: ['Next.js', 'React', 'NestJS', 'Laravel', 'FastAPI', 'Vitest', 'Tailwind CSS']
-      },
-      {
-        category: 'Databases & Infrastructure',
-        items: ['PostgreSQL', 'MySQL', 'Prisma', 'Docker', 'Git', 'Linux']
-      },
-      {
-        category: 'Other',
-        items: ['REST API design and integration', 'AI-assisted development']
-      },
-      {
-        category: 'Spoken Languages',
-        items: ['Indonesian (Native)', 'English (Reading & Written Communication)']
       }
     ]
   }

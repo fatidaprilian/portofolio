@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import { Mail, Github, Linkedin, Copy, Check, MapPin, Video, ArrowUpRight, Send } from 'lucide-vue-next'
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Send, Video } from 'lucide-vue-next'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 
@@ -60,11 +60,17 @@ const scheduleStatusClear = () => {
 
 const fallbackToMailto = () => {
   const email = props.profile?.contactActions?.emailValue || ''
-  const subject = encodeURIComponent(`Inquiry from ${formState.value.name.trim()}`)
-  const body = encodeURIComponent(
-    `Name: ${formState.value.name.trim()}\nEmail: ${formState.value.email.trim()}\n\nMessage:\n${formState.value.message.trim()}`
-  )
-  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
+  const senderName = formState.value.name.trim()
+  const senderEmail = formState.value.email.trim()
+  const senderMessage = formState.value.message.trim()
+
+  const rawSubject = (props.c.mailtoSubject || '{name}').replace('{name}', senderName)
+  const rawBody = (props.c.mailtoBodyTemplate || '{name}\n{email}\n\n{message}')
+    .replace('{name}', senderName)
+    .replace('{email}', senderEmail)
+    .replace('{message}', senderMessage)
+
+  window.location.href = `mailto:${email}?subject=${encodeURIComponent(rawSubject)}&body=${encodeURIComponent(rawBody)}`
   formStatus.value = 'mailto'
 }
 
@@ -91,7 +97,7 @@ const handleFormSubmit = async () => {
           name: formState.value.name.trim(),
           email: formState.value.email.trim(),
           message: formState.value.message.trim(),
-          subject: `Portfolio Contact from ${formState.value.name.trim()}`
+          subject: (props.c.mailtoSubject || '{name}').replace('{name}', formState.value.name.trim())
         })
       })
 
@@ -129,15 +135,14 @@ onMounted(() => {
       const blocks = sectionRef.value.querySelectorAll('[data-contact-reveal]')
       if (blocks.length) {
         gsap.from(blocks, {
-          y: 16,
-          opacity: 0,
-          duration: 0.5,
-          stagger: 0.1,
+          y: 14,
+          duration: 0.45,
+          stagger: 0.09,
           ease: 'power2.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: sectionRef.value,
-            start: 'top 80%',
+            start: 'top 84%',
             once: true
           }
         })
@@ -168,28 +173,28 @@ onUnmounted(() => {
           {{ c.contactBody }}
         </p>
 
-        <p class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[var(--ink-muted)]">
-          <MapPin class="w-4 h-4 text-[var(--brand-coral-text)] shrink-0" aria-hidden="true" />
-          <span>{{ c.contactLocation }}</span>
+        <p class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--ink-muted)]">
+          <MapPin class="w-4 h-4 text-[var(--accent-primary-text)] shrink-0" aria-hidden="true" />
+          <span>{{ profile.location }}</span>
         </p>
 
         <!-- Consolidated Contact Channels List -->
-        <ul class="max-w-md border-y border-[var(--comic-border)] divide-y divide-[var(--comic-border)]/20">
+        <ul class="max-w-md border-y border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
           <li class="py-3.5 flex items-center justify-between gap-2">
             <a
               :href="`mailto:${profile.contactActions.emailValue}`"
-              class="flex items-center gap-3 text-[var(--ink-primary)] hover:text-[var(--brand-coral-text)] font-bold text-sm transition-colors truncate min-h-[44px]"
+              class="flex items-center gap-3 text-[var(--ink-primary)] hover:text-[var(--accent-select)] font-semibold text-sm transition-colors truncate min-h-[44px]"
             >
-              <Mail class="w-4 h-4 text-[var(--brand-coral-text)] shrink-0" aria-hidden="true" />
+              <Mail class="w-4 h-4 text-[var(--accent-primary-text)] shrink-0" aria-hidden="true" />
               <span class="truncate">{{ profile.contactActions.emailValue }}</span>
             </a>
             <button
               type="button"
-              class="min-h-[44px] px-3 py-1.5 rounded-lg text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--comic-border)] transition-colors text-xs font-mono font-bold flex items-center gap-1.5 shrink-0"
+              class="min-h-[44px] px-3.5 py-1.5 rounded-full text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] transition-colors text-xs font-mono font-semibold flex items-center gap-1.5 shrink-0"
               @click="copyEmailToClipboard"
               :aria-label="c.contactCopyEmailAction"
             >
-              <Check v-if="emailCopied" class="w-3.5 h-3.5 text-[var(--brand-mint-text)]" aria-hidden="true" />
+              <Check v-if="emailCopied" class="w-3.5 h-3.5 text-[var(--accent-verify-text)]" aria-hidden="true" />
               <Copy v-else class="w-3.5 h-3.5" aria-hidden="true" />
               <span>{{ emailCopied ? c.contactEmailCopied : c.contactCopyEmailAction }}</span>
             </button>
@@ -200,12 +205,12 @@ onUnmounted(() => {
               :href="profile.contactActions.meetingUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
+              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--accent-select)] transition-colors min-h-[44px]"
             >
               <div class="flex items-center gap-3">
-                <Video class="w-4 h-4 text-[var(--brand-mint-text)] shrink-0" aria-hidden="true" />
+                <Video class="w-4 h-4 text-[var(--accent-verify-text)] shrink-0" aria-hidden="true" />
                 <div class="flex flex-col">
-                  <span class="font-bold text-sm text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">{{ profile.contactActions.meetingLabel }}</span>
+                  <span class="font-semibold text-sm text-[var(--ink-primary)] group-hover:text-[var(--accent-select)] transition-colors">{{ profile.contactActions.meetingLabel }}</span>
                   <span class="text-xs text-[var(--ink-muted)]">{{ c.contactMeetingSub }}</span>
                 </div>
               </div>
@@ -218,11 +223,11 @@ onUnmounted(() => {
               :href="`https://${profile.contactActions.githubValue}`"
               target="_blank"
               rel="noopener noreferrer"
-              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
+              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--accent-select)] transition-colors min-h-[44px]"
             >
               <div class="flex items-center gap-3">
                 <Github class="w-4 h-4 text-[var(--ink-primary)] shrink-0" aria-hidden="true" />
-                <span class="font-bold text-sm text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">{{ c.contactGithubLabel }}</span>
+                <span class="font-semibold text-sm text-[var(--ink-primary)] group-hover:text-[var(--accent-select)] transition-colors">{{ c.contactGithubLabel }}</span>
               </div>
               <ArrowUpRight class="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
             </a>
@@ -233,11 +238,11 @@ onUnmounted(() => {
               :href="`https://${profile.contactActions.linkedinValue}`"
               target="_blank"
               rel="noopener noreferrer"
-              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--brand-coral-text)] transition-colors min-h-[44px]"
+              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--accent-select)] transition-colors min-h-[44px]"
             >
               <div class="flex items-center gap-3">
-                <Linkedin class="w-4 h-4 text-[var(--brand-sky)] shrink-0" aria-hidden="true" />
-                <span class="font-bold text-sm text-[var(--ink-primary)] group-hover:text-[var(--brand-coral-text)] transition-colors">{{ c.contactLinkedinLabel }}</span>
+                <Linkedin class="w-4 h-4 text-[var(--accent-select)] shrink-0" aria-hidden="true" />
+                <span class="font-semibold text-sm text-[var(--ink-primary)] group-hover:text-[var(--accent-select)] transition-colors">{{ c.contactLinkedinLabel }}</span>
               </div>
               <ArrowUpRight class="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
             </a>
@@ -248,18 +253,18 @@ onUnmounted(() => {
       <!-- Isolated Contact Form Surface -->
       <div data-contact-reveal class="lg:col-span-6 w-full">
         <form
-          class="comic-panel p-6 sm:p-8 bg-[var(--surface-panel)] border-[1.5px] border-[var(--comic-border)] shadow-comic flex flex-col gap-4"
+          class="studio-panel p-6 sm:p-8 flex flex-col gap-4"
           novalidate
           @submit.prevent="handleFormSubmit"
         >
-          <div class="border-b border-[var(--comic-border)]/20 pb-3">
-            <h3 class="font-black text-base text-[var(--ink-primary)]">
+          <div class="border-b border-[var(--border-hairline)] pb-3">
+            <h3 class="font-bold text-base text-[var(--ink-primary)]">
               {{ c.formTitle }}
             </h3>
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label for="form-name" class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">{{ c.formName }}</label>
+            <label for="form-name" class="font-semibold text-xs sm:text-sm text-[var(--ink-primary)]">{{ c.formName }}</label>
             <input
               id="form-name"
               v-model="formState.name"
@@ -267,16 +272,16 @@ onUnmounted(() => {
               autocomplete="name"
               :aria-invalid="Boolean(fieldErrors.name)"
               :aria-describedby="fieldErrors.name ? 'form-name-error' : undefined"
-              class="bg-[var(--canvas-bg)] border-[1.5px] border-[var(--comic-border)] focus-visible:border-[var(--brand-coral)] focus-visible:ring-2 focus-visible:ring-[var(--brand-coral)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium transition-colors"
+              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium transition-colors"
               required
             />
-            <span v-if="fieldErrors.name" id="form-name-error" class="text-xs font-semibold text-[var(--brand-coral-text)]">
+            <span v-if="fieldErrors.name" id="form-name-error" class="text-xs font-semibold text-[var(--accent-primary-text)]">
               {{ fieldErrors.name }}
             </span>
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label for="form-email" class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">{{ c.formEmail }}</label>
+            <label for="form-email" class="font-semibold text-xs sm:text-sm text-[var(--ink-primary)]">{{ c.formEmail }}</label>
             <input
               id="form-email"
               v-model="formState.email"
@@ -284,33 +289,33 @@ onUnmounted(() => {
               autocomplete="email"
               :aria-invalid="Boolean(fieldErrors.email)"
               :aria-describedby="fieldErrors.email ? 'form-email-error' : undefined"
-              class="bg-[var(--canvas-bg)] border-[1.5px] border-[var(--comic-border)] focus-visible:border-[var(--brand-coral)] focus-visible:ring-2 focus-visible:ring-[var(--brand-coral)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium transition-colors"
+              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium transition-colors"
               required
             />
-            <span v-if="fieldErrors.email" id="form-email-error" class="text-xs font-semibold text-[var(--brand-coral-text)]">
+            <span v-if="fieldErrors.email" id="form-email-error" class="text-xs font-semibold text-[var(--accent-primary-text)]">
               {{ fieldErrors.email }}
             </span>
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label for="form-message" class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">{{ c.formMessage }}</label>
+            <label for="form-message" class="font-semibold text-xs sm:text-sm text-[var(--ink-primary)]">{{ c.formMessage }}</label>
             <textarea
               id="form-message"
               v-model="formState.message"
               rows="4"
               :aria-invalid="Boolean(fieldErrors.message)"
               :aria-describedby="fieldErrors.message ? 'form-message-error' : undefined"
-              class="bg-[var(--canvas-bg)] border-[1.5px] border-[var(--comic-border)] focus-visible:border-[var(--brand-coral)] focus-visible:ring-2 focus-visible:ring-[var(--brand-coral)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium resize-none transition-colors"
+              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium resize-none transition-colors"
               required
             ></textarea>
-            <span v-if="fieldErrors.message" id="form-message-error" class="text-xs font-semibold text-[var(--brand-coral-text)]">
+            <span v-if="fieldErrors.message" id="form-message-error" class="text-xs font-semibold text-[var(--accent-primary-text)]">
               {{ fieldErrors.message }}
             </span>
           </div>
 
           <button
             type="submit"
-            class="btn-comic-primary w-full py-3.5 min-h-[44px] text-sm sm:text-base mt-2"
+            class="btn-studio-primary w-full py-3.5 min-h-[44px] text-sm sm:text-base mt-2"
             :disabled="formStatus === 'sending'"
             :aria-busy="formStatus === 'sending'"
           >
@@ -320,7 +325,7 @@ onUnmounted(() => {
 
           <div
             v-if="formStatus === 'success'"
-            class="p-3 rounded-xl border text-xs sm:text-sm font-bold text-center"
+            class="p-3 rounded-xl border text-xs sm:text-sm font-semibold text-center"
             style="background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border);"
             role="status"
           >
@@ -328,7 +333,7 @@ onUnmounted(() => {
           </div>
           <div
             v-if="formStatus === 'mailto'"
-            class="p-3 rounded-xl border text-xs sm:text-sm font-bold text-center"
+            class="p-3 rounded-xl border text-xs sm:text-sm font-semibold text-center"
             style="background: var(--status-warn-bg); color: var(--status-warn-text); border-color: var(--status-warn-border);"
             role="status"
           >
@@ -336,7 +341,7 @@ onUnmounted(() => {
           </div>
           <div
             v-if="formStatus === 'error'"
-            class="p-3 rounded-xl border text-xs sm:text-sm font-bold text-center"
+            class="p-3 rounded-xl border text-xs sm:text-sm font-semibold text-center"
             style="background: var(--status-error-bg); color: var(--status-error-text); border-color: var(--status-error-border);"
             role="alert"
           >

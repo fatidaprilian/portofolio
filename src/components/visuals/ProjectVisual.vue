@@ -8,7 +8,8 @@ const props = defineProps({
   project: { type: Object, required: true },
   lang: { type: String, default: 'id' },
   compact: { type: Boolean, default: false },
-  imgAttr: { type: Boolean, default: false }
+  imgAttr: { type: Boolean, default: false },
+  interactive: { type: Boolean, default: true }
 })
 
 const schematicComponent = computed(() => {
@@ -39,6 +40,7 @@ const schematicComponent = computed(() => {
     :is="schematicComponent"
     :lang="lang"
     :compact="compact"
+    :interactive="interactive"
   />
   <div
     v-else

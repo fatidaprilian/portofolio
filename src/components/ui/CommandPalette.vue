@@ -1,18 +1,18 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import {
-  Search,
   ArrowRight,
-  FolderGit2,
-  Mail,
-  Download,
-  Moon,
-  Sun,
-  Languages,
   Check,
-  X,
   Compass,
-  Video
+  Download,
+  FolderGit2,
+  Languages,
+  Mail,
+  Moon,
+  Search,
+  Sun,
+  Video,
+  X
 } from 'lucide-vue-next'
 
 const props = defineProps({
@@ -55,7 +55,7 @@ const filteredItems = computed(() => {
   const q = searchQuery.value.toLowerCase().trim()
   const items = []
   const contactEmail = props.profile?.contactActions?.emailValue || ''
-  const meetingUrl = props.profile?.contactActions?.meetingUrl || 'https://calendar.app.google/yND5q1Mz91fp9CP8A'
+  const meetingUrl = props.profile?.contactActions?.meetingUrl || ''
 
   sections.forEach((sec) => {
     const label = props.c[sec.labelKey] || sec.id
@@ -79,7 +79,7 @@ const filteredItems = computed(() => {
     const tagsMatch = proj.tags?.some((t) => t.toLowerCase().includes(q))
     if (!q || titleMatch || tagsMatch) {
       items.push({
-        id: `proj-${proj.title}`,
+        id: `proj-${proj.id}`,
         group: props.c.cmdGroupProjects,
         label: proj.title,
         sublabel: proj.role || proj.year,
@@ -120,17 +120,21 @@ const filteredItems = computed(() => {
         }
       }
     },
-    {
-      id: 'act-meeting',
-      group: props.c.cmdGroupActions,
-      label: props.c.cmdMeeting,
-      sublabel: props.c.cmdMeetingSub,
-      icon: Video,
-      action: () => {
-        window.open(meetingUrl, '_blank', 'noopener,noreferrer')
-        emit('close')
-      }
-    },
+    ...(meetingUrl
+      ? [
+          {
+            id: 'act-meeting',
+            group: props.c.cmdGroupActions,
+            label: props.c.cmdMeeting,
+            sublabel: props.c.cmdMeetingSub,
+            icon: Video,
+            action: () => {
+              window.open(meetingUrl, '_blank', 'noopener,noreferrer')
+              emit('close')
+            }
+          }
+        ]
+      : []),
     {
       id: 'act-download-cv',
       group: props.c.cmdGroupActions,
@@ -284,7 +288,7 @@ onUnmounted(() => {
   <Transition name="palette-fade">
     <div
       v-if="isOpen"
-      class="fixed inset-0 z-[300] flex items-start justify-center pt-[12vh] px-4 bg-black/60"
+      class="fixed inset-0 z-[300] flex items-start justify-center pt-[12vh] px-4 bg-black/55 backdrop-blur-sm"
       @click="emit('close')"
       role="dialog"
       aria-modal="true"
@@ -292,17 +296,17 @@ onUnmounted(() => {
     >
       <div
         ref="dialogRef"
-        class="w-full max-w-xl bg-[var(--surface-panel)] border-2 border-[var(--comic-border)] rounded-[10px] shadow-comic-lg overflow-hidden flex flex-col transition-transform duration-200"
+        class="w-full max-w-xl bg-[var(--surface-panel)] border border-[var(--border-strong)] rounded-2xl shadow-[var(--shadow-float)] overflow-hidden flex flex-col transition-transform duration-200"
         @click.stop
       >
-        <div class="relative flex items-center px-4 py-3 border-b-2 border-[var(--comic-border)] bg-[var(--canvas-bg)]">
-          <Search class="w-5 h-5 text-[var(--brand-coral-text)] shrink-0 mr-3" aria-hidden="true" />
+        <div class="relative flex items-center px-4 py-3 border-b border-[var(--border-hairline)] bg-[var(--canvas-bg)]">
+          <Search class="w-4 h-4 text-[var(--accent-select)] shrink-0 mr-3" aria-hidden="true" />
           <input
             ref="inputRef"
             id="cmd-palette-title"
             v-model="searchQuery"
             type="text"
-            class="w-full bg-transparent text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] text-base font-bold rounded-md px-1"
+            class="w-full bg-transparent text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] text-sm sm:text-base font-semibold rounded-md px-1"
             :placeholder="c.cmdPrompt"
             :aria-label="c.cmdPrompt"
             autocomplete="off"
@@ -310,7 +314,7 @@ onUnmounted(() => {
           />
           <button
             type="button"
-            class="min-w-[44px] min-h-[44px] rounded-lg text-[var(--ink-primary)] hover:bg-[var(--brand-coral)] hover:text-[var(--ink-on-coral)] border border-[var(--comic-border)] transition-colors ml-2 inline-flex items-center justify-center shrink-0"
+            class="min-w-[44px] min-h-[44px] rounded-full text-[var(--ink-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--ink-on-accent)] border border-[var(--border-hairline)] transition-colors ml-2 inline-flex items-center justify-center shrink-0"
             @click="emit('close')"
             :aria-label="c.cmdCloseAria"
           >
@@ -335,7 +339,7 @@ onUnmounted(() => {
             <template v-for="(item, index) in filteredItems" :key="item.id">
               <div
                 v-if="index === 0 || filteredItems[index - 1].group !== item.group"
-                class="px-3 pt-2.5 pb-1 font-mono text-[11px] font-bold text-[var(--ink-muted)]"
+                class="px-3 pt-2.5 pb-1 font-mono text-[11px] font-semibold text-[var(--ink-muted)]"
                 :class="{ 'pt-1': index === 0 }"
               >
                 {{ item.group }}
@@ -345,10 +349,10 @@ onUnmounted(() => {
                 type="button"
                 :data-index="index"
                 :class="[
-                  'group w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer border transition-colors duration-150',
+                  'group w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer border transition-colors duration-150',
                   selectedIndex === index
-                    ? 'bg-[var(--brand-coral)] text-[var(--ink-on-coral)] border-[var(--comic-border)] shadow-[2px_2px_0px_var(--shadow-ink)]'
-                    : 'text-[var(--ink-primary)] bg-[var(--surface-panel)] border-transparent hover:border-[var(--comic-border)] hover:bg-[var(--surface-subtle)]'
+                    ? 'bg-[var(--accent-select)] text-[var(--ink-on-select)] border-transparent'
+                    : 'text-[var(--ink-primary)] bg-[var(--surface-panel)] border-transparent hover:bg-[var(--surface-subtle)]'
                 ]"
                 role="option"
                 :aria-selected="selectedIndex === index"
@@ -361,15 +365,15 @@ onUnmounted(() => {
                     aria-hidden="true"
                     :class="[
                       'w-4 h-4 shrink-0 transition-colors',
-                      selectedIndex === index ? 'text-[var(--ink-on-coral)]' : 'text-[var(--brand-coral)]'
+                      selectedIndex === index ? 'text-[var(--ink-on-select)]' : 'text-[var(--accent-select)]'
                     ]"
                   />
                   <div class="flex flex-col min-w-0">
-                    <span class="text-sm font-black truncate leading-tight">{{ item.label }}</span>
+                    <span class="text-sm font-bold truncate leading-tight">{{ item.label }}</span>
                     <span
                       :class="[
                         'text-xs truncate leading-tight font-mono',
-                        selectedIndex === index ? 'text-[var(--ink-on-coral)]/85' : 'text-[var(--ink-muted)]'
+                        selectedIndex === index ? 'text-[var(--ink-on-select)]/85' : 'text-[var(--ink-muted)]'
                       ]"
                     >
                       {{ item.sublabel }}
@@ -381,17 +385,17 @@ onUnmounted(() => {
                   <span
                     v-if="item.badge"
                     :class="[
-                      'font-mono text-[10px] font-black px-2 py-0.5 rounded border',
+                      'font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full border tabular-nums',
                       selectedIndex === index
-                        ? 'border-[var(--ink-on-coral)] bg-black/15 text-[var(--ink-on-coral)]'
-                        : 'border-[var(--comic-border)] text-[var(--ink-on-sun)] bg-[var(--brand-sun)]'
+                        ? 'border-[var(--ink-on-select)]/30 bg-black/15 text-[var(--ink-on-select)]'
+                        : 'border-[var(--border-hairline)] text-[var(--ink-primary)] bg-[var(--surface-subtle)]'
                     ]"
                   >
                     {{ item.badge }}
                   </span>
                   <span
                     v-if="item.id === 'act-copy-email' && emailCopied"
-                    class="font-mono text-xs flex items-center gap-1 font-bold"
+                    class="font-mono text-xs flex items-center gap-1 font-semibold"
                   >
                     <Check class="w-3.5 h-3.5" aria-hidden="true" />
                     {{ c.cmdCopied }}
@@ -409,20 +413,20 @@ onUnmounted(() => {
           </template>
         </div>
 
-        <div class="px-4 py-2.5 border-t-2 border-[var(--comic-border)] bg-[var(--canvas-bg)] flex items-center justify-between text-xs font-mono font-bold text-[var(--ink-muted)]">
+        <div class="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--canvas-bg)] flex items-center justify-between text-xs font-mono font-medium text-[var(--ink-muted)]">
           <div class="flex items-center gap-3">
             <span class="flex items-center gap-1">
-              <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-panel)] border border-[var(--comic-border)] text-[10px]">↑</kbd>
-              <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-panel)] border border-[var(--comic-border)] text-[10px]">↓</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-panel)] border border-[var(--border-hairline)] text-[10px]">↑</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-panel)] border border-[var(--border-hairline)] text-[10px]">↓</kbd>
               {{ c.cmdKeyNavigate }}
             </span>
             <span class="flex items-center gap-1">
-              <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-panel)] border border-[var(--comic-border)] text-[10px]">↵</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-panel)] border border-[var(--border-hairline)] text-[10px]">↵</kbd>
               {{ c.cmdKeySelect }}
             </span>
           </div>
           <span class="flex items-center gap-1">
-            <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-panel)] border border-[var(--comic-border)] text-[10px]">ESC</kbd>
+            <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-panel)] border border-[var(--border-hairline)] text-[10px]">ESC</kbd>
             {{ c.cmdKeyClose }}
           </span>
         </div>

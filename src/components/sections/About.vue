@@ -1,19 +1,27 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Download } from 'lucide-vue-next'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-defineProps({
+const props = defineProps({
   c: { type: Object, required: true }
 })
 
 const sectionRef = ref(null)
+const proseRef = ref(null)
 let mm = null
 
-onMounted(() => {
+const p1Words = computed(() => (props.c.aboutBodyP1 || '').split(/\s+/).filter(Boolean))
+const p2Words = computed(() => (props.c.aboutBodyP2 || '').split(/\s+/).filter(Boolean))
+
+const setupMotion = () => {
+  if (mm) {
+    mm.revert()
+    mm = null
+  }
   if (!sectionRef.value) return
 
   mm = gsap.matchMedia()
@@ -21,23 +29,56 @@ onMounted(() => {
     const root = sectionRef.value
     if (!root) return
 
-    const blocks = root.querySelectorAll('[data-about-reveal]')
-    if (blocks.length) {
-      gsap.from(blocks, {
-        y: 18,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.1,
-        ease: 'power2.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: root,
-          start: 'top 78%',
-          once: true
+    const words = root.querySelectorAll('[data-about-word]')
+    if (words.length && proseRef.value) {
+      gsap.fromTo(
+        words,
+        { opacity: 0.35 },
+        {
+          opacity: 1,
+          stagger: 0.04,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: proseRef.value,
+            start: 'top 86%',
+            end: 'bottom 62%',
+            scrub: 0.4
+          }
         }
-      })
+      )
+    }
+
+    const lines = root.querySelectorAll('[data-about-line]')
+    if (lines.length) {
+      gsap.fromTo(
+        lines,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: root,
+            start: 'top 76%',
+            once: true
+          }
+        }
+      )
     }
   })
+}
+
+watch(
+  () => [props.c.aboutBodyP1, props.c.aboutBodyP2],
+  async () => {
+    await nextTick()
+    setupMotion()
+  }
+)
+
+onMounted(() => {
+  setupMotion()
 })
 
 onUnmounted(() => {
@@ -52,21 +93,38 @@ onUnmounted(() => {
   <section id="about" ref="sectionRef" class="section-container" aria-labelledby="about-heading">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-      <div data-about-reveal class="lg:col-span-7 flex flex-col gap-6">
+      <div class="lg:col-span-7 flex flex-col gap-7">
         <h2 id="about-heading" class="display-section">
           {{ c.aboutTitle }}
         </h2>
 
-        <div class="flex flex-col gap-5 text-[var(--ink-muted)] text-base sm:text-lg leading-relaxed">
-          <p>{{ c.aboutBodyP1 }}</p>
-          <p>{{ c.aboutBodyP2 }}</p>
+        <div
+          ref="proseRef"
+          class="flex flex-col gap-5 text-[var(--ink-primary)] text-lg sm:text-xl font-medium leading-relaxed max-w-[58ch]"
+        >
+          <p>
+            <span
+              v-for="(word, idx) in p1Words"
+              :key="`p1-${idx}-${word}`"
+              data-about-word
+              class="inline-block mr-[0.26em] will-change-[opacity]"
+            >{{ word }}</span>
+          </p>
+          <p class="text-[var(--ink-muted)] font-normal text-base sm:text-lg">
+            <span
+              v-for="(word, idx) in p2Words"
+              :key="`p2-${idx}-${word}`"
+              data-about-word
+              class="inline-block mr-[0.26em] will-change-[opacity]"
+            >{{ word }}</span>
+          </p>
         </div>
 
-        <div class="pt-2">
+        <div class="pt-1">
           <a
             href="/CV_FaridEkaAprilian_ITDeveloper.pdf"
             download="CV_FaridEkaAprilian_ITDeveloper.pdf"
-            class="btn-comic-primary inline-flex min-h-[44px]"
+            class="btn-studio-primary inline-flex min-h-[44px]"
           >
             <span>{{ c.ctaDownloadCv }}</span>
             <Download class="w-4 h-4" aria-hidden="true" />
@@ -74,26 +132,29 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <div class="lg:col-span-5 flex flex-col gap-8 w-full mt-2 lg:mt-0">
-        <div data-about-reveal class="flex flex-col gap-3">
-          <h3 class="font-mono text-xs font-bold text-[var(--ink-muted)]">
-            {{ c.highlightsTitle }}
-          </h3>
-          <dl class="border-y border-[var(--comic-border)] divide-y divide-[var(--comic-border)]/20">
-            <div
-              v-for="item in c.highlights"
-              :key="item.label"
-              class="py-3.5 px-2 -mx-2 rounded-lg hover:bg-[var(--surface-subtle)]/70 transition-colors flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4"
-            >
-              <dt class="font-mono text-xs font-bold text-[var(--ink-muted)] shrink-0">
-                {{ item.label }}
-              </dt>
-              <dd class="text-xs sm:text-sm font-semibold text-[var(--ink-primary)] sm:text-right">
-                {{ item.value }}
-              </dd>
-            </div>
-          </dl>
-        </div>
+      <div class="lg:col-span-5 flex flex-col gap-4 w-full mt-2 lg:mt-4">
+        <h3 class="font-mono text-xs font-semibold text-[var(--ink-muted)]">
+          {{ c.highlightsTitle }}
+        </h3>
+        <dl class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+          <div
+            v-for="item in c.highlights"
+            :key="item.label"
+            class="relative py-4 px-2 -mx-2 rounded-lg hover:bg-[var(--surface-subtle)]/60 transition-colors flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4"
+          >
+            <dt class="font-mono text-xs font-medium text-[var(--ink-muted)] shrink-0">
+              {{ item.label }}
+            </dt>
+            <dd class="text-xs sm:text-sm font-semibold text-[var(--ink-primary)] sm:text-right">
+              {{ item.value }}
+            </dd>
+            <span
+              data-about-line
+              aria-hidden="true"
+              class="absolute bottom-0 left-2 right-2 h-px bg-[var(--border-strong)]/40 origin-left pointer-events-none"
+            />
+          </div>
+        </dl>
       </div>
 
     </div>

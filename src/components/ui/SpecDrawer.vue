@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { X, ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, X } from 'lucide-vue-next'
 import ProjectVisual from '../visuals/ProjectVisual.vue'
 
 const props = defineProps({
@@ -67,7 +67,7 @@ const handleKeyDown = (e) => {
 }
 
 watch(
-  () => props.activeProject?.title,
+  () => props.activeProject?.id,
   async () => {
     readProgress.value = 0
     await nextTick()
@@ -92,7 +92,7 @@ onUnmounted(() => {
 
 <template>
   <div
-    class="fixed inset-0 z-[200] flex justify-end bg-black/60"
+    class="fixed inset-0 z-[200] flex justify-end bg-black/55 backdrop-blur-sm"
     @click="emit('close')"
     role="dialog"
     aria-modal="true"
@@ -100,12 +100,12 @@ onUnmounted(() => {
   >
     <div
       ref="panelRef"
-      class="spec-drawer-panel w-full max-w-[640px] h-full bg-[var(--surface-panel)] border-l-2 border-[var(--comic-border)] flex flex-col shadow-comic-lg overflow-hidden"
+      class="spec-drawer-panel w-full max-w-[660px] h-full bg-[var(--surface-panel)] border-l border-[var(--border-hairline)] flex flex-col shadow-[var(--shadow-float)] overflow-hidden"
       @click.stop
     >
-      <div class="relative flex justify-between items-start gap-4 p-6 md:p-8 border-b-2 border-[var(--comic-border)] bg-[var(--canvas-bg)] shrink-0">
+      <div class="relative flex justify-between items-start gap-4 p-6 md:p-8 border-b border-[var(--border-hairline)] bg-[var(--canvas-bg)] shrink-0">
         <div class="min-w-0">
-          <h2 id="drawer-title" class="text-2xl sm:text-3xl font-black tracking-tight text-[var(--ink-primary)]">
+          <h2 id="drawer-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ink-primary)]">
             {{ activeProject.title }}
           </h2>
         </div>
@@ -114,7 +114,7 @@ onUnmounted(() => {
           <button
             v-if="canNavigate"
             type="button"
-            class="min-w-[44px] min-h-[44px] rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors flex items-center justify-center"
+            class="min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors flex items-center justify-center"
             :aria-label="c.drawerPrev"
             @click="emit('navigate', -1)"
           >
@@ -123,7 +123,7 @@ onUnmounted(() => {
           <button
             v-if="canNavigate"
             type="button"
-            class="min-w-[44px] min-h-[44px] rounded-lg border border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors flex items-center justify-center"
+            class="min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors flex items-center justify-center"
             :aria-label="c.drawerNext"
             @click="emit('navigate', 1)"
           >
@@ -132,7 +132,7 @@ onUnmounted(() => {
           <button
             ref="closeBtnRef"
             type="button"
-            class="min-w-[44px] min-h-[44px] rounded-lg border-2 border-[var(--comic-border)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--brand-coral)] hover:text-[var(--ink-on-coral)] transition-colors flex items-center justify-center shadow-[1.5px_1.5px_0px_var(--shadow-ink)] shrink-0"
+            class="min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-strong)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--accent-primary)] hover:text-[var(--ink-on-accent)] hover:border-transparent transition-colors flex items-center justify-center shrink-0"
             @click="emit('close')"
             :aria-label="c.drawerCloseAria"
           >
@@ -143,7 +143,7 @@ onUnmounted(() => {
         <!-- Internal Reading Progress Hairline -->
         <div
           aria-hidden="true"
-          class="absolute left-0 right-0 bottom-0 h-[2.5px] bg-[var(--brand-coral)] origin-left will-change-transform"
+          class="absolute left-0 right-0 bottom-0 h-[2px] bg-[var(--accent-primary)] origin-left will-change-transform"
           :style="{ transform: `scaleX(${readProgress})` }"
         />
       </div>
@@ -154,88 +154,132 @@ onUnmounted(() => {
         class="flex-1 overflow-y-auto p-6 md:p-8 flex flex-col gap-6"
         @scroll="onBodyScroll"
       >
-        <div class="w-full aspect-video rounded-[8px] overflow-hidden border-[1.5px] border-[var(--comic-border)] bg-[var(--surface-subtle)] flex items-center justify-center relative">
-          <ProjectVisual :project="activeProject" :lang="lang" />
-        </div>
+        <Transition name="project-swap" mode="out-in">
+          <div :key="activeProject.id" class="flex flex-col gap-6">
+            <div class="w-full aspect-video rounded-[12px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-subtle)] flex items-center justify-center relative">
+              <ProjectVisual :project="activeProject" :lang="lang" />
+            </div>
 
-        <dl class="grid grid-cols-3 gap-4 border-b border-[var(--comic-border)]/25 pb-5">
-          <div class="flex flex-col gap-0.5">
-            <dt class="font-mono text-xs font-bold text-[var(--ink-muted)]">{{ c.drawerYear }}</dt>
-            <dd class="text-sm font-black tabular-nums text-[var(--ink-primary)]">{{ activeProject.year }}</dd>
+            <dl class="grid grid-cols-3 gap-4 border-b border-[var(--border-hairline)] pb-5">
+              <div class="flex flex-col gap-0.5">
+                <dt class="font-mono text-xs font-medium text-[var(--ink-muted)]">{{ c.drawerYear }}</dt>
+                <dd class="text-sm font-bold tabular-nums text-[var(--ink-primary)]">{{ activeProject.year }}</dd>
+              </div>
+              <div class="flex flex-col gap-0.5 col-span-2">
+                <dt class="font-mono text-xs font-medium text-[var(--ink-muted)]">{{ c.drawerRole }}</dt>
+                <dd class="text-sm font-bold text-[var(--accent-verify-text)]">{{ activeProject.role }}</dd>
+              </div>
+            </dl>
+
+            <div v-if="activeProject.tags?.length" class="flex flex-wrap gap-1.5">
+              <span
+                v-for="tag in activeProject.tags"
+                :key="tag"
+                class="studio-tag text-xs"
+              >
+                {{ tag }}
+              </span>
+            </div>
+
+            <!-- Key Highlights (Key Points) -->
+            <div v-if="activeProject.keyPoints?.length" class="flex flex-col gap-2.5">
+              <h3 class="font-mono text-xs font-semibold text-[var(--ink-muted)]">
+                {{ c.drawerKeyPointsTitle }}
+              </h3>
+              <ul class="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/55 p-4">
+                <li
+                  v-for="point in activeProject.keyPoints"
+                  :key="point"
+                  class="flex items-start gap-2.5 text-sm text-[var(--ink-primary)] leading-relaxed"
+                >
+                  <CheckCircle2 class="w-4 h-4 text-[var(--accent-verify-text)] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{{ point }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Case Study Steps -->
+            <div v-if="activeProject.caseStudy" class="flex flex-col gap-3">
+              <h3 class="font-mono text-xs font-semibold text-[var(--ink-muted)]">
+                {{ c.drawerCaseStudyTitle }}
+              </h3>
+              <ol class="border-y border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+                <li v-if="activeProject.caseStudy.constraint" class="py-4 flex flex-col gap-1.5">
+                  <span class="font-mono text-xs font-semibold text-[var(--accent-primary-text)]">
+                    {{ c.drawerConstraint }}
+                  </span>
+                  <p class="text-[var(--ink-muted)] text-sm sm:text-base leading-relaxed">
+                    {{ activeProject.caseStudy.constraint }}
+                  </p>
+                </li>
+
+                <li v-if="activeProject.caseStudy.decision" class="py-4 flex flex-col gap-1.5">
+                  <span class="font-mono text-xs font-semibold text-[var(--accent-select)]">
+                    {{ c.drawerDecision }}
+                  </span>
+                  <p class="text-[var(--ink-muted)] text-sm sm:text-base leading-relaxed">
+                    {{ activeProject.caseStudy.decision }}
+                  </p>
+                </li>
+
+                <li v-if="activeProject.caseStudy.outcome" class="py-4 flex flex-col gap-1.5">
+                  <span class="font-mono text-xs font-semibold text-[var(--accent-verify-text)]">
+                    {{ c.drawerOutcome }}
+                  </span>
+                  <p class="text-[var(--ink-muted)] text-sm sm:text-base leading-relaxed">
+                    {{ activeProject.caseStudy.outcome }}
+                  </p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="mt-2 flex flex-col sm:flex-row gap-3 pt-2">
+              <a
+                v-if="activeProject.liveUrl"
+                :href="activeProject.liveUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-studio-primary flex-1 py-3 min-h-[44px] text-center"
+              >
+                <span>{{ c.drawerLiveSite }}</span>
+                <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a
+                v-if="activeProject.link && activeProject.link !== activeProject.liveUrl"
+                :href="activeProject.link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-studio-secondary flex-1 py-3 min-h-[44px] text-center"
+              >
+                <span>{{ c.drawerViewSource }}</span>
+                <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
-          <div class="flex flex-col gap-0.5 col-span-2">
-            <dt class="font-mono text-xs font-bold text-[var(--ink-muted)]">{{ c.drawerRole }}</dt>
-            <dd class="text-sm font-black text-[var(--brand-coral-text)]">{{ activeProject.role }}</dd>
-          </div>
-        </dl>
-
-        <div v-if="activeProject.tags?.length" class="flex flex-wrap gap-1.5">
-          <span
-            v-for="tag in activeProject.tags"
-            :key="tag"
-            class="comic-tag text-xs"
-          >
-            {{ tag }}
-          </span>
-        </div>
-
-        <div v-if="activeProject.caseStudy" class="flex flex-col gap-3">
-          <h3 class="font-mono text-xs font-bold text-[var(--ink-muted)]">
-            {{ c.drawerCaseStudyTitle }}
-          </h3>
-          <ol class="border-y border-[var(--comic-border)] divide-y divide-[var(--comic-border)]/20">
-            <li v-if="activeProject.caseStudy.constraint" class="py-4 flex flex-col gap-1.5">
-              <span class="font-mono text-xs font-bold text-[var(--brand-coral-text)]">
-                {{ c.drawerConstraint }}
-              </span>
-              <p class="text-[var(--ink-muted)] text-sm sm:text-base leading-relaxed">
-                {{ activeProject.caseStudy.constraint }}
-              </p>
-            </li>
-
-            <li v-if="activeProject.caseStudy.decision" class="py-4 flex flex-col gap-1.5">
-              <span class="font-mono text-xs font-bold text-[var(--brand-coral-text)]">
-                {{ c.drawerDecision }}
-              </span>
-              <p class="text-[var(--ink-muted)] text-sm sm:text-base leading-relaxed">
-                {{ activeProject.caseStudy.decision }}
-              </p>
-            </li>
-
-            <li v-if="activeProject.caseStudy.outcome" class="py-4 flex flex-col gap-1.5">
-              <span class="font-mono text-xs font-bold text-[var(--brand-mint-text)]">
-                {{ c.drawerOutcome }}
-              </span>
-              <p class="text-[var(--ink-muted)] text-sm sm:text-base leading-relaxed">
-                {{ activeProject.caseStudy.outcome }}
-              </p>
-            </li>
-          </ol>
-        </div>
-
-        <div class="mt-2 flex flex-col sm:flex-row gap-3 pt-2">
-          <a
-            v-if="activeProject.liveUrl"
-            :href="activeProject.liveUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-comic-primary flex-1 py-3 min-h-[44px] text-center"
-          >
-            <span>{{ c.drawerLiveSite }}</span>
-            <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
-          </a>
-          <a
-            v-if="activeProject.link && activeProject.link !== activeProject.liveUrl"
-            :href="activeProject.link"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-comic-secondary flex-1 py-3 min-h-[44px] text-center"
-          >
-            <span>{{ c.drawerViewSource }}</span>
-            <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
-          </a>
-        </div>
+        </Transition>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.project-swap-enter-active,
+.project-swap-leave-active {
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-swap-enter-from {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+.project-swap-leave-to {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-swap-enter-from,
+  .project-swap-leave-to {
+    transform: none;
+  }
+}
+</style>
