@@ -179,18 +179,18 @@ onUnmounted(() => {
         </p>
 
         <!-- Consolidated Contact Channels List -->
-        <ul class="max-w-md border-y border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
-          <li class="py-3.5 flex items-center justify-between gap-2">
+        <ul class="w-full lg:max-w-md border-y border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+          <li class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
             <a
               :href="`mailto:${profile.contactActions.emailValue}`"
-              class="flex items-center gap-3 text-[var(--ink-primary)] hover:text-[var(--accent-select)] font-semibold text-sm transition-colors truncate min-h-[44px]"
+              class="flex items-center gap-3 text-[var(--ink-primary)] hover:text-[var(--accent-select)] font-semibold text-sm transition-colors min-w-0 min-h-[44px]"
             >
               <Mail class="w-4 h-4 text-[var(--accent-primary-text)] shrink-0" aria-hidden="true" />
-              <span class="truncate">{{ profile.contactActions.emailValue }}</span>
+              <span class="break-all sm:truncate">{{ profile.contactActions.emailValue }}</span>
             </a>
             <button
               type="button"
-              class="min-h-[44px] px-3.5 py-1.5 rounded-full text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] transition-colors text-xs font-mono font-semibold flex items-center gap-1.5 shrink-0"
+              class="self-start sm:self-center min-h-[44px] px-3.5 py-1.5 rounded-full text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] transition-colors text-xs font-mono font-semibold flex items-center gap-1.5 shrink-0"
               @click="copyEmailToClipboard"
               :aria-label="c.contactCopyEmailAction"
             >
@@ -253,7 +253,7 @@ onUnmounted(() => {
       <!-- Isolated Contact Form Surface -->
       <div data-contact-reveal class="lg:col-span-6 w-full">
         <form
-          class="studio-panel p-6 sm:p-8 flex flex-col gap-4"
+          class="studio-panel p-4 sm:p-6 md:p-8 flex flex-col gap-4"
           novalidate
           @submit.prevent="handleFormSubmit"
         >
@@ -270,9 +270,10 @@ onUnmounted(() => {
               v-model="formState.name"
               type="text"
               autocomplete="name"
+              enterkeyhint="next"
               :aria-invalid="Boolean(fieldErrors.name)"
               :aria-describedby="fieldErrors.name ? 'form-name-error' : undefined"
-              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium transition-colors"
+              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 min-h-[44px] text-base md:text-sm text-[var(--ink-primary)] w-full font-medium transition-colors"
               required
             />
             <span v-if="fieldErrors.name" id="form-name-error" class="text-xs font-semibold text-[var(--accent-primary-text)]">
@@ -286,10 +287,12 @@ onUnmounted(() => {
               id="form-email"
               v-model="formState.email"
               type="email"
+              inputmode="email"
               autocomplete="email"
+              enterkeyhint="next"
               :aria-invalid="Boolean(fieldErrors.email)"
               :aria-describedby="fieldErrors.email ? 'form-email-error' : undefined"
-              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium transition-colors"
+              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 min-h-[44px] text-base md:text-sm text-[var(--ink-primary)] w-full font-medium transition-colors"
               required
             />
             <span v-if="fieldErrors.email" id="form-email-error" class="text-xs font-semibold text-[var(--accent-primary-text)]">
@@ -305,7 +308,7 @@ onUnmounted(() => {
               rows="4"
               :aria-invalid="Boolean(fieldErrors.message)"
               :aria-describedby="fieldErrors.message ? 'form-message-error' : undefined"
-              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 text-[var(--ink-primary)] w-full font-medium resize-none transition-colors"
+              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 text-base md:text-sm text-[var(--ink-primary)] w-full font-medium resize-none transition-colors"
               required
             ></textarea>
             <span v-if="fieldErrors.message" id="form-message-error" class="text-xs font-semibold text-[var(--accent-primary-text)]">

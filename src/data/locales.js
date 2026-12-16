@@ -40,7 +40,7 @@ export const copy = {
     themeActiveAnnouncement: 'Tema {theme} aktif',
     themeCycleAria: 'Ubah tema tampilan (saat ini: {theme})',
 
-    availabilityStatus: 'Terbuka untuk proyek baru & peluang full-time',
+    availabilityStatus: 'Sedang magang · Terbuka pasca-magang & proyek baru',
     viewModeList: 'Indeks',
     viewModeGrid: 'Galeri',
     cmdPrompt: 'Cari proyek, skill, atau bagian halaman...',
@@ -134,7 +134,7 @@ export const copy = {
     contactTitle: 'Hubungi Saya',
     contactMeetingSub: 'Diskusi teknis 30 menit',
     contactBody:
-      'Terbuka untuk proyek baru, kolaborasi teknis, atau peluang full-time.',
+      'Sedang menjalani magang; terbuka untuk kolaborasi proyek dan peluang full-time setelah magang.',
     contactGithubLabel: 'Profil GitHub (@fatidaprilian)',
     contactLinkedinLabel: 'Profil LinkedIn (farid-aprilian)',
     contactCopyEmailAction: 'Salin Email',
@@ -215,7 +215,7 @@ export const copy = {
     themeActiveAnnouncement: '{theme} theme active',
     themeCycleAria: 'Switch display theme (current: {theme})',
 
-    availabilityStatus: 'Open to new projects & full-time roles',
+    availabilityStatus: 'Currently interning · Open post-internship & to new projects',
     viewModeList: 'Index',
     viewModeGrid: 'Gallery',
     cmdPrompt: 'Search projects, skills, or sections...',
@@ -309,7 +309,7 @@ export const copy = {
     contactTitle: 'Get in Touch',
     contactMeetingSub: '30 min technical consultation',
     contactBody:
-      'Open to new projects, technical collaborations, or full-time roles.',
+      'Currently completing an internship; open to project collaborations and full-time roles post-internship.',
     contactGithubLabel: 'GitHub Profile (@fatidaprilian)',
     contactLinkedinLabel: 'LinkedIn Profile (farid-aprilian)',
     contactCopyEmailAction: 'Copy Email',

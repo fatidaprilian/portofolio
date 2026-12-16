@@ -49,14 +49,14 @@ const selectStep = (idx) => {
 <template>
   <div
     ref="hostRef"
-    class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-4 sm:p-5 select-none"
+    class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-3 sm:p-5 gap-2.5 select-none"
   >
     <!-- Header Strip Outside SVG -->
     <div class="flex items-center justify-between gap-2">
       <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)]">
         {{ labels.badge }}
       </span>
-      <span v-if="!compact" class="font-mono text-[10px] font-semibold text-[var(--accent-select)] truncate">
+      <span v-if="!compact" class="hidden sm:inline font-mono text-[10px] font-semibold text-[var(--accent-select)] truncate">
         {{ labels.notes[activeStep] }}
       </span>
     </div>
@@ -177,6 +177,13 @@ const selectStep = (idx) => {
         </text>
       </g>
     </svg>
+
+    <p
+      v-if="!compact"
+      class="sm:hidden font-mono text-[11px] leading-snug text-[var(--ink-primary)] bg-[var(--surface-panel)]/85 border border-[var(--border-hairline)] rounded-lg px-2.5 py-1.5"
+    >
+      {{ labels.notes[activeStep] }}
+    </p>
   </div>
 </template>
 

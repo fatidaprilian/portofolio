@@ -92,7 +92,7 @@ onUnmounted(() => {
 
 <template>
   <div
-    class="fixed inset-0 z-[200] flex justify-end bg-black/55 backdrop-blur-sm"
+    class="fixed inset-0 z-[200] flex items-end sm:items-stretch justify-end bg-black/55 backdrop-blur-sm"
     @click="emit('close')"
     role="dialog"
     aria-modal="true"
@@ -100,12 +100,16 @@ onUnmounted(() => {
   >
     <div
       ref="panelRef"
-      class="spec-drawer-panel w-full max-w-[660px] h-full bg-[var(--surface-panel)] border-l border-[var(--border-hairline)] flex flex-col shadow-[var(--shadow-float)] overflow-hidden"
+      class="spec-drawer-panel w-full sm:max-w-[660px] h-[92dvh] sm:h-dvh rounded-t-2xl sm:rounded-none bg-[var(--surface-panel)] sm:border-l border-t sm:border-t-0 border-[var(--border-hairline)] flex flex-col shadow-[var(--shadow-float)] overflow-hidden"
       @click.stop
     >
-      <div class="relative flex justify-between items-start gap-4 p-6 md:p-8 border-b border-[var(--border-hairline)] bg-[var(--canvas-bg)] shrink-0">
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1 bg-[var(--canvas-bg)] shrink-0" aria-hidden="true">
+        <span class="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
+      </div>
+
+      <div class="relative flex justify-between items-start gap-4 px-4 py-3.5 sm:p-6 md:p-8 border-b border-[var(--border-hairline)] bg-[var(--canvas-bg)] shrink-0">
         <div class="min-w-0">
-          <h2 id="drawer-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ink-primary)]">
+          <h2 id="drawer-title" class="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-tight text-[var(--ink-primary)]">
             {{ activeProject.title }}
           </h2>
         </div>
@@ -114,7 +118,7 @@ onUnmounted(() => {
           <button
             v-if="canNavigate"
             type="button"
-            class="min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors flex items-center justify-center"
+            class="hidden sm:flex min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors items-center justify-center"
             :aria-label="c.drawerPrev"
             @click="emit('navigate', -1)"
           >
@@ -123,7 +127,7 @@ onUnmounted(() => {
           <button
             v-if="canNavigate"
             type="button"
-            class="min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors flex items-center justify-center"
+            class="hidden sm:flex min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors items-center justify-center"
             :aria-label="c.drawerNext"
             @click="emit('navigate', 1)"
           >
@@ -151,21 +155,29 @@ onUnmounted(() => {
       <div
         ref="scrollBodyRef"
         data-lenis-prevent
-        class="flex-1 overflow-y-auto p-6 md:p-8 flex flex-col gap-6"
+        :class="[
+          'flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 md:p-8 flex flex-col gap-5 sm:gap-6',
+          { 'pb-[calc(1.5rem+env(safe-area-inset-bottom))]': !canNavigate }
+        ]"
         @scroll="onBodyScroll"
       >
         <Transition name="project-swap" mode="out-in">
-          <div :key="activeProject.id" class="flex flex-col gap-6">
-            <div class="w-full aspect-video rounded-[12px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-subtle)] flex items-center justify-center relative">
+          <div :key="activeProject.id" class="flex flex-col gap-5 sm:gap-6">
+            <div
+              :class="[
+                'w-full rounded-[12px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-subtle)] flex items-center justify-center relative',
+                activeProject.screenshot ? 'aspect-video' : 'min-h-[215px] sm:aspect-video'
+              ]"
+            >
               <ProjectVisual :project="activeProject" :lang="lang" />
             </div>
 
-            <dl class="grid grid-cols-3 gap-4 border-b border-[var(--border-hairline)] pb-5">
+            <dl class="grid grid-cols-1 min-[400px]:grid-cols-3 gap-3 sm:gap-4 border-b border-[var(--border-hairline)] pb-4 sm:pb-5">
               <div class="flex flex-col gap-0.5">
                 <dt class="font-mono text-xs font-medium text-[var(--ink-muted)]">{{ c.drawerYear }}</dt>
                 <dd class="text-sm font-bold tabular-nums text-[var(--ink-primary)]">{{ activeProject.year }}</dd>
               </div>
-              <div class="flex flex-col gap-0.5 col-span-2">
+              <div class="flex flex-col gap-0.5 min-[400px]:col-span-2">
                 <dt class="font-mono text-xs font-medium text-[var(--ink-muted)]">{{ c.drawerRole }}</dt>
                 <dd class="text-sm font-bold text-[var(--accent-verify-text)]">{{ activeProject.role }}</dd>
               </div>
@@ -257,6 +269,31 @@ onUnmounted(() => {
             </div>
           </div>
         </Transition>
+      </div>
+
+      <!-- Sticky Mobile Bottom Project Navigation -->
+      <div
+        v-if="canNavigate"
+        class="sm:hidden shrink-0 border-t border-[var(--border-hairline)] bg-[var(--canvas-bg)] px-4 pt-2.5 pb-[calc(0.65rem+env(safe-area-inset-bottom))] grid grid-cols-2 gap-2.5"
+      >
+        <button
+          type="button"
+          class="min-h-[44px] px-3 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+          :aria-label="c.drawerPrev"
+          @click="emit('navigate', -1)"
+        >
+          <ArrowLeft class="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span class="truncate">{{ c.drawerPrev }}</span>
+        </button>
+        <button
+          type="button"
+          class="min-h-[44px] px-3 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+          :aria-label="c.drawerNext"
+          @click="emit('navigate', 1)"
+        >
+          <span class="truncate">{{ c.drawerNext }}</span>
+          <ArrowRight class="w-4 h-4 shrink-0" aria-hidden="true" />
+        </button>
       </div>
     </div>
   </div>

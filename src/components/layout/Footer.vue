@@ -59,7 +59,7 @@ onUnmounted(() => {
 <template>
   <footer
     ref="footerRef"
-    class="border-t border-[var(--border-hairline)] bg-[var(--surface-panel)] pt-8 pb-6 px-5 sm:px-10 relative z-10 overflow-hidden"
+    class="border-t border-[var(--border-hairline)] bg-[var(--surface-panel)] pt-8 pb-[calc(1.5rem+env(safe-area-inset-bottom))] px-5 sm:px-10 relative z-10 overflow-hidden"
     role="contentinfo"
   >
     <div class="max-w-[1260px] mx-auto flex flex-col gap-8">
@@ -85,7 +85,7 @@ onUnmounted(() => {
         <div
           ref="wordmarkRef"
           class="font-black tracking-[-0.05em] leading-[0.88] text-[var(--ink-primary)] whitespace-nowrap will-change-transform"
-          style="font-size: clamp(2.8rem, 11vw, 9.2rem);"
+          style="font-size: clamp(1.85rem, 10.6vw, 9.2rem);"
         >
           FARID EKA<span class="text-[var(--accent-primary-text)]">;</span>
         </div>

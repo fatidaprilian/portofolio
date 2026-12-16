@@ -205,14 +205,14 @@
   .section-container {
     max-width: 1260px;
     margin: 0 auto;
-    padding: clamp(64px, 7vw, 108px) clamp(20px, 5vw, 44px);
+    padding: clamp(44px, 6.5vw, 108px) clamp(16px, 4.5vw, 44px);
     position: relative;
     z-index: 2;
   }
 
   .display-hero {
     font-family: var(--font-system);
-    font-size: clamp(2.85rem, 7.2vw, 6.4rem);
+    font-size: clamp(2.25rem, 8.2vw, 6.4rem);
     font-weight: 800;
     line-height: 0.96;
     letter-spacing: -0.045em;
@@ -222,7 +222,7 @@
 
   .display-section {
     font-family: var(--font-system);
-    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    font-size: clamp(1.75rem, 4.2vw, 3.6rem);
     font-weight: 800;
     line-height: 1.04;
     letter-spacing: -0.038em;
@@ -255,10 +255,6 @@
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
     will-change: transform;
   }
-  .btn-studio-primary:hover:not(:disabled) {
-    transform: translate3d(0, -1px, 0);
-    background: var(--accent-primary-hover);
-  }
   .btn-studio-primary:active:not(:disabled) {
     transform: translate3d(0, 1px, 0);
   }
@@ -283,11 +279,6 @@
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease;
     will-change: transform;
   }
-  .btn-studio-secondary:hover:not(:disabled) {
-    transform: translate3d(0, -1px, 0);
-    background: var(--surface-subtle);
-    border-color: var(--ink-primary);
-  }
   .btn-studio-secondary:active:not(:disabled) {
     transform: translate3d(0, 1px, 0);
   }
@@ -306,10 +297,6 @@
     border-radius: 14px;
     box-shadow: var(--shadow-surface);
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
-  }
-  .studio-panel-interactive:hover {
-    transform: translate3d(0, -2px, 0);
-    border-color: var(--accent-select);
   }
 
   .studio-tag {
@@ -341,7 +328,6 @@
     transition: opacity 0.2s ease;
     z-index: 20;
   }
-  .figma-frame:hover::after,
   .figma-frame:focus-within::after,
   .figma-frame[data-selected="true"]::after {
     opacity: 1;
@@ -359,10 +345,31 @@
     transition: opacity 0.2s ease;
     z-index: 21;
   }
-  .figma-frame:hover .figma-handle,
   .figma-frame:focus-within .figma-handle,
   .figma-frame[data-selected="true"] .figma-handle {
     opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-studio-primary:hover:not(:disabled) {
+      transform: translate3d(0, -1px, 0);
+      background: var(--accent-primary-hover);
+    }
+    .btn-studio-secondary:hover:not(:disabled) {
+      transform: translate3d(0, -1px, 0);
+      background: var(--surface-subtle);
+      border-color: var(--ink-primary);
+    }
+    .studio-panel-interactive:hover {
+      transform: translate3d(0, -2px, 0);
+      border-color: var(--accent-select);
+    }
+    .figma-frame:hover::after {
+      opacity: 1;
+    }
+    .figma-frame:hover .figma-handle {
+      opacity: 1;
+    }
   }
 
   /* Navigation Header & GPU Progress Bar */
@@ -415,9 +422,14 @@
     position: absolute;
     top: 10px;
     bottom: 10px;
-    left: 7px;
+    left: 6px;
     width: 1.5px;
     background: var(--border-hairline);
+  }
+  @media (min-width: 640px) {
+    .timeline-spine-track {
+      left: 7px;
+    }
   }
 
   .timeline-spine-fill {
@@ -427,6 +439,16 @@
     transform-origin: top center;
     transform: scaleY(0);
     will-change: transform;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 

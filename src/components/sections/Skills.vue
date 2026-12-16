@@ -66,7 +66,7 @@ onUnmounted(() => {
 
 <template>
   <section id="skills" ref="sectionRef" class="section-container" aria-labelledby="skills-heading">
-    <div class="mb-10">
+    <div class="mb-7 sm:mb-10">
       <h2 id="skills-heading" class="display-section">{{ c.skillsTitle }}</h2>
     </div>
 
@@ -80,19 +80,22 @@ onUnmounted(() => {
       <div class="md:col-span-3 text-right">{{ c.skillsColProof }}</div>
     </div>
 
-    <ol class="border-y md:border-t-0 border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+    <ol class="flex flex-col gap-3 md:block md:border-y md:border-t-0 md:border-[var(--border-hairline)] md:divide-y md:divide-[var(--border-hairline)]">
       <li
-        v-for="item in layers"
+        v-for="(item, idx) in layers"
         :key="item.id"
         data-skill-row
-        class="group relative py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center hover:bg-[var(--surface-subtle)]/55 transition-colors px-3 -mx-3 rounded-lg"
+        class="group relative studio-panel p-4 md:bg-transparent md:border-0 md:shadow-none md:rounded-none md:py-6 md:px-3 md:-mx-3 md:grid md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center hover:bg-[var(--surface-subtle)]/55 transition-colors flex flex-col"
       >
         <span
           aria-hidden="true"
           class="hidden md:block absolute left-0 top-3 bottom-3 w-[2.5px] rounded-full bg-[var(--accent-select)] origin-top scale-y-0 group-hover:scale-y-100 group-focus-within:scale-y-100 transition-transform duration-200"
         />
 
-        <div class="md:col-span-4 min-w-0">
+        <div class="md:col-span-4 min-w-0 w-full">
+          <span class="md:hidden block font-mono text-[11px] font-semibold text-[var(--ink-muted)] tabular-nums mb-1">
+            {{ String(idx + 1).padStart(2, '0') }}
+          </span>
           <h3 class="text-lg sm:text-xl font-extrabold tracking-tight text-[var(--ink-primary)]">
             {{ item.title }}
           </h3>
@@ -101,24 +104,27 @@ onUnmounted(() => {
           </p>
         </div>
 
-        <div class="md:col-span-5">
+        <div class="md:col-span-5 w-full">
           <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs sm:text-[13px] font-medium text-[var(--ink-primary)]">
-            <template v-for="(tech, idx) in item.technologies" :key="tech">
+            <template v-for="(tech, techIdx) in item.technologies" :key="tech">
               <span>{{ tech }}</span>
-              <span v-if="idx < item.technologies.length - 1" class="text-[var(--ink-subtle)]" aria-hidden="true">·</span>
+              <span v-if="techIdx < item.technologies.length - 1" class="text-[var(--ink-subtle)]" aria-hidden="true">·</span>
             </template>
           </p>
         </div>
 
-        <div class="md:col-span-3 md:text-right">
+        <div class="md:col-span-3 md:text-right w-full pt-1 md:pt-0">
           <button
             v-if="item.proofProjectId"
             type="button"
-            class="min-h-[44px] md:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] hover:bg-[var(--accent-select)] hover:text-[var(--ink-on-select)] hover:border-transparent text-[var(--ink-primary)] font-mono text-xs font-semibold transition-colors"
+            class="w-full md:w-auto min-h-[44px] md:min-h-[38px] inline-flex items-center justify-between md:justify-center gap-2 px-3.5 py-2 md:py-1.5 rounded-xl md:rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] md:bg-[var(--surface-panel)] hover:bg-[var(--accent-select)] hover:text-[var(--ink-on-select)] hover:border-transparent text-[var(--ink-primary)] font-mono text-xs font-semibold transition-colors"
             :aria-label="`${c.skillsProofAria} ${item.proofProjectTitle}`"
             @click="openProofProject(item.proofProjectId)"
           >
-            <span>{{ item.proofProjectTitle }}</span>
+            <span class="inline-flex items-center gap-1.5 min-w-0">
+              <span class="md:hidden text-[var(--ink-muted)] font-normal shrink-0">{{ c.skillsColProof }}:</span>
+              <span class="truncate">{{ item.proofProjectTitle }}</span>
+            </span>
             <ArrowUpRight class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </button>
         </div>
@@ -127,7 +133,7 @@ onUnmounted(() => {
 
     <div class="mt-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6 font-mono text-xs">
       <span class="text-[var(--ink-muted)] font-semibold shrink-0">{{ c.skillsRuntimeLabel }}</span>
-      <span class="text-[var(--ink-primary)] font-medium sm:text-right">{{ runtimeStrip.join(' · ') }}</span>
+      <span class="text-[var(--ink-primary)] font-medium sm:text-right leading-relaxed">{{ runtimeStrip.join(' · ') }}</span>
     </div>
   </section>
 </template>

@@ -44,7 +44,7 @@ const schematicComponent = computed(() => {
   />
   <div
     v-else
-    class="w-full h-full flex items-center justify-center bg-[var(--surface-subtle)] text-4xl font-black text-[var(--ink-muted)] font-mono"
+    class="w-full h-full flex items-center justify-center bg-[var(--surface-subtle)] text-2xl sm:text-4xl font-black text-[var(--ink-muted)] font-mono"
   >
     {{ project.title.substring(0, 2).toUpperCase() }}
   </div>

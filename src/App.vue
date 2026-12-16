@@ -161,7 +161,7 @@ onUnmounted(() => {
 <template>
   <a
     href="#home"
-    class="sr-only focus:not-sr-only fixed top-4 left-4 z-[250] bg-[var(--ink-primary)] text-[var(--ink-inverse)] px-4 py-2 rounded-lg font-semibold focus-visible:ring-2 focus-visible:ring-[var(--brand-coral)] focus-visible:ring-offset-2"
+    class="sr-only focus:not-sr-only fixed top-4 left-4 z-[250] bg-[var(--ink-primary)] text-[var(--ink-inverse)] px-4 py-2 rounded-lg font-semibold focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2"
   >
     {{ c.skip }}
   </a>
@@ -244,7 +244,13 @@ onUnmounted(() => {
 }
 .drawer-slide-enter-from .spec-drawer-panel,
 .drawer-slide-leave-to .spec-drawer-panel {
-  transform: translateX(100%);
+  transform: translate3d(0, 100%, 0);
+}
+@media (min-width: 640px) {
+  .drawer-slide-enter-from .spec-drawer-panel,
+  .drawer-slide-leave-to .spec-drawer-panel {
+    transform: translate3d(100%, 0, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

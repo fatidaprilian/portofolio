@@ -288,7 +288,7 @@ onUnmounted(() => {
   <Transition name="palette-fade">
     <div
       v-if="isOpen"
-      class="fixed inset-0 z-[300] flex items-start justify-center pt-[12vh] px-4 bg-black/55 backdrop-blur-sm"
+      class="fixed inset-0 z-[300] flex items-start justify-center pt-2 sm:pt-[12vh] px-2 sm:px-4 bg-black/55 backdrop-blur-sm"
       @click="emit('close')"
       role="dialog"
       aria-modal="true"
@@ -296,17 +296,18 @@ onUnmounted(() => {
     >
       <div
         ref="dialogRef"
-        class="w-full max-w-xl bg-[var(--surface-panel)] border border-[var(--border-strong)] rounded-2xl shadow-[var(--shadow-float)] overflow-hidden flex flex-col transition-transform duration-200"
+        class="w-full max-w-xl max-h-[calc(100dvh-1rem)] sm:max-h-[75dvh] bg-[var(--surface-panel)] border border-[var(--border-strong)] rounded-2xl shadow-[var(--shadow-float)] overflow-hidden flex flex-col transition-transform duration-200"
         @click.stop
       >
-        <div class="relative flex items-center px-4 py-3 border-b border-[var(--border-hairline)] bg-[var(--canvas-bg)]">
+        <div class="relative flex items-center px-3.5 sm:px-4 py-2.5 sm:py-3 border-b border-[var(--border-hairline)] bg-[var(--canvas-bg)] shrink-0">
           <Search class="w-4 h-4 text-[var(--accent-select)] shrink-0 mr-3" aria-hidden="true" />
           <input
             ref="inputRef"
             id="cmd-palette-title"
             v-model="searchQuery"
             type="text"
-            class="w-full bg-transparent text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] text-sm sm:text-base font-semibold rounded-md px-1"
+            enterkeyhint="search"
+            class="w-full bg-transparent text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] text-base font-semibold rounded-md px-1 min-h-[38px]"
             :placeholder="c.cmdPrompt"
             :aria-label="c.cmdPrompt"
             autocomplete="off"
@@ -325,7 +326,7 @@ onUnmounted(() => {
         <div
           ref="listContainerRef"
           data-lenis-prevent
-          class="max-h-[380px] overflow-y-auto p-3 flex flex-col gap-1"
+          class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-2.5 sm:p-3 flex flex-col gap-1"
           role="listbox"
         >
           <div
@@ -349,7 +350,7 @@ onUnmounted(() => {
                 type="button"
                 :data-index="index"
                 :class="[
-                  'group w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer border transition-colors duration-150',
+                  'group w-full text-left flex items-center justify-between min-h-[48px] px-3 py-2.5 rounded-xl cursor-pointer border transition-colors duration-150',
                   selectedIndex === index
                     ? 'bg-[var(--accent-select)] text-[var(--ink-on-select)] border-transparent'
                     : 'text-[var(--ink-primary)] bg-[var(--surface-panel)] border-transparent hover:bg-[var(--surface-subtle)]'
@@ -373,7 +374,7 @@ onUnmounted(() => {
                     <span
                       :class="[
                         'text-xs truncate leading-tight font-mono',
-                        selectedIndex === index ? 'text-[var(--ink-on-select)]/85' : 'text-[var(--ink-muted)]'
+                        selectedIndex === index ? 'text-[var(--ink-on-select)]' : 'text-[var(--ink-muted)]'
                       ]"
                     >
                       {{ item.sublabel }}
@@ -387,7 +388,7 @@ onUnmounted(() => {
                     :class="[
                       'font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full border tabular-nums',
                       selectedIndex === index
-                        ? 'border-[var(--ink-on-select)]/30 bg-black/15 text-[var(--ink-on-select)]'
+                        ? 'border-[var(--ink-on-select)]/30 bg-[var(--ink-on-select)]/10 text-[var(--ink-on-select)]'
                         : 'border-[var(--border-hairline)] text-[var(--ink-primary)] bg-[var(--surface-subtle)]'
                     ]"
                   >
@@ -413,7 +414,7 @@ onUnmounted(() => {
           </template>
         </div>
 
-        <div class="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--canvas-bg)] flex items-center justify-between text-xs font-mono font-medium text-[var(--ink-muted)]">
+        <div class="hidden sm:flex px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--canvas-bg)] items-center justify-between text-xs font-mono font-medium text-[var(--ink-muted)] shrink-0">
           <div class="flex items-center gap-3">
             <span class="flex items-center gap-1">
               <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-panel)] border border-[var(--border-hairline)] text-[10px]">↑</kbd>

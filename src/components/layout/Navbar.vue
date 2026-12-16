@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { Menu, Monitor, Moon, Search, Sun, X } from 'lucide-vue-next'
+import { ChevronRight, Menu, Monitor, Moon, Search, Sun, X } from 'lucide-vue-next'
 
 const props = defineProps({
   c: { type: Object, required: true },
@@ -23,6 +23,12 @@ const pillStyle = ref({
 })
 
 let resizeObserver = null
+let desktopMedia = null
+const onDesktopMediaChange = (e) => {
+  if (e.matches && mobileMenuOpen.value) {
+    mobileMenuOpen.value = false
+  }
+}
 
 const themeOrder = ['auto', 'light', 'dark']
 const currentThemeLabel = computed(() => props.c.themeLabels?.[props.themePref] || props.themePref)
@@ -100,6 +106,10 @@ onMounted(() => {
     resizeObserver = new ResizeObserver(updatePillPosition)
     resizeObserver.observe(navRef.value)
   }
+
+  desktopMedia = window.matchMedia('(min-width: 1024px)')
+  if (desktopMedia.addEventListener) desktopMedia.addEventListener('change', onDesktopMediaChange)
+  else desktopMedia.addListener(onDesktopMediaChange)
 })
 
 onUnmounted(() => {
@@ -107,6 +117,11 @@ onUnmounted(() => {
   if (resizeObserver) {
     resizeObserver.disconnect()
     resizeObserver = null
+  }
+  if (desktopMedia) {
+    if (desktopMedia.removeEventListener) desktopMedia.removeEventListener('change', onDesktopMediaChange)
+    else desktopMedia.removeListener(onDesktopMediaChange)
+    desktopMedia = null
   }
 })
 </script>
@@ -116,7 +131,7 @@ onUnmounted(() => {
     <div class="flex items-center gap-3 sm:gap-4">
       <button
         type="button"
-        class="font-black text-base sm:text-lg tracking-[-0.04em] text-[var(--ink-primary)] flex items-center gap-0.5 min-h-[44px]"
+        class="font-black text-base sm:text-lg tracking-[-0.04em] text-[var(--ink-primary)] flex items-center gap-0.5 min-h-[44px] whitespace-nowrap shrink-0"
         @click="navigateTo('home')"
         :aria-label="c.brandHomeAria"
       >
@@ -157,7 +172,7 @@ onUnmounted(() => {
       </button>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2">
       <button
         type="button"
         class="sm:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full bg-[var(--surface-panel)] border border-[var(--border-hairline)] text-[var(--ink-primary)]"
@@ -193,6 +208,7 @@ onUnmounted(() => {
         class="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] text-[var(--ink-primary)] transition-colors"
         @click="mobileMenuOpen = !mobileMenuOpen"
         :aria-expanded="mobileMenuOpen"
+        aria-controls="mobile-nav-panel"
         :aria-label="mobileMenuOpen ? c.navCloseMenu : c.navOpenMenu"
       >
         <X v-if="mobileMenuOpen" class="w-5 h-5" aria-hidden="true" />
@@ -207,25 +223,55 @@ onUnmounted(() => {
       :style="{ transform: `scaleX(${scrollProgress})` }"
     />
 
+    <!-- Mobile Navigation Backdrop -->
+    <div
+      v-if="mobileMenuOpen"
+      class="lg:hidden fixed inset-0 top-full h-[100dvh] bg-black/40 backdrop-blur-[2px] z-40"
+      aria-hidden="true"
+      @click="mobileMenuOpen = false"
+    />
+
     <!-- Mobile Navigation Panel -->
     <div
       v-if="mobileMenuOpen"
-      class="lg:hidden absolute top-full left-0 right-0 bg-[var(--canvas-bg)] border-b border-[var(--border-hairline)] shadow-[var(--shadow-float)] px-5 py-4 flex flex-col gap-4 z-50"
+      id="mobile-nav-panel"
+      class="lg:hidden absolute top-full left-0 right-0 bg-[var(--canvas-bg)] border-b border-[var(--border-hairline)] shadow-[var(--shadow-float)] px-4 pt-3 pb-4 flex flex-col gap-3 z-50 max-h-[calc(100dvh-65px)] overflow-y-auto overscroll-contain"
     >
-      <nav class="grid grid-cols-2 gap-2" :aria-label="c.navAriaLabel">
+      <nav
+        class="flex flex-col divide-y divide-[var(--border-hairline)] rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-panel)] overflow-hidden"
+        :aria-label="c.navAriaLabel"
+      >
         <button
-          v-for="sec in navItems"
+          v-for="(sec, idx) in navItems"
           :key="sec.id"
           type="button"
           :class="[
-            'min-h-[44px] px-3.5 py-2 rounded-xl border text-left text-sm font-semibold transition-colors',
+            'min-h-[48px] px-4 py-2.5 flex items-center justify-between gap-3 text-left text-sm font-semibold transition-colors',
             activeSection === sec.id
-              ? 'bg-[var(--accent-primary)] text-[var(--ink-on-accent)] border-transparent'
-              : 'bg-[var(--surface-panel)] text-[var(--ink-primary)] border-[var(--border-hairline)] hover:bg-[var(--surface-subtle)]'
+              ? 'bg-[var(--accent-primary)] text-[var(--ink-on-accent)]'
+              : 'text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]'
           ]"
           @click="navigateTo(sec.id)"
         >
-          {{ sec.label }}
+          <span class="flex items-center gap-3 min-w-0">
+            <span
+              :class="[
+                'font-mono text-[11px] font-semibold tabular-nums',
+                activeSection === sec.id ? 'text-[var(--ink-on-accent)]/80' : 'text-[var(--ink-muted)]'
+              ]"
+            >
+              {{ String(idx + 1).padStart(2, '0') }}
+            </span>
+            <span class="truncate">{{ sec.label }}</span>
+          </span>
+          <span class="flex items-center gap-2 shrink-0">
+            <span
+              v-if="activeSection === sec.id"
+              class="w-1.5 h-1.5 rounded-full bg-[var(--ink-on-accent)]"
+              aria-hidden="true"
+            />
+            <ChevronRight class="w-4 h-4 opacity-75" aria-hidden="true" />
+          </span>
         </button>
       </nav>
 

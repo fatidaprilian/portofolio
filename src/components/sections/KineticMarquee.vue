@@ -54,8 +54,12 @@ const tick = (now) => {
 
   smoothedVelocity += (scrollVelocity.value - smoothedVelocity) * 0.12
 
+  const isCompactViewport = typeof window !== 'undefined' && window.innerWidth < 768
+
   if (!isPaused.value) {
-    const boost = Math.min(240, Math.abs(smoothedVelocity) * 14)
+    const boost = isCompactViewport
+      ? Math.min(70, Math.abs(smoothedVelocity) * 6)
+      : Math.min(240, Math.abs(smoothedVelocity) * 14)
     if (topWidth > 0) {
       topOffsetPx = ((topOffsetPx + (42 + boost) * dt) % topWidth + topWidth) % topWidth
     }
@@ -64,7 +68,7 @@ const tick = (now) => {
     }
   }
 
-  const skew = isPaused.value
+  const skew = isPaused.value || isCompactViewport
     ? 0
     : Math.max(-2.2, Math.min(2.2, smoothedVelocity * 0.1))
 
@@ -155,7 +159,7 @@ onUnmounted(() => {
 <template>
   <div
     ref="hostRef"
-    class="bg-[var(--surface-panel)] text-[var(--ink-primary)] border-y border-[var(--border-hairline)] overflow-x-clip relative z-10 select-none"
+    class="bg-[var(--surface-panel)] text-[var(--ink-primary)] border-y border-[var(--border-hairline)] overflow-x-clip relative z-10 select-none touch-pan-y"
     @mouseenter="isPaused = true"
     @mouseleave="isPaused = false"
     @focusin="isPaused = true"
@@ -165,7 +169,7 @@ onUnmounted(() => {
       v-if="prefersReducedMotion"
       class="max-w-[1260px] mx-auto px-5 py-4 flex flex-col gap-2.5 items-center"
     >
-      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm sm:text-base font-semibold">
+      <div class="flex flex-wrap items-center justify-center gap-x-3.5 sm:gap-x-6 gap-y-2 text-sm sm:text-base font-semibold">
         <template v-for="(item, idx) in items" :key="item">
           <span>{{ item }}</span>
           <span v-if="idx < items.length - 1" class="fraunces-accent text-lg text-[var(--accent-primary-text)]" aria-hidden="true">;</span>
@@ -188,10 +192,10 @@ onUnmounted(() => {
             :key="`top-${copyIdx}`"
             :ref="copyIdx === 1 ? (el) => { firstTopGroupRef = el } : undefined"
             :aria-hidden="copyIdx > 1 ? 'true' : undefined"
-            class="flex items-center shrink-0 gap-8 sm:gap-12 pr-8 sm:pr-12 text-sm sm:text-base font-semibold tracking-tight"
+            class="flex items-center shrink-0 gap-5 sm:gap-12 pr-5 sm:pr-12 text-sm sm:text-base font-semibold tracking-tight"
           >
             <template v-for="item in items" :key="`${copyIdx}-${item}`">
-              <span class="inline-flex items-center gap-8 sm:gap-12">
+              <span class="inline-flex items-center gap-5 sm:gap-12">
                 <span>{{ item }}</span>
                 <span class="fraunces-accent text-lg text-[var(--accent-primary-text)]" aria-hidden="true">;</span>
               </span>
@@ -208,10 +212,10 @@ onUnmounted(() => {
             :key="`bot-${copyIdx}`"
             :ref="copyIdx === 1 ? (el) => { firstBottomGroupRef = el } : undefined"
             :aria-hidden="copyIdx > 1 ? 'true' : undefined"
-            class="flex items-center shrink-0 gap-7 sm:gap-10 pr-7 sm:pr-10 font-mono text-xs font-medium text-[var(--ink-muted)]"
+            class="flex items-center shrink-0 gap-4 sm:gap-10 pr-4 sm:pr-10 font-mono text-xs font-medium text-[var(--ink-muted)]"
           >
             <template v-for="tech in secondaryItems" :key="`b-${copyIdx}-${tech}`">
-              <span class="inline-flex items-center gap-7 sm:gap-10">
+              <span class="inline-flex items-center gap-4 sm:gap-10">
                 <span>{{ tech }}</span>
                 <span class="text-[var(--accent-select)]" aria-hidden="true">/</span>
               </span>

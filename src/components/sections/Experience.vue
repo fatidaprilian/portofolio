@@ -132,7 +132,7 @@ onUnmounted(() => {
 
 <template>
   <section id="experience" ref="sectionRef" class="section-container" aria-labelledby="experience-heading">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start mb-10 sm:mb-16">
       <!-- Sticky Left Editorial Column with Mechanical Slot-Roll Year Counter -->
       <div class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-6">
         <h2 id="experience-heading" class="display-section">{{ c.experienceTitle }}</h2>
@@ -170,29 +170,29 @@ onUnmounted(() => {
 
       <!-- Connected Vertical Timeline (spine track sits OUTSIDE <ol> for valid HTML5) -->
       <div class="lg:col-span-8">
-        <div class="relative pl-8 sm:pl-10">
+        <div class="relative pl-6 sm:pl-10">
           <div class="timeline-spine-track" aria-hidden="true">
             <div data-timeline-fill class="timeline-spine-fill" />
           </div>
 
-          <ol data-timeline-list class="space-y-10">
+          <ol data-timeline-list class="space-y-5 sm:space-y-10">
             <li
               v-for="item in profile.timelineItems"
               :key="`${item.period}-${item.title}`"
               data-timeline-item
-              class="relative pb-8 border-b border-[var(--border-hairline)] last:border-b-0 last:pb-0"
+              class="relative bg-[var(--surface-panel)] border border-[var(--border-hairline)] rounded-xl p-4 sm:bg-transparent sm:border-0 sm:rounded-none sm:p-0 sm:pb-8 sm:border-b sm:border-[var(--border-hairline)] sm:last:border-b-0 sm:last:pb-0"
             >
               <span
                 data-timeline-node
                 data-active="false"
                 aria-hidden="true"
-                class="absolute -left-8 sm:-left-10 top-1.5 w-4 h-4 rounded-full border-2 border-[var(--border-strong)] bg-[var(--surface-panel)] data-[active=true]:bg-[var(--accent-primary)] data-[active=true]:border-[var(--accent-primary)] data-[active=true]:scale-110 transition-[transform,background-color,border-color] duration-200"
+                class="absolute -left-6 sm:-left-10 top-5 sm:top-1.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 border-[var(--border-strong)] bg-[var(--surface-panel)] data-[active=true]:bg-[var(--accent-primary)] data-[active=true]:border-[var(--accent-primary)] data-[active=true]:scale-110 transition-[transform,background-color,border-color] duration-200"
               />
 
-              <div data-timeline-content class="flex flex-col md:flex-row md:items-start justify-between gap-4 sm:gap-6">
+              <div data-timeline-content class="flex flex-col md:flex-row md:items-start justify-between gap-3 sm:gap-6">
                 <div class="flex flex-col gap-2 max-w-2xl">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-[var(--ink-primary)] tracking-tight">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-lg sm:text-2xl font-extrabold text-[var(--ink-primary)] tracking-tight">
                       {{ item.title }}
                     </h3>
                     <a
@@ -200,11 +200,11 @@ onUnmounted(() => {
                       :href="item.url"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--accent-verify-text)] bg-[var(--accent-verify-soft)] border border-[var(--accent-verify)]/30 hover:border-[var(--accent-verify)] px-2.5 py-0.5 rounded-full transition-colors"
+                      class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[30px] font-mono text-[11px] font-semibold text-[var(--accent-verify-text)] bg-[var(--accent-verify-soft)] border border-[var(--accent-verify)]/30 hover:border-[var(--accent-verify)] px-3 py-1.5 sm:py-1 rounded-full transition-colors"
                       :aria-label="`${c.verifyRoleAria} ${item.title}`"
                     >
                       <span>{{ item.impact }}</span>
-                      <ExternalLink class="w-3 h-3" aria-hidden="true" />
+                      <ExternalLink class="w-3 h-3 shrink-0" aria-hidden="true" />
                     </a>
                     <span
                       v-else-if="item.impact"
@@ -241,7 +241,7 @@ onUnmounted(() => {
     </div>
 
     <!-- Education & Certifications Ledger -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 pt-8 border-t border-[var(--border-hairline)]">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 pt-8 border-t border-[var(--border-hairline)]">
       <div v-if="profile.educationItems?.length" class="flex flex-col gap-4">
         <div class="flex items-center gap-2">
           <GraduationCap class="w-5 h-5 text-[var(--accent-primary-text)]" aria-hidden="true" />
@@ -296,7 +296,7 @@ onUnmounted(() => {
                 :href="cert.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[var(--accent-select)] hover:underline"
+                class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[30px] px-3 py-1.5 sm:px-2 sm:py-1 rounded-full sm:rounded-md font-mono text-xs font-semibold text-[var(--accent-select)] hover:underline"
               >
                 <span>{{ c.verifyCredentialLabel }}</span>
                 <ExternalLink class="w-3.5 h-3.5" aria-hidden="true" />

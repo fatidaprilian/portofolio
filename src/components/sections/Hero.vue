@@ -51,42 +51,46 @@ const playEntrance = () => {
       tl.from(artboardEnter, { y: 16, duration: 0.55, clearProps: 'transform' }, '-=0.45')
     }
 
-    if (artboardScroll) {
-      gsap.to(artboardScroll, {
-        yPercent: -6,
-        scale: 0.97,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
+    if (artboardScroll || splitLeft || splitRight) {
+      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+        if (artboardScroll) {
+          gsap.to(artboardScroll, {
+            yPercent: -6,
+            scale: 0.97,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true
+            }
+          })
         }
-      })
-    }
 
-    if (splitLeft) {
-      gsap.to(splitLeft, {
-        xPercent: -3,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
+        if (splitLeft) {
+          gsap.to(splitLeft, {
+            xPercent: -3,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true
+            }
+          })
         }
-      })
-    }
 
-    if (splitRight) {
-      gsap.to(splitRight, {
-        xPercent: 3,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
+        if (splitRight) {
+          gsap.to(splitRight, {
+            xPercent: 3,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true
+            }
+          })
         }
       })
     }
@@ -165,23 +169,41 @@ onUnmounted(() => {
   <section
     id="home"
     ref="sectionRef"
-    class="relative min-h-[calc(100dvh-64px)] flex items-center overflow-x-clip pt-8 pb-12 md:py-16"
+    class="relative lg:min-h-[calc(100dvh-64px)] flex items-center overflow-x-clip py-0"
     aria-labelledby="home-heading"
   >
-    <div class="section-container w-full">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="section-container w-full !pt-5 !pb-9 sm:!pt-8 sm:!pb-12 lg:!py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
         <div class="lg:col-span-7 flex flex-col items-start">
+          <!-- Mobile-First Compact Identity Strip (Portrait Thumb + Status) -->
+          <div class="flex lg:hidden items-center gap-3.5 mb-5 w-full">
+            <div class="w-16 h-16 shrink-0 rounded-xl overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-subtle)] shadow-[var(--shadow-surface)]">
+              <img
+                src="/avatar-github.jpg"
+                alt="Farid Eka Aprilian"
+                class="w-full h-full object-cover"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="min-w-0 flex-1 inline-flex items-center px-3 py-2 rounded-xl bg-[var(--surface-panel)] border border-[var(--border-hairline)] shadow-[var(--shadow-surface)]">
+              <span class="font-mono text-[11px] leading-snug font-medium text-[var(--ink-muted)]">
+                {{ c.availabilityStatus }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Desktop Availability Pill -->
           <div
             data-hero-badge
-            class="mb-6 inline-flex items-center px-3.5 py-1.5 rounded-full bg-[var(--surface-panel)] border border-[var(--border-hairline)] shadow-[var(--shadow-surface)]"
+            class="hidden lg:inline-flex mb-6 items-center px-3.5 py-1.5 rounded-full bg-[var(--surface-panel)] border border-[var(--border-hairline)] shadow-[var(--shadow-surface)]"
           >
             <span class="font-mono text-xs font-medium text-[var(--ink-muted)]">
               {{ c.availabilityStatus }}
             </span>
           </div>
 
-          <h1 id="home-heading" class="display-hero mb-6">
+          <h1 id="home-heading" class="display-hero mb-5 sm:mb-6">
             <span class="block overflow-hidden pb-1.5 -mb-1.5">
               <span data-hero-split="left" class="block will-change-transform">
                 <span data-hero-line class="inline-block">
@@ -189,24 +211,24 @@ onUnmounted(() => {
                 </span>
               </span>
             </span>
-            <span class="block overflow-hidden mt-2.5 pb-2 -mb-2">
+            <span class="block overflow-hidden mt-2 sm:mt-2.5 pb-2 -mb-2">
               <span data-hero-split="right" class="block will-change-transform">
-                <span data-hero-line class="inline-block fraunces-accent text-2xl sm:text-4xl md:text-[2.65rem] text-[var(--ink-muted)] leading-tight">
+                <span data-hero-line class="inline-block fraunces-accent text-xl sm:text-3xl md:text-[2.65rem] text-[var(--ink-muted)] leading-tight">
                   {{ c.coverHeadline[1] }}
                 </span>
               </span>
             </span>
           </h1>
 
-          <p data-hero-copy class="text-[var(--ink-muted)] text-base sm:text-lg font-normal max-w-[54ch] leading-relaxed mb-8">
+          <p data-hero-copy class="text-[var(--ink-muted)] text-base sm:text-lg font-normal max-w-[54ch] leading-relaxed mb-6 sm:mb-8">
             {{ c.coverBody }}
           </p>
 
-          <div data-hero-actions class="flex flex-wrap gap-3.5 items-center">
+          <div data-hero-actions class="flex flex-col min-[420px]:flex-row flex-wrap gap-3 items-stretch min-[420px]:items-center w-full sm:w-auto">
             <button
               ref="primaryCtaRef"
               type="button"
-              class="btn-studio-primary text-sm sm:text-base py-3 px-6 min-h-[44px]"
+              class="btn-studio-primary justify-center flex-1 sm:flex-none text-sm sm:text-base py-3 px-6 min-h-[44px]"
               @click="emit('goToSection', 'works')"
             >
               <span>{{ c.ctaView }}</span>
@@ -216,7 +238,7 @@ onUnmounted(() => {
             <button
               ref="secondaryCtaRef"
               type="button"
-              class="btn-studio-secondary text-sm sm:text-base py-3 px-6 min-h-[44px]"
+              class="btn-studio-secondary justify-center flex-1 sm:flex-none text-sm sm:text-base py-3 px-6 min-h-[44px]"
               @click="emit('goToSection', 'contact')"
             >
               <MessageSquare class="w-4 h-4 text-[var(--accent-primary-text)]" aria-hidden="true" />
@@ -225,8 +247,8 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- Tactile Focal Portrait Plate -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <!-- Tactile Focal Portrait Plate (Desktop Editorial Stage) -->
+        <div class="hidden lg:flex lg:col-span-5 justify-end">
           <div
             data-hero-artboard-enter
             class="w-full max-w-[320px] sm:max-w-[368px]"

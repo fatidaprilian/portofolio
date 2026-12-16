@@ -18,7 +18,11 @@ let resizeRaf = null
 let focusTimer = null
 let velocityDecayTimer = null
 let lockCount = 0
+let lastInnerWidth = 0
 let trackedSections = ['home', 'about', 'works', 'skills', 'experience', 'contact']
+
+const isTouchOnly = () =>
+  typeof window !== 'undefined' && window.matchMedia('(hover: none) and (pointer: coarse)').matches
 
 const updateNativeMetrics = () => {
   if (typeof window === 'undefined') return
@@ -79,8 +83,9 @@ const setupMotionEngine = () => {
 
   if (typeof window === 'undefined') return
 
-  if (prefersReducedMotion.value) {
+  if (prefersReducedMotion.value || isTouchOnly()) {
     window.addEventListener('scroll', updateNativeMetrics, { passive: true })
+    window.addEventListener('scroll', ScrollTrigger.update, { passive: true })
     updateNativeMetrics()
     buildScrollWatchers()
     return
@@ -125,7 +130,11 @@ const onMotionPreferenceChange = (e) => {
 const onWindowResize = () => {
   if (resizeRaf) cancelAnimationFrame(resizeRaf)
   resizeRaf = requestAnimationFrame(() => {
-    ScrollTrigger.refresh()
+    const nextWidth = typeof window !== 'undefined' ? window.innerWidth : 0
+    if (Math.abs(nextWidth - lastInnerWidth) >= 2) {
+      lastInnerWidth = nextWidth
+      ScrollTrigger.refresh()
+    }
     updateNativeMetrics()
   })
 }
@@ -134,6 +143,9 @@ export function useScrollMotion() {
   const initScrollMotion = (sectionIds = trackedSections) => {
     trackedSections = sectionIds
     if (typeof window === 'undefined') return
+
+    lastInnerWidth = window.innerWidth
+    ScrollTrigger.config({ ignoreMobileResize: true })
 
     mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     prefersReducedMotion.value = mediaQuery.matches
@@ -169,9 +181,10 @@ export function useScrollMotion() {
     if (lenis && !prefersReducedMotion.value) {
       lenis.scrollTo(target, { offset: -76, duration: 1.05 })
     } else {
-      target.scrollIntoView({
-        behavior: prefersReducedMotion.value ? 'auto' : 'smooth',
-        block: 'start'
+      const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 76)
+      window.scrollTo({
+        top: targetTop,
+        behavior: prefersReducedMotion.value ? 'auto' : 'smooth'
       })
     }
 
