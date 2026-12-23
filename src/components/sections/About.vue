@@ -1,57 +1,40 @@
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { Download } from 'lucide-vue-next'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const props = defineProps({
+defineProps({
   c: { type: Object, required: true }
 })
 
 const sectionRef = ref(null)
-const proseRef = ref(null)
 let mm = null
 
-const p1Words = computed(() => (props.c.aboutBodyP1 || '').split(/\s+/).filter(Boolean))
-const p2Words = computed(() => (props.c.aboutBodyP2 || '').split(/\s+/).filter(Boolean))
-
-const setupMotion = () => {
-  if (mm) {
-    mm.revert()
-    mm = null
-  }
+onMounted(() => {
   if (!sectionRef.value) return
 
   mm = gsap.matchMedia()
-  mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-    const root = sectionRef.value
-    if (!root) return
-
-    const words = root.querySelectorAll('[data-about-word]')
-    if (words.length && proseRef.value) {
-      gsap.fromTo(
-        words,
-        { opacity: 0.35 },
-        {
-          opacity: 1,
-          stagger: 0.04,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: proseRef.value,
-            start: 'top 86%',
-            end: 'bottom 62%',
-            scrub: 0.4
-          }
-        }
-      )
-    }
-  })
-
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const root = sectionRef.value
     if (!root) return
+
+    const prose = root.querySelector('[data-about-prose]')
+    if (prose) {
+      gsap.from(prose, {
+        y: 12,
+        duration: 0.42,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: prose,
+          start: 'top 88%',
+          once: true
+        }
+      })
+    }
 
     const lines = root.querySelectorAll('[data-about-line]')
     if (lines.length) {
@@ -60,30 +43,18 @@ const setupMotion = () => {
         { scaleX: 0 },
         {
           scaleX: 1,
-          duration: 0.65,
-          stagger: 0.08,
+          duration: 0.55,
+          stagger: 0.07,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: root,
-            start: 'top 76%',
+            start: 'top 78%',
             once: true
           }
         }
       )
     }
   })
-}
-
-watch(
-  () => [props.c.aboutBodyP1, props.c.aboutBodyP2],
-  async () => {
-    await nextTick()
-    setupMotion()
-  }
-)
-
-onMounted(() => {
-  setupMotion()
 })
 
 onUnmounted(() => {
@@ -104,24 +75,12 @@ onUnmounted(() => {
         </h2>
 
         <div
-          ref="proseRef"
-          class="flex flex-col gap-5 text-[var(--ink-primary)] text-base sm:text-xl font-medium leading-relaxed max-w-[58ch]"
+          data-about-prose
+          class="flex flex-col gap-5 text-[var(--ink-primary)] text-base sm:text-[1.125rem] font-normal leading-relaxed max-w-[60ch]"
         >
-          <p>
-            <span
-              v-for="(word, idx) in p1Words"
-              :key="`p1-${idx}-${word}`"
-              data-about-word
-              class="inline-block mr-[0.26em] md:will-change-[opacity]"
-            >{{ word }}</span>
-          </p>
-          <p class="text-[var(--ink-muted)] font-normal text-base sm:text-lg">
-            <span
-              v-for="(word, idx) in p2Words"
-              :key="`p2-${idx}-${word}`"
-              data-about-word
-              class="inline-block mr-[0.26em] md:will-change-[opacity]"
-            >{{ word }}</span>
+          <p>{{ c.aboutBodyP1 }}</p>
+          <p class="text-[var(--ink-muted)] text-base sm:text-[1.0625rem]">
+            {{ c.aboutBodyP2 }}
           </p>
         </div>
 
@@ -129,7 +88,7 @@ onUnmounted(() => {
           <a
             href="/CV_FaridEkaAprilian_ITDeveloper.pdf"
             download="CV_FaridEkaAprilian_ITDeveloper.pdf"
-            class="btn-studio-primary w-full sm:w-auto justify-center min-h-[44px]"
+            class="btn-studio-secondary w-full sm:w-auto justify-center min-h-[44px]"
           >
             <span>{{ c.ctaDownloadCv }}</span>
             <Download class="w-4 h-4" aria-hidden="true" />
@@ -137,7 +96,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <div class="lg:col-span-5 flex flex-col gap-3 sm:gap-4 w-full mt-1 lg:mt-4 studio-panel p-4 sm:p-5 lg:p-0 lg:bg-transparent lg:border-0 lg:shadow-none lg:rounded-none">
+      <div class="lg:col-span-5 flex flex-col gap-3 sm:gap-4 w-full mt-1 lg:mt-3 studio-panel p-4 sm:p-5 lg:p-0 lg:bg-transparent lg:border-0 lg:shadow-none lg:rounded-none">
         <h3 class="font-mono text-xs font-semibold text-[var(--ink-muted)]">
           {{ c.highlightsTitle }}
         </h3>

@@ -20,10 +20,8 @@ export default {
         'ink-subtle': 'var(--ink-subtle)',
         'ink-inverse': 'var(--ink-inverse)',
         'accent-primary': 'var(--accent-primary)',
-        'accent-select': 'var(--accent-select)',
+        'accent-focus': 'var(--accent-focus)',
         'accent-verify': 'var(--accent-verify)',
-        rule: 'var(--border-hairline)',
-        accent: 'var(--accent-primary)',
       },
       boxShadow: {
         studio: 'var(--shadow-surface)',

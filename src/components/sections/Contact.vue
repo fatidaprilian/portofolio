@@ -75,6 +75,7 @@ const fallbackToMailto = () => {
 }
 
 const handleFormSubmit = async () => {
+  if (formStatus.value === 'sending') return
   if (!validateForm()) {
     formStatus.value = 'error'
     return
@@ -174,7 +175,7 @@ onUnmounted(() => {
         </p>
 
         <p class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--ink-muted)]">
-          <MapPin class="w-4 h-4 text-[var(--accent-primary-text)] shrink-0" aria-hidden="true" />
+          <MapPin class="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
           <span>{{ profile.location }}</span>
         </p>
 
@@ -183,9 +184,9 @@ onUnmounted(() => {
           <li class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
             <a
               :href="`mailto:${profile.contactActions.emailValue}`"
-              class="flex items-center gap-3 text-[var(--ink-primary)] hover:text-[var(--accent-select)] font-semibold text-sm transition-colors min-w-0 min-h-[44px]"
+              class="group flex items-center gap-3 text-[var(--ink-primary)] hover:text-[var(--accent-primary-text)] font-semibold text-sm transition-colors min-w-0 min-h-[44px]"
             >
-              <Mail class="w-4 h-4 text-[var(--accent-primary-text)] shrink-0" aria-hidden="true" />
+              <Mail class="w-4 h-4 text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] shrink-0 transition-colors" aria-hidden="true" />
               <span class="break-all sm:truncate">{{ profile.contactActions.emailValue }}</span>
             </a>
             <button
@@ -205,12 +206,12 @@ onUnmounted(() => {
               :href="profile.contactActions.meetingUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--accent-select)] transition-colors min-h-[44px]"
+              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--accent-primary-text)] transition-colors min-h-[44px]"
             >
               <div class="flex items-center gap-3">
-                <Video class="w-4 h-4 text-[var(--accent-verify-text)] shrink-0" aria-hidden="true" />
+                <Video class="w-4 h-4 text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] shrink-0 transition-colors" aria-hidden="true" />
                 <div class="flex flex-col">
-                  <span class="font-semibold text-sm text-[var(--ink-primary)] group-hover:text-[var(--accent-select)] transition-colors">{{ profile.contactActions.meetingLabel }}</span>
+                  <span class="font-semibold text-sm text-[var(--ink-primary)] group-hover:text-[var(--accent-primary-text)] transition-colors">{{ profile.contactActions.meetingLabel }}</span>
                   <span class="text-xs text-[var(--ink-muted)]">{{ c.contactMeetingSub }}</span>
                 </div>
               </div>
@@ -223,11 +224,11 @@ onUnmounted(() => {
               :href="`https://${profile.contactActions.githubValue}`"
               target="_blank"
               rel="noopener noreferrer"
-              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--accent-select)] transition-colors min-h-[44px]"
+              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--accent-primary-text)] transition-colors min-h-[44px]"
             >
               <div class="flex items-center gap-3">
-                <Github class="w-4 h-4 text-[var(--ink-primary)] shrink-0" aria-hidden="true" />
-                <span class="font-semibold text-sm text-[var(--ink-primary)] group-hover:text-[var(--accent-select)] transition-colors">{{ c.contactGithubLabel }}</span>
+                <Github class="w-4 h-4 text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] shrink-0 transition-colors" aria-hidden="true" />
+                <span class="font-semibold text-sm text-[var(--ink-primary)] group-hover:text-[var(--accent-primary-text)] transition-colors">{{ c.contactGithubLabel }}</span>
               </div>
               <ArrowUpRight class="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
             </a>
@@ -238,11 +239,11 @@ onUnmounted(() => {
               :href="`https://${profile.contactActions.linkedinValue}`"
               target="_blank"
               rel="noopener noreferrer"
-              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--accent-select)] transition-colors min-h-[44px]"
+              class="py-3.5 flex items-center justify-between gap-3 group hover:text-[var(--accent-primary-text)] transition-colors min-h-[44px]"
             >
               <div class="flex items-center gap-3">
-                <Linkedin class="w-4 h-4 text-[var(--accent-select)] shrink-0" aria-hidden="true" />
-                <span class="font-semibold text-sm text-[var(--ink-primary)] group-hover:text-[var(--accent-select)] transition-colors">{{ c.contactLinkedinLabel }}</span>
+                <Linkedin class="w-4 h-4 text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] shrink-0 transition-colors" aria-hidden="true" />
+                <span class="font-semibold text-sm text-[var(--ink-primary)] group-hover:text-[var(--accent-primary-text)] transition-colors">{{ c.contactLinkedinLabel }}</span>
               </div>
               <ArrowUpRight class="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
             </a>
@@ -273,7 +274,7 @@ onUnmounted(() => {
               enterkeyhint="next"
               :aria-invalid="Boolean(fieldErrors.name)"
               :aria-describedby="fieldErrors.name ? 'form-name-error' : undefined"
-              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 min-h-[44px] text-base md:text-sm text-[var(--ink-primary)] w-full font-medium transition-colors"
+              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-focus)] focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)] rounded-xl px-4 py-2.5 min-h-[44px] text-base md:text-sm text-[var(--ink-primary)] w-full font-medium transition-colors"
               required
             />
             <span v-if="fieldErrors.name" id="form-name-error" class="text-xs font-semibold text-[var(--accent-primary-text)]">
@@ -292,7 +293,7 @@ onUnmounted(() => {
               enterkeyhint="next"
               :aria-invalid="Boolean(fieldErrors.email)"
               :aria-describedby="fieldErrors.email ? 'form-email-error' : undefined"
-              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 min-h-[44px] text-base md:text-sm text-[var(--ink-primary)] w-full font-medium transition-colors"
+              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-focus)] focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)] rounded-xl px-4 py-2.5 min-h-[44px] text-base md:text-sm text-[var(--ink-primary)] w-full font-medium transition-colors"
               required
             />
             <span v-if="fieldErrors.email" id="form-email-error" class="text-xs font-semibold text-[var(--accent-primary-text)]">
@@ -308,7 +309,7 @@ onUnmounted(() => {
               rows="4"
               :aria-invalid="Boolean(fieldErrors.message)"
               :aria-describedby="fieldErrors.message ? 'form-message-error' : undefined"
-              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-select)] focus-visible:ring-2 focus-visible:ring-[var(--accent-select)] rounded-xl px-4 py-2.5 text-base md:text-sm text-[var(--ink-primary)] w-full font-medium resize-none transition-colors"
+              class="bg-[var(--canvas-bg)] border border-[var(--border-strong)] focus-visible:border-[var(--accent-focus)] focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)] rounded-xl px-4 py-2.5 text-base md:text-sm text-[var(--ink-primary)] w-full font-medium resize-none transition-colors"
               required
             ></textarea>
             <span v-if="fieldErrors.message" id="form-message-error" class="text-xs font-semibold text-[var(--accent-primary-text)]">

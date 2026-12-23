@@ -1,28 +1,13 @@
 export const copy = {
   id: {
     skip: 'Lewati ke konten utama',
-    coverHeadline: ['Farid Eka;', 'Software & Systems Engineer'],
+    coverHeadline: ['Farid Eka Aprilian', 'Software & Systems Engineer'],
     coverBody:
-      'Software engineer yang fokus membangun sistem web skala produksi, integrasi backend, dan AI tooling.',
+      'Membangun aplikasi web skala produksi, integrasi backend ERP, dan tooling untuk AI coding agent.',
+    heroCaptionLocation: 'Depok / Jakarta · UTC+7',
     ctaView: 'Lihat Proyek',
     ctaContact: 'Hubungi Saya',
     ctaDownloadCv: 'Unduh CV',
-
-    marqueeItems: [
-      'Sistem Web Produksi',
-      'AI Agent Tooling',
-      'Integrasi ERP & Webhook',
-      'Daemon Jaringan OpenWrt',
-      'Riset AI Neuro-Simbolik'
-    ],
-    marqueeItemsSecondary: [
-      'TypeScript',
-      'Next.js & Vue 3',
-      'NestJS & Laravel',
-      'PostgreSQL',
-      'Golang',
-      'Docker & Linux'
-    ],
 
     homeLabel: 'Beranda',
     aboutLabel: 'Tentang',
@@ -34,17 +19,17 @@ export const copy = {
     navAriaLabel: 'Navigasi utama',
     navOpenMenu: 'Buka menu navigasi',
     navCloseMenu: 'Tutup menu navigasi',
-    openCmdPaletteAria: 'Buka Quick Menu',
+    openCmdPaletteAria: 'Buka menu cari cepat',
     switchLangAria: 'Ganti bahasa ke Inggris',
     brandHomeAria: 'Beranda Farid Eka Aprilian',
     themeActiveAnnouncement: 'Tema {theme} aktif',
     themeCycleAria: 'Ubah tema tampilan (saat ini: {theme})',
 
-    availabilityStatus: 'Sedang magang · Terbuka pasca-magang & proyek baru',
+    availabilityStatus: 'Sedang magang · Terbuka untuk kolaborasi & peluang pasca-magang',
     viewModeList: 'Indeks',
     viewModeGrid: 'Galeri',
-    cmdPrompt: 'Cari proyek, skill, atau bagian halaman...',
-    cmdBadge: 'Quick Menu',
+    cmdPrompt: 'Cari proyek, keahlian, atau bagian halaman...',
+    cmdBadge: 'Cari',
     cmdCopyEmail: 'Salin Email',
     cmdMeeting: 'Jadwalkan Google Meet',
     cmdMeetingSub: 'Diskusi teknis 30 menit',
@@ -57,7 +42,7 @@ export const copy = {
     cmdKeyNavigate: 'Navigasi',
     cmdKeySelect: 'Pilih',
     cmdKeyClose: 'Tutup',
-    cmdCloseAria: 'Tutup Quick Menu',
+    cmdCloseAria: 'Tutup menu cari cepat',
     cmdGroupNav: 'Navigasi',
     cmdGroupProjects: 'Proyek',
     cmdGroupActions: 'Aksi',
@@ -65,9 +50,9 @@ export const copy = {
 
     aboutTitle: 'Tentang Saya',
     aboutBodyP1:
-      'Saya software engineer berbasis di Depok/Jakarta. Fokus kerja saya ada di arsitektur backend, pemodelan database, integrasi ERP dan webhook, serta antarmuka web yang responsif.',
+      'Saya software engineer di Depok/Jakarta. Sehari-hari saya mengerjakan arsitektur backend, pemodelan basis data, integrasi ERP dan webhook, serta antarmuka web yang responsif.',
     aboutBodyP2:
-      'Di luar proyek klien, saya mengelola library open-source untuk standar kerja AI coding agent. Bagi saya, kode yang baik itu sederhana, mudah dirawat tim, dan menyelesaikan masalah nyata.',
+      'Di luar pekerjaan klien, saya memelihara paket open-source untuk membantu AI coding agent bekerja dengan aturan rekayasa yang konsisten, serta bereksperimen dengan daemon jaringan Linux dan riset AI.',
 
     highlightsTitle: 'Sekilas Profil',
     highlights: [
@@ -99,7 +84,7 @@ export const copy = {
       {
         id: 'frontend-craft',
         title: 'Antarmuka Web',
-        focus: 'UI cepat, responsif, standar WCAG AA',
+        focus: 'Antarmuka web yang cepat, responsif, dan nyaman diakses',
         proofProjectId: 'serba-serbi',
         proofProjectTitle: 'Serba Serbi'
       },
@@ -120,7 +105,7 @@ export const copy = {
       {
         id: 'ai-agentic',
         title: 'AI Tooling',
-        focus: 'Plugin multi-host & guardrail LLM',
+        focus: 'Plugin multi-host & aturan rekayasa untuk AI coding agent',
         proofProjectId: 'agentic-senior-core',
         proofProjectTitle: 'Agentic Senior Core'
       }
@@ -150,8 +135,8 @@ export const copy = {
     drawerConstraint: 'Masalah',
     drawerDecision: 'Solusi',
     drawerOutcome: 'Hasil',
-    drawerLiveSite: 'Buka Live Site',
-    drawerViewSource: 'Lihat Source Code',
+    drawerLiveSite: 'Buka Situs',
+    drawerViewSource: 'Lihat Kode',
     drawerCloseAria: 'Tutup studi kasus',
     drawerPrev: 'Proyek Sebelumnya',
     drawerNext: 'Proyek Berikutnya',
@@ -176,28 +161,13 @@ export const copy = {
   },
   en: {
     skip: 'Skip to main content',
-    coverHeadline: ['Farid Eka;', 'Software & Systems Engineer'],
+    coverHeadline: ['Farid Eka Aprilian', 'Software & Systems Engineer'],
     coverBody:
-      'Software engineer building production web systems, backend integrations, and AI tooling.',
+      'Building production web applications, backend ERP integrations, and tooling for AI coding agents.',
+    heroCaptionLocation: 'Depok / Jakarta · UTC+7',
     ctaView: 'View Projects',
     ctaContact: 'Get in Touch',
     ctaDownloadCv: 'Download CV',
-
-    marqueeItems: [
-      'Production Web Systems',
-      'Agentic AI Tooling',
-      'ERP & Webhook Sync',
-      'OpenWrt Network Daemons',
-      'Neuro-Symbolic AI Research'
-    ],
-    marqueeItemsSecondary: [
-      'TypeScript',
-      'Next.js & Vue 3',
-      'NestJS & Laravel',
-      'PostgreSQL',
-      'Golang',
-      'Docker & Linux'
-    ],
 
     homeLabel: 'Home',
     aboutLabel: 'About',
@@ -209,17 +179,17 @@ export const copy = {
     navAriaLabel: 'Main Navigation',
     navOpenMenu: 'Open navigation menu',
     navCloseMenu: 'Close navigation menu',
-    openCmdPaletteAria: 'Open Quick Menu',
+    openCmdPaletteAria: 'Open quick search',
     switchLangAria: 'Switch language to Indonesian',
     brandHomeAria: 'Farid Eka Aprilian Home',
     themeActiveAnnouncement: '{theme} theme active',
     themeCycleAria: 'Switch display theme (current: {theme})',
 
-    availabilityStatus: 'Currently interning · Open post-internship & to new projects',
+    availabilityStatus: 'Currently interning · Open to collaborations & post-internship roles',
     viewModeList: 'Index',
     viewModeGrid: 'Gallery',
     cmdPrompt: 'Search projects, skills, or sections...',
-    cmdBadge: 'Quick Menu',
+    cmdBadge: 'Search',
     cmdCopyEmail: 'Copy Email',
     cmdMeeting: 'Schedule Google Meet',
     cmdMeetingSub: '30 min technical call',
@@ -232,7 +202,7 @@ export const copy = {
     cmdKeyNavigate: 'Navigate',
     cmdKeySelect: 'Select',
     cmdKeyClose: 'Close',
-    cmdCloseAria: 'Close Quick Menu',
+    cmdCloseAria: 'Close quick search',
     cmdGroupNav: 'Navigation',
     cmdGroupProjects: 'Projects',
     cmdGroupActions: 'Actions',
@@ -240,9 +210,9 @@ export const copy = {
 
     aboutTitle: 'About',
     aboutBodyP1:
-      'I am a software engineer based in Depok/Jakarta, working on backend architecture, database modeling, ERP and webhook integrations, and responsive web interfaces.',
+      'I am a software engineer based in Depok/Jakarta, working across backend architecture, database modeling, ERP and webhook integrations, and responsive web interfaces.',
     aboutBodyP2:
-      'Outside client work, I maintain an open-source ruleset for AI coding agents. Good code should be simple, easy for a team to maintain, and focused on real problems.',
+      'Outside client projects, I maintain an open-source ruleset for AI coding agents and explore Linux networking daemons and applied AI research.',
 
     highlightsTitle: 'Quick Profile',
     highlights: [
@@ -274,7 +244,7 @@ export const copy = {
       {
         id: 'frontend-craft',
         title: 'Web Interface',
-        focus: 'Fast, responsive UI with WCAG AA craft',
+        focus: 'Fast, responsive, and accessible web interfaces',
         proofProjectId: 'serba-serbi',
         proofProjectTitle: 'Serba Serbi'
       },
@@ -295,7 +265,7 @@ export const copy = {
       {
         id: 'ai-agentic',
         title: 'Agentic AI Tooling',
-        focus: 'Multi-host plugins & LLM engineering guardrails',
+        focus: 'Multi-host plugins & shared rulesets for AI coding agents',
         proofProjectId: 'agentic-senior-core',
         proofProjectTitle: 'Agentic Senior Core'
       }
@@ -326,7 +296,7 @@ export const copy = {
     drawerDecision: 'Approach',
     drawerOutcome: 'Result',
     drawerLiveSite: 'Live Site',
-    drawerViewSource: 'View Source',
+    drawerViewSource: 'Source Code',
     drawerCloseAria: 'Close case study',
     drawerPrev: 'Previous Project',
     drawerNext: 'Next Project',

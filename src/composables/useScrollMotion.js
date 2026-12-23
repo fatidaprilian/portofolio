@@ -1,12 +1,11 @@
 import { ref } from 'vue'
-import Lenis from '@studio-freight/lenis'
+import Lenis from 'lenis'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const scrollProgress = ref(0)
-const scrollVelocity = ref(0)
 const activeSection = ref('home')
 const isScrolled = ref(false)
 const prefersReducedMotion = ref(false)
@@ -16,9 +15,9 @@ let motionCtx = null
 let mediaQuery = null
 let resizeRaf = null
 let focusTimer = null
-let velocityDecayTimer = null
 let lockCount = 0
 let lastInnerWidth = 0
+let isActive = false
 let trackedSections = ['home', 'about', 'works', 'skills', 'experience', 'contact']
 
 const isTouchOnly = () =>
@@ -50,7 +49,6 @@ const teardownMotionEngine = () => {
     window.removeEventListener('scroll', updateNativeMetrics)
     window.removeEventListener('scroll', ScrollTrigger.update)
   }
-  scrollVelocity.value = 0
 }
 
 const buildScrollWatchers = () => {
@@ -92,21 +90,16 @@ const setupMotionEngine = () => {
   }
 
   lenis = new Lenis({
-    lerp: 0.09,
+    lerp: 0.11,
     smoothWheel: true,
-    wheelMultiplier: 0.95
+    wheelMultiplier: 0.95,
+    autoRaf: false
   })
 
-  lenis.on('scroll', ({ scroll, limit, velocity }) => {
+  lenis.on('scroll', ({ scroll, limit }) => {
     ScrollTrigger.update()
     scrollProgress.value = limit > 0 ? Math.min(1, Math.max(0, scroll / limit)) : 0
-    scrollVelocity.value = typeof velocity === 'number' ? velocity : 0
     isScrolled.value = scroll > 24
-
-    if (velocityDecayTimer) clearTimeout(velocityDecayTimer)
-    velocityDecayTimer = window.setTimeout(() => {
-      scrollVelocity.value = 0
-    }, 120)
   })
 
   gsap.ticker.add(lenisTicker)
@@ -144,6 +137,7 @@ export function useScrollMotion() {
     trackedSections = sectionIds
     if (typeof window === 'undefined') return
 
+    isActive = true
     lastInnerWidth = window.innerWidth
     ScrollTrigger.config({ ignoreMobileResize: true })
 
@@ -160,15 +154,15 @@ export function useScrollMotion() {
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
-        ScrollTrigger.refresh()
+        if (isActive) ScrollTrigger.refresh()
       })
     }
   }
 
   const refreshScrollTriggers = () => {
-    if (typeof window === 'undefined') return
+    if (typeof window === 'undefined' || !isActive) return
     requestAnimationFrame(() => {
-      ScrollTrigger.refresh()
+      if (isActive) ScrollTrigger.refresh()
     })
   }
 
@@ -179,7 +173,7 @@ export function useScrollMotion() {
     if (!target) return
 
     if (lenis && !prefersReducedMotion.value) {
-      lenis.scrollTo(target, { offset: -76, duration: 1.05 })
+      lenis.scrollTo(target, { offset: -76, duration: 1.0 })
     } else {
       const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 76)
       window.scrollTo({
@@ -202,22 +196,10 @@ export function useScrollMotion() {
     if (typeof window === 'undefined') return
     activeSection.value = 'home'
     if (lenis && !prefersReducedMotion.value) {
-      lenis.scrollTo(0, { duration: 1.0 })
+      lenis.scrollTo(0, { duration: 0.9 })
     } else {
       window.scrollTo({
         top: 0,
-        behavior: prefersReducedMotion.value ? 'auto' : 'smooth'
-      })
-    }
-  }
-
-  const scrollToY = (targetY) => {
-    if (typeof window === 'undefined') return
-    if (lenis && !prefersReducedMotion.value) {
-      lenis.scrollTo(targetY, { duration: 0.75 })
-    } else {
-      window.scrollTo({
-        top: targetY,
         behavior: prefersReducedMotion.value ? 'auto' : 'smooth'
       })
     }
@@ -241,6 +223,7 @@ export function useScrollMotion() {
   }
 
   const destroyScrollMotion = () => {
+    isActive = false
     teardownMotionEngine()
     lockCount = 0
     if (typeof document !== 'undefined') {
@@ -249,10 +232,6 @@ export function useScrollMotion() {
     if (focusTimer) {
       clearTimeout(focusTimer)
       focusTimer = null
-    }
-    if (velocityDecayTimer) {
-      clearTimeout(velocityDecayTimer)
-      velocityDecayTimer = null
     }
     if (resizeRaf) {
       cancelAnimationFrame(resizeRaf)
@@ -273,14 +252,12 @@ export function useScrollMotion() {
 
   return {
     scrollProgress,
-    scrollVelocity,
     activeSection,
     isScrolled,
     prefersReducedMotion,
     initScrollMotion,
     scrollToSection,
     scrollToTop,
-    scrollToY,
     lockScroll,
     unlockScroll,
     refreshScrollTriggers,

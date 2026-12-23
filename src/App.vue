@@ -8,7 +8,6 @@ import { runThemeTransition } from './composables/useThemeTransition'
 
 import Navbar from './components/layout/Navbar.vue'
 import Hero from './components/sections/Hero.vue'
-import KineticMarquee from './components/sections/KineticMarquee.vue'
 import About from './components/sections/About.vue'
 import Works from './components/sections/Works.vue'
 import Skills from './components/sections/Skills.vue'
@@ -160,8 +159,8 @@ onUnmounted(() => {
 
 <template>
   <a
-    href="#home"
-    class="sr-only focus:not-sr-only fixed top-4 left-4 z-[250] bg-[var(--ink-primary)] text-[var(--ink-inverse)] px-4 py-2 rounded-lg font-semibold focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2"
+    href="#main-content"
+    class="sr-only focus:not-sr-only fixed top-4 left-4 z-[250] bg-[var(--ink-primary)] text-[var(--ink-inverse)] px-4 py-2 rounded-lg font-semibold focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)] focus-visible:ring-offset-2"
   >
     {{ c.skip }}
   </a>
@@ -184,10 +183,8 @@ onUnmounted(() => {
     @openCmdPalette="isCommandPaletteOpen = true"
   />
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)]">
     <Hero :c="c" @goToSection="scrollToSection" />
-
-    <KineticMarquee :items="c.marqueeItems" :secondaryItems="c.marqueeItemsSecondary" />
 
     <About :c="c" />
 
@@ -200,7 +197,7 @@ onUnmounted(() => {
     <Contact :c="c" :profile="profile" />
   </main>
 
-  <Footer :c="c" :currentYear="currentYear" @scrollToTop="scrollToTop" />
+  <Footer :c="c" :profile="profile" :currentYear="currentYear" @scrollToTop="scrollToTop" />
 
   <Transition name="drawer-slide">
     <SpecDrawer

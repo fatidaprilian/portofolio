@@ -61,7 +61,7 @@ const labels = computed(() =>
           type="button"
           :aria-pressed="scenario === 'pass'"
           :class="[
-            'min-h-[32px] sm:min-h-[26px] px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-[10px] font-semibold transition-colors',
+            'min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-[10px] font-semibold transition-colors',
             scenario === 'pass'
               ? 'bg-[var(--accent-verify)] text-[var(--ink-on-verify)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -74,7 +74,7 @@ const labels = computed(() =>
           type="button"
           :aria-pressed="scenario === 'veto'"
           :class="[
-            'min-h-[32px] sm:min-h-[26px] px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-[10px] font-semibold transition-colors',
+            'min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-[10px] font-semibold transition-colors',
             scenario === 'veto'
               ? 'bg-[var(--accent-primary)] text-[var(--ink-on-accent)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'

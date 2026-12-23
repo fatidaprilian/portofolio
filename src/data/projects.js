@@ -4,11 +4,10 @@ const projectSource = [
     year: '2026',
     id: 'jakarta-scooter-shop',
     type: 'featured',
-    accent: 'clay',
     link: 'https://jakartascootershop.com',
     liveUrl: 'https://jakartascootershop.com',
     screenshot: '/vespasite.png',
-    flagshipMetrics: {
+    architectureSpecs: {
       id: [
         { value: 'Real-Time', label: 'Integrasi Accurate ERP' },
         { value: 'Atomik', label: 'Reservasi Stok & Webhook' },
@@ -59,7 +58,6 @@ const projectSource = [
     year: '2026',
     id: 'agentic-senior-core',
     type: 'featured',
-    accent: 'copper',
     link: 'https://github.com/fatidaprilian/Agentic-Senior-Core',
     liveUrl: 'https://www.npmjs.com/package/@ryuenn3123/agentic-senior-core',
     screenshot: '/agenticsenior.png',
@@ -115,7 +113,6 @@ const projectSource = [
     year: '2025',
     id: 'digital-credential-platform',
     type: 'standard',
-    accent: 'bark',
     schematic: 'credential-chain',
     link: 'https://github.com/fatidaprilian/digital-credential-platform',
     role: {
@@ -157,7 +154,6 @@ const projectSource = [
     year: '2026',
     id: 'serba-serbi',
     type: 'standard',
-    accent: 'copper',
     link: 'https://github.com/fatidaprilian/serbaserbi',
     liveUrl: 'https://serbaserbi.faridekaaprilian.dev/',
     screenshot: '/serbaserbi.jpeg',
@@ -200,7 +196,6 @@ const projectSource = [
     year: '2026',
     id: 'aura-sqm',
     type: 'standard',
-    accent: 'bark',
     schematic: 'aura-sqm',
     link: 'https://github.com/fatidaprilian/aura-sqm',
     role: {
@@ -234,7 +229,6 @@ const projectSource = [
     year: '2026',
     id: 'neuro-symbolic-ai-trading',
     type: 'standard',
-    accent: 'copper',
     schematic: 'neuro-symbolic',
     link: 'https://github.com/fatidaprilian/NeuroSymbolicAITrading',
     role: {
@@ -281,13 +275,13 @@ export const getProjectsByLanguage = (language = 'id') => {
     year: projectItem.year,
     id: projectItem.id,
     type: projectItem.type,
-    accent: projectItem.accent,
     link: projectItem.link,
     liveUrl: projectItem.liveUrl ?? null,
     screenshot: projectItem.screenshot ?? null,
     schematic: projectItem.schematic ?? null,
     installCmd: projectItem.installCmd ?? null,
     flagshipMetrics: projectItem.flagshipMetrics?.[supportedLanguage] ?? [],
+    architectureSpecs: projectItem.architectureSpecs?.[supportedLanguage] ?? [],
     tags: projectItem.tags,
     role: projectItem.role[supportedLanguage],
     summary: projectItem.summary[supportedLanguage],

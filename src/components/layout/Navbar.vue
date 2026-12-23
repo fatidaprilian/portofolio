@@ -24,6 +24,7 @@ const pillStyle = ref({
 
 let resizeObserver = null
 let desktopMedia = null
+let isMounted = false
 const onDesktopMediaChange = (e) => {
   if (e.matches && mobileMenuOpen.value) {
     mobileMenuOpen.value = false
@@ -98,9 +99,12 @@ onMounted(() => {
     shortcutHint.value = '⌘K'
   }
 
+  isMounted = true
   updatePillPosition()
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(updatePillPosition)
+    document.fonts.ready.then(() => {
+      if (isMounted) updatePillPosition()
+    })
   }
   if (navRef.value && typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver(updatePillPosition)
@@ -113,6 +117,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  isMounted = false
   window.removeEventListener('keydown', onKeyDown)
   if (resizeObserver) {
     resizeObserver.disconnect()
@@ -128,25 +133,14 @@ onUnmounted(() => {
 
 <template>
   <header class="top-nav" :data-scrolled="isScrolled" role="banner">
-    <div class="flex items-center gap-3 sm:gap-4">
+    <div class="flex items-center">
       <button
         type="button"
-        class="font-black text-base sm:text-lg tracking-[-0.04em] text-[var(--ink-primary)] flex items-center gap-0.5 min-h-[44px] whitespace-nowrap shrink-0"
+        class="font-extrabold text-[15px] sm:text-base tracking-[-0.03em] text-[var(--ink-primary)] flex items-center min-h-[44px] whitespace-nowrap shrink-0"
         @click="navigateTo('home')"
         :aria-label="c.brandHomeAria"
       >
-        <span>FARID EKA</span><span class="text-[var(--accent-primary-text)] font-black text-xl leading-none">;</span>
-      </button>
-
-      <button
-        type="button"
-        class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 min-h-[38px] rounded-full bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
-        @click="emit('openCmdPalette')"
-        :aria-label="c.openCmdPaletteAria"
-      >
-        <Search class="w-3.5 h-3.5 text-[var(--accent-primary-text)]" aria-hidden="true" />
-        <span class="font-semibold text-[var(--ink-primary)]">{{ c.cmdBadge }}</span>
-        <kbd class="font-mono text-[10px] font-semibold bg-[var(--surface-subtle)] border border-[var(--border-hairline)] px-1.5 py-0.5 rounded-full text-[var(--ink-muted)]">{{ shortcutHint }}</kbd>
+        <span>Farid Eka</span>
       </button>
     </div>
 
@@ -175,11 +169,13 @@ onUnmounted(() => {
     <div class="flex items-center gap-1.5 sm:gap-2">
       <button
         type="button"
-        class="sm:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full bg-[var(--surface-panel)] border border-[var(--border-hairline)] text-[var(--ink-primary)]"
+        class="inline-flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] md:min-h-[38px] md:min-w-0 md:px-3 md:py-1.5 rounded-full bg-[var(--surface-panel)] hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
         @click="emit('openCmdPalette')"
         :aria-label="c.openCmdPaletteAria"
       >
-        <Search class="w-4 h-4 text-[var(--accent-primary-text)]" aria-hidden="true" />
+        <Search class="w-4 h-4 md:w-3.5 md:h-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
+        <span class="hidden md:inline font-medium">{{ c.cmdBadge }}</span>
+        <kbd class="hidden md:inline font-mono text-[10px] font-medium bg-[var(--surface-subtle)] border border-[var(--border-hairline)] px-1.5 py-0.5 rounded-full text-[var(--ink-muted)]">{{ shortcutHint }}</kbd>
       </button>
 
       <button
@@ -188,9 +184,9 @@ onUnmounted(() => {
         @click="cycleTheme($event)"
         :aria-label="themeCycleAriaLabel"
       >
-        <Monitor v-if="themePref === 'auto'" class="w-3.5 h-3.5 text-[var(--accent-select)]" aria-hidden="true" />
-        <Sun v-else-if="themePref === 'light'" class="w-3.5 h-3.5 text-[var(--accent-primary-text)]" aria-hidden="true" />
-        <Moon v-else class="w-3.5 h-3.5 text-[var(--accent-verify-text)]" aria-hidden="true" />
+        <Monitor v-if="themePref === 'auto'" class="w-3.5 h-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
+        <Sun v-else-if="themePref === 'light'" class="w-3.5 h-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
+        <Moon v-else class="w-3.5 h-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
         <span>{{ currentThemeLabel }}</span>
       </button>
 
@@ -282,8 +278,8 @@ onUnmounted(() => {
             :class="[
               'min-h-[44px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors',
               themePref === 'auto'
-                ? 'bg-[var(--accent-select)] text-[var(--ink-on-select)]'
-                : 'text-[var(--ink-muted)]'
+                ? 'bg-[var(--ink-primary)] text-[var(--ink-inverse)]'
+                : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
             ]"
             @click="onThemeSelect('auto', $event)"
           >
@@ -294,8 +290,8 @@ onUnmounted(() => {
             :class="[
               'min-h-[44px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors',
               themePref === 'light'
-                ? 'bg-[var(--accent-primary)] text-[var(--ink-on-accent)]'
-                : 'text-[var(--ink-muted)]'
+                ? 'bg-[var(--ink-primary)] text-[var(--ink-inverse)]'
+                : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
             ]"
             @click="onThemeSelect('light', $event)"
           >
@@ -306,8 +302,8 @@ onUnmounted(() => {
             :class="[
               'min-h-[44px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors',
               themePref === 'dark'
-                ? 'bg-[var(--accent-verify)] text-[var(--ink-on-verify)]'
-                : 'text-[var(--ink-muted)]'
+                ? 'bg-[var(--ink-primary)] text-[var(--ink-inverse)]'
+                : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
             ]"
             @click="onThemeSelect('dark', $event)"
           >

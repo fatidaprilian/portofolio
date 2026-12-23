@@ -193,22 +193,22 @@ onUnmounted(() => {
               </span>
             </div>
 
-            <!-- Key Highlights (Key Points) -->
-            <div v-if="activeProject.keyPoints?.length" class="flex flex-col gap-2.5">
-              <h3 class="font-mono text-xs font-semibold text-[var(--ink-muted)]">
-                {{ c.drawerKeyPointsTitle }}
-              </h3>
-              <ul class="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/55 p-4">
-                <li
-                  v-for="point in activeProject.keyPoints"
-                  :key="point"
-                  class="flex items-start gap-2.5 text-sm text-[var(--ink-primary)] leading-relaxed"
-                >
-                  <CheckCircle2 class="w-4 h-4 text-[var(--accent-verify-text)] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{{ point }}</span>
-                </li>
-              </ul>
-            </div>
+            <!-- Numeric Benchmark Strip (when present) -->
+            <dl
+              v-if="activeProject.flagshipMetrics?.length"
+              class="grid grid-cols-3 border-y border-[var(--border-hairline)] divide-x divide-[var(--border-hairline)] py-3"
+            >
+              <div
+                v-for="metric in activeProject.flagshipMetrics"
+                :key="metric.label"
+                class="px-3 first:pl-0 last:pr-0"
+              >
+                <dt class="font-mono text-[11px] text-[var(--ink-muted)]">{{ metric.label }}</dt>
+                <dd class="mt-0.5 text-base sm:text-lg font-bold font-mono tabular-nums text-[var(--ink-primary)]">
+                  {{ metric.value }}
+                </dd>
+              </div>
+            </dl>
 
             <!-- Case Study Steps -->
             <div v-if="activeProject.caseStudy" class="flex flex-col gap-3">
@@ -226,7 +226,7 @@ onUnmounted(() => {
                 </li>
 
                 <li v-if="activeProject.caseStudy.decision" class="py-4 flex flex-col gap-1.5">
-                  <span class="font-mono text-xs font-semibold text-[var(--accent-select)]">
+                  <span class="font-mono text-xs font-semibold text-[var(--ink-primary)]">
                     {{ c.drawerDecision }}
                   </span>
                   <p class="text-[var(--ink-muted)] text-sm sm:text-base leading-relaxed">
@@ -243,6 +243,23 @@ onUnmounted(() => {
                   </p>
                 </li>
               </ol>
+            </div>
+
+            <!-- Fallback Key Highlights only when no structured Case Study exists -->
+            <div v-else-if="activeProject.keyPoints?.length" class="flex flex-col gap-2.5">
+              <h3 class="font-mono text-xs font-semibold text-[var(--ink-muted)]">
+                {{ c.drawerKeyPointsTitle }}
+              </h3>
+              <ul class="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/55 p-4">
+                <li
+                  v-for="point in activeProject.keyPoints"
+                  :key="point"
+                  class="flex items-start gap-2.5 text-sm text-[var(--ink-primary)] leading-relaxed"
+                >
+                  <CheckCircle2 class="w-4 h-4 text-[var(--accent-verify-text)] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{{ point }}</span>
+                </li>
+              </ul>
             </div>
 
             <div class="mt-2 flex flex-col sm:flex-row gap-3 pt-2">

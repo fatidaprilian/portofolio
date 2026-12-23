@@ -244,7 +244,7 @@ onUnmounted(() => {
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 pt-8 border-t border-[var(--border-hairline)]">
       <div v-if="profile.educationItems?.length" class="flex flex-col gap-4">
         <div class="flex items-center gap-2">
-          <GraduationCap class="w-5 h-5 text-[var(--accent-primary-text)]" aria-hidden="true" />
+          <GraduationCap class="w-5 h-5 text-[var(--ink-muted)]" aria-hidden="true" />
           <h3 class="text-xl sm:text-2xl font-extrabold text-[var(--ink-primary)] tracking-tight">
             {{ c.educationTitle || profile.educationLabel }}
           </h3>
@@ -270,7 +270,7 @@ onUnmounted(() => {
 
       <div v-if="profile.certificationsItems?.length" class="flex flex-col gap-4">
         <div class="flex items-center gap-2">
-          <Award class="w-5 h-5 text-[var(--accent-select)]" aria-hidden="true" />
+          <Award class="w-5 h-5 text-[var(--ink-muted)]" aria-hidden="true" />
           <h3 class="text-xl sm:text-2xl font-extrabold text-[var(--ink-primary)] tracking-tight">
             {{ c.certificationsTitle || profile.certificationsLabel }}
           </h3>
@@ -296,7 +296,7 @@ onUnmounted(() => {
                 :href="cert.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[30px] px-3 py-1.5 sm:px-2 sm:py-1 rounded-full sm:rounded-md font-mono text-xs font-semibold text-[var(--accent-select)] hover:underline"
+                class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[30px] px-3 py-1.5 sm:px-2 sm:py-1 rounded-full sm:rounded-md font-mono text-xs font-semibold text-[var(--ink-primary)] underline decoration-[var(--border-strong)] hover:decoration-[var(--ink-primary)]"
               >
                 <span>{{ c.verifyCredentialLabel }}</span>
                 <ExternalLink class="w-3.5 h-3.5" aria-hidden="true" />

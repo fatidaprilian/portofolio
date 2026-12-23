@@ -18,7 +18,7 @@ const techMap = {
   'frontend-craft': ['Next.js', 'Vue 3', 'React', 'TypeScript', 'Tailwind CSS', 'GSAP'],
   'backend-distributed': ['NestJS', 'Laravel', 'FastAPI', 'PostgreSQL', 'Prisma', 'Redis', 'Webhooks'],
   'systems-kernel': ['Go', 'OpenWrt', 'Linux tc', 'SQM QoS', 'Embedded Linux'],
-  'ai-agentic': ['TypeScript', 'Multi-Host Plugins', 'Prompt Protocols', 'AST Tooling', 'AI Guardrails']
+  'ai-agentic': ['TypeScript', 'Multi-Host Plugins', 'Prompt Protocols', 'AST Tooling', 'Engineering Rulesets']
 }
 
 const runtimeStrip = ['TypeScript', 'JavaScript', 'Go', 'Python', 'PHP', 'SQL', 'PostgreSQL', 'Docker', 'Linux']
@@ -89,7 +89,7 @@ onUnmounted(() => {
       >
         <span
           aria-hidden="true"
-          class="hidden md:block absolute left-0 top-3 bottom-3 w-[2.5px] rounded-full bg-[var(--accent-select)] origin-top scale-y-0 group-hover:scale-y-100 group-focus-within:scale-y-100 transition-transform duration-200"
+          class="hidden md:block absolute left-0 top-3 bottom-3 w-[2px] rounded-full bg-[var(--accent-primary)] origin-top scale-y-0 group-hover:scale-y-100 group-focus-within:scale-y-100 transition-transform duration-200"
         />
 
         <div class="md:col-span-4 min-w-0 w-full">
@@ -117,7 +117,7 @@ onUnmounted(() => {
           <button
             v-if="item.proofProjectId"
             type="button"
-            class="w-full md:w-auto min-h-[44px] md:min-h-[38px] inline-flex items-center justify-between md:justify-center gap-2 px-3.5 py-2 md:py-1.5 rounded-xl md:rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] md:bg-[var(--surface-panel)] hover:bg-[var(--accent-select)] hover:text-[var(--ink-on-select)] hover:border-transparent text-[var(--ink-primary)] font-mono text-xs font-semibold transition-colors"
+            class="w-full md:w-auto min-h-[44px] md:min-h-[38px] inline-flex items-center justify-between md:justify-center gap-2 px-3.5 py-2 md:py-1.5 rounded-xl md:rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] md:bg-[var(--surface-panel)] hover:bg-[var(--ink-primary)] hover:text-[var(--ink-inverse)] hover:border-transparent text-[var(--ink-primary)] font-mono text-xs font-semibold transition-colors"
             :aria-label="`${c.skillsProofAria} ${item.proofProjectTitle}`"
             @click="openProofProject(item.proofProjectId)"
           >

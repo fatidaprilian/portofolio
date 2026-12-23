@@ -2,15 +2,18 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import {
   ArrowRight,
+  Briefcase,
   Check,
-  Compass,
   Download,
   FolderGit2,
+  Home,
   Languages,
+  Layers,
   Mail,
   Moon,
   Search,
   Sun,
+  User,
   Video,
   X
 } from 'lucide-vue-next'
@@ -43,11 +46,11 @@ let copyTimer = null
 let previousFocus = null
 
 const sections = [
-  { id: 'home', labelKey: 'homeLabel', icon: Compass },
-  { id: 'about', labelKey: 'aboutLabel', icon: Compass },
+  { id: 'home', labelKey: 'homeLabel', icon: Home },
+  { id: 'about', labelKey: 'aboutLabel', icon: User },
   { id: 'works', labelKey: 'worksLabel', icon: FolderGit2 },
-  { id: 'skills', labelKey: 'skillsLabel', icon: Compass },
-  { id: 'experience', labelKey: 'experienceLabel', icon: Compass },
+  { id: 'skills', labelKey: 'skillsLabel', icon: Layers },
+  { id: 'experience', labelKey: 'experienceLabel', icon: Briefcase },
   { id: 'contact', labelKey: 'contactLabel', icon: Mail }
 ]
 
@@ -153,7 +156,8 @@ const filteredItems = computed(() => {
       sublabel: `${props.c.cmdThemeCurrentPrefix} ${currentThemeLabel}`,
       icon: props.themePref === 'dark' ? Sun : Moon,
       action: (event) => {
-        const next = props.themePref === 'dark' ? 'light' : 'dark'
+        const order = ['auto', 'light', 'dark']
+        const next = order[(order.indexOf(props.themePref) + 1) % order.length]
         emit('applyTheme', next, event)
       }
     },
@@ -300,7 +304,7 @@ onUnmounted(() => {
         @click.stop
       >
         <div class="relative flex items-center px-3.5 sm:px-4 py-2.5 sm:py-3 border-b border-[var(--border-hairline)] bg-[var(--canvas-bg)] shrink-0">
-          <Search class="w-4 h-4 text-[var(--accent-select)] shrink-0 mr-3" aria-hidden="true" />
+          <Search class="w-4 h-4 text-[var(--ink-muted)] shrink-0 mr-3" aria-hidden="true" />
           <input
             ref="inputRef"
             id="cmd-palette-title"
@@ -352,7 +356,7 @@ onUnmounted(() => {
                 :class="[
                   'group w-full text-left flex items-center justify-between min-h-[48px] px-3 py-2.5 rounded-xl cursor-pointer border transition-colors duration-150',
                   selectedIndex === index
-                    ? 'bg-[var(--accent-select)] text-[var(--ink-on-select)] border-transparent'
+                    ? 'bg-[var(--ink-primary)] text-[var(--ink-inverse)] border-transparent'
                     : 'text-[var(--ink-primary)] bg-[var(--surface-panel)] border-transparent hover:bg-[var(--surface-subtle)]'
                 ]"
                 role="option"
@@ -366,7 +370,7 @@ onUnmounted(() => {
                     aria-hidden="true"
                     :class="[
                       'w-4 h-4 shrink-0 transition-colors',
-                      selectedIndex === index ? 'text-[var(--ink-on-select)]' : 'text-[var(--accent-select)]'
+                      selectedIndex === index ? 'text-[var(--ink-inverse)]' : 'text-[var(--ink-muted)]'
                     ]"
                   />
                   <div class="flex flex-col min-w-0">
@@ -374,7 +378,7 @@ onUnmounted(() => {
                     <span
                       :class="[
                         'text-xs truncate leading-tight font-mono',
-                        selectedIndex === index ? 'text-[var(--ink-on-select)]' : 'text-[var(--ink-muted)]'
+                        selectedIndex === index ? 'text-[var(--ink-inverse)]/80' : 'text-[var(--ink-muted)]'
                       ]"
                     >
                       {{ item.sublabel }}
@@ -388,7 +392,7 @@ onUnmounted(() => {
                     :class="[
                       'font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full border tabular-nums',
                       selectedIndex === index
-                        ? 'border-[var(--ink-on-select)]/30 bg-[var(--ink-on-select)]/10 text-[var(--ink-on-select)]'
+                        ? 'border-[var(--ink-inverse)]/30 bg-[var(--ink-inverse)]/10 text-[var(--ink-inverse)]'
                         : 'border-[var(--border-hairline)] text-[var(--ink-primary)] bg-[var(--surface-subtle)]'
                     ]"
                   >

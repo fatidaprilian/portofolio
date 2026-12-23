@@ -2,42 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Atelier Paper (Light) & Obsidian Studio (Dark) — Figma Spatial Studio × Swiss Editorial */
+/* Warm Paper (Light) & Graphite Studio (Dark) */
 
 @layer base {
   :root {
-    --canvas-bg: #F5F4F0;
+    --canvas-bg: #F7F6F2;
     --surface-panel: #FFFFFF;
-    --surface-subtle: #ECEAE3;
-    --surface-sunken: #E4E1D8;
-    --surface-glass: rgba(245, 244, 240, 0.82);
+    --surface-subtle: #EFEDE7;
+    --surface-sunken: #E6E3DA;
+    --surface-glass: rgba(247, 246, 242, 0.86);
 
-    --border-hairline: rgba(17, 17, 20, 0.11);
-    --border-strong: rgba(17, 17, 20, 0.24);
+    --border-hairline: rgba(20, 20, 19, 0.11);
+    --border-strong: rgba(20, 20, 19, 0.24);
 
-    --ink-primary: #111114;
-    --ink-muted: #52525B;
-    --ink-subtle: #666672;
+    --ink-primary: #141413;
+    --ink-muted: #55544F;
+    --ink-subtle: #6E6C66;
     --ink-inverse: #FFFFFF;
 
-    --accent-primary: #E03A1E;
-    --accent-primary-hover: #C22C12;
-    --accent-primary-text: #BF2A10;
+    --accent-primary: #C83A1E;
+    --accent-primary-hover: #A82E16;
+    --accent-primary-text: #B52F15;
     --ink-on-accent: #FFFFFF;
 
-    --accent-select: #1D4ED8;
-    --accent-select-soft: rgba(29, 78, 216, 0.10);
-    --ink-on-select: #FFFFFF;
+    --accent-focus: #1D4ED8;
+    --ink-on-focus: #FFFFFF;
 
     --accent-verify: #0F766E;
     --accent-verify-text: #0F766E;
-    --accent-verify-soft: rgba(15, 118, 110, 0.10);
+    --accent-verify-soft: rgba(15, 118, 110, 0.09);
     --ink-on-verify: #FFFFFF;
 
     --accent-warn: #B45309;
     --accent-warn-soft: rgba(180, 83, 9, 0.12);
 
-    --grid-line: rgba(17, 17, 20, 0.045);
+    --grain-opacity: 0.025;
 
     --status-success-bg: #ECFDF5;
     --status-success-text: #065F46;
@@ -51,8 +50,8 @@
     --status-error-text: #991B1B;
     --status-error-border: #EF4444;
 
-    --shadow-surface: 0 1px 2px rgba(17, 17, 20, 0.05), 0 8px 24px -12px rgba(17, 17, 20, 0.08);
-    --shadow-float: 0 18px 44px -12px rgba(17, 17, 20, 0.20), 0 2px 6px rgba(17, 17, 20, 0.06);
+    --shadow-surface: 0 1px 2px rgba(20, 20, 19, 0.05), 0 8px 24px -14px rgba(20, 20, 19, 0.08);
+    --shadow-float: 0 18px 44px -14px rgba(20, 20, 19, 0.18), 0 2px 6px rgba(20, 20, 19, 0.06);
 
     --font-system: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
     --font-spec: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -62,38 +61,37 @@
   }
 
   [data-theme="dark"] {
-    --canvas-bg: #0B0B0D;
-    --surface-panel: #131317;
-    --surface-subtle: #1A1A20;
-    --surface-sunken: #070709;
-    --surface-glass: rgba(11, 11, 13, 0.80);
+    --canvas-bg: #0D0D0F;
+    --surface-panel: #151518;
+    --surface-subtle: #1D1D21;
+    --surface-sunken: #08080A;
+    --surface-glass: rgba(13, 13, 15, 0.84);
 
     --border-hairline: rgba(255, 255, 255, 0.10);
     --border-strong: rgba(255, 255, 255, 0.22);
 
-    --ink-primary: #F4F4F6;
-    --ink-muted: #A1A1AA;
-    --ink-subtle: #8C8C98;
-    --ink-inverse: #0B0B0D;
+    --ink-primary: #F3F2EE;
+    --ink-muted: #A3A19B;
+    --ink-subtle: #8A8882;
+    --ink-inverse: #0D0D0F;
 
-    --accent-primary: #FF5A3D;
-    --accent-primary-hover: #FF7157;
-    --accent-primary-text: #FF785E;
-    --ink-on-accent: #0B0B0D;
+    --accent-primary: #FF6347;
+    --accent-primary-hover: #FF7B63;
+    --accent-primary-text: #FF7A61;
+    --ink-on-accent: #0D0D0F;
 
-    --accent-select: #60A5FA;
-    --accent-select-soft: rgba(96, 165, 250, 0.14);
-    --ink-on-select: #0B0B0D;
+    --accent-focus: #60A5FA;
+    --ink-on-focus: #0D0D0F;
 
     --accent-verify: #34D399;
     --accent-verify-text: #34D399;
     --accent-verify-soft: rgba(52, 211, 153, 0.12);
-    --ink-on-verify: #0B0B0D;
+    --ink-on-verify: #0D0D0F;
 
     --accent-warn: #FBBF24;
     --accent-warn-soft: rgba(251, 191, 36, 0.14);
 
-    --grid-line: rgba(255, 255, 255, 0.038);
+    --grain-opacity: 0.03;
 
     --status-success-bg: #052E22;
     --status-success-text: #A7F3D0;
@@ -107,8 +105,8 @@
     --status-error-text: #FECACA;
     --status-error-border: #F87171;
 
-    --shadow-surface: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px -16px rgba(0, 0, 0, 0.55);
-    --shadow-float: 0 24px 60px -14px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --shadow-surface: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px -18px rgba(0, 0, 0, 0.52);
+    --shadow-float: 0 24px 60px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
 
     color-scheme: dark;
   }
@@ -135,7 +133,7 @@
     position: relative;
   }
 
-  /* Architectural 48px drafting grid faded radially so the canvas breathes */
+  /* Subtle matte paper-grain texture for tactile warmth without visual noise */
   body::before {
     content: '';
     position: fixed;
@@ -144,12 +142,10 @@
     height: 100%;
     pointer-events: none;
     z-index: 0;
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 48px 48px;
-    -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, black 15%, transparent 100%);
-    mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, black 15%, transparent 100%);
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
   }
 
   h1, h2, h3, h4, p, blockquote, figure {
@@ -170,14 +166,14 @@
   input:focus-visible,
   textarea:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid var(--accent-select);
+    outline: 2px solid var(--accent-focus);
     outline-offset: 3px;
     border-radius: 6px;
   }
 
   ::selection {
-    background: var(--accent-select);
-    color: var(--ink-on-select);
+    background: var(--accent-focus);
+    color: var(--ink-on-focus);
   }
 
   img {
@@ -203,29 +199,29 @@
 
 @layer components {
   .section-container {
-    max-width: 1260px;
+    max-width: 1220px;
     margin: 0 auto;
-    padding: clamp(44px, 6.5vw, 108px) clamp(16px, 4.5vw, 44px);
+    padding: clamp(44px, 6.2vw, 100px) clamp(16px, 4.5vw, 44px);
     position: relative;
     z-index: 2;
   }
 
   .display-hero {
     font-family: var(--font-system);
-    font-size: clamp(2.25rem, 8.2vw, 6.4rem);
+    font-size: clamp(2.15rem, 6.4vw, 4.85rem);
     font-weight: 800;
-    line-height: 0.96;
-    letter-spacing: -0.045em;
+    line-height: 1.01;
+    letter-spacing: -0.04em;
     color: var(--ink-primary);
     text-wrap: balance;
   }
 
   .display-section {
     font-family: var(--font-system);
-    font-size: clamp(1.75rem, 4.2vw, 3.6rem);
+    font-size: clamp(1.75rem, 3.8vw, 3.1rem);
     font-weight: 800;
-    line-height: 1.04;
-    letter-spacing: -0.038em;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
     color: var(--ink-primary);
     text-wrap: balance;
   }
@@ -234,11 +230,10 @@
     font-family: var(--font-editorial);
     font-style: italic;
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     font-variation-settings: "SOFT" 50, "opsz" 72;
   }
 
-  /* Studio Action Controls — GPU transform + background-color only */
   .btn-studio-primary {
     display: inline-flex;
     align-items: center;
@@ -246,14 +241,13 @@
     gap: 8px;
     background: var(--accent-primary);
     color: var(--ink-on-accent);
-    font-weight: 700;
+    font-weight: 650;
     font-size: 14px;
     padding: 11px 22px;
     border-radius: 9999px;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
-    will-change: transform;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
   }
   .btn-studio-primary:active:not(:disabled) {
     transform: translate3d(0, 1px, 0);
@@ -276,14 +270,12 @@
     border-radius: 9999px;
     border: 1px solid var(--border-strong);
     cursor: pointer;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease;
-    will-change: transform;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease;
   }
   .btn-studio-secondary:active:not(:disabled) {
     transform: translate3d(0, 1px, 0);
   }
 
-  /* Single-elevation Architectural Panels */
   .studio-panel {
     background: var(--surface-panel);
     border: 1px solid var(--border-hairline);
@@ -296,7 +288,7 @@
     border: 1px solid var(--border-hairline);
     border-radius: 14px;
     box-shadow: var(--shadow-surface);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
   }
 
   .studio-tag {
@@ -312,44 +304,6 @@
     color: var(--ink-primary);
   }
 
-  /* Figma Cobalt Selection Frame + 4 Corner Anchor Handles */
-  .figma-frame {
-    position: relative;
-    transition: border-color 0.2s ease;
-  }
-  .figma-frame::after {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    border: 1.5px solid var(--accent-select);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-    z-index: 20;
-  }
-  .figma-frame:focus-within::after,
-  .figma-frame[data-selected="true"]::after {
-    opacity: 1;
-  }
-
-  .figma-handle {
-    position: absolute;
-    width: 7px;
-    height: 7px;
-    background: var(--surface-panel);
-    border: 1.5px solid var(--accent-select);
-    border-radius: 1px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-    z-index: 21;
-  }
-  .figma-frame:focus-within .figma-handle,
-  .figma-frame[data-selected="true"] .figma-handle {
-    opacity: 1;
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .btn-studio-primary:hover:not(:disabled) {
       transform: translate3d(0, -1px, 0);
@@ -362,17 +316,10 @@
     }
     .studio-panel-interactive:hover {
       transform: translate3d(0, -2px, 0);
-      border-color: var(--accent-select);
-    }
-    .figma-frame:hover::after {
-      opacity: 1;
-    }
-    .figma-frame:hover .figma-handle {
-      opacity: 1;
+      border-color: var(--border-strong);
     }
   }
 
-  /* Navigation Header & GPU Progress Bar */
   .top-nav {
     position: sticky;
     top: 0;
@@ -417,7 +364,6 @@
     color: var(--ink-primary);
   }
 
-  /* Timeline Spine */
   .timeline-spine-track {
     position: absolute;
     top: 10px;
