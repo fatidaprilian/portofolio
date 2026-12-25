@@ -65,6 +65,7 @@ export const copy = {
     worksTitle: 'Proyek Pilihan',
     worksFlagshipLabel: 'Proyek Utama',
     worksCmdCopied: 'Perintah tersalin!',
+    worksCopyCmdAria: 'Salin perintah instalasi',
     worksSlidePrev: 'Proyek sebelumnya',
     worksSlideNext: 'Proyek berikutnya',
     ctaDetails: 'Baca Studi Kasus',
@@ -143,6 +144,7 @@ export const copy = {
 
     backToTop: 'Kembali ke atas',
     footerBackToTopAria: 'Kembali ke atas halaman',
+    footerLinksAria: 'Tautan sosial dan kontak',
     verifyCredentialLabel: 'Verifikasi Kredensial',
     verifyRoleAria: 'Verifikasi kredensial',
     themeLabels: { auto: 'Otomatis', light: 'Terang', dark: 'Gelap' },
@@ -225,6 +227,7 @@ export const copy = {
     worksTitle: 'Selected Projects',
     worksFlagshipLabel: 'Featured',
     worksCmdCopied: 'Command Copied!',
+    worksCopyCmdAria: 'Copy install command',
     worksSlidePrev: 'Previous project',
     worksSlideNext: 'Next project',
     ctaDetails: 'Read Case Study',
@@ -303,6 +306,7 @@ export const copy = {
 
     backToTop: 'Back to top',
     footerBackToTopAria: 'Scroll back to top',
+    footerLinksAria: 'Social and contact links',
     verifyCredentialLabel: 'Verify Credential',
     verifyRoleAria: 'Verify credential',
     themeLabels: { auto: 'Auto', light: 'Light', dark: 'Dark' },

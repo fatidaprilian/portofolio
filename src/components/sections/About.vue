@@ -31,7 +31,8 @@ onMounted(() => {
         scrollTrigger: {
           trigger: prose,
           start: 'top 88%',
-          once: true
+          once: true,
+          fastScrollEnd: true
         }
       })
     }

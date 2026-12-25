@@ -91,7 +91,7 @@ const labels = computed(() =>
       :aria-label="mode === 'raw' ? labels.congestedTitle : labels.shapedTitle"
     >
       <!-- Raw Queue Lane -->
-      <g :opacity="mode === 'raw' ? 1 : 0.32" style="transition: opacity 220ms ease;">
+      <g class="sqm-lane" :opacity="mode === 'raw' ? 1 : 0.32">
         <text x="12" y="24" class="fill-[var(--ink-muted)] font-mono text-[10px] font-semibold">
           {{ labels.congestedTitle }}
         </text>
@@ -115,7 +115,7 @@ const labels = computed(() =>
       </g>
 
       <!-- Aura SQM Shaped Lane -->
-      <g :opacity="mode === 'shaped' ? 1 : 0.35" style="transition: opacity 220ms ease;">
+      <g class="sqm-lane" :opacity="mode === 'shaped' ? 1 : 0.35">
         <text x="12" y="98" class="fill-[var(--ink-primary)] font-mono text-[10px] font-semibold">
           {{ labels.shapedTitle }}
         </text>
@@ -150,6 +150,9 @@ const labels = computed(() =>
 .sqm-stream-fast.is-paused {
   animation-play-state: paused;
 }
+.sqm-lane {
+  transition: opacity 220ms ease;
+}
 
 @keyframes sqm-flow {
   from {
@@ -164,6 +167,9 @@ const labels = computed(() =>
   .sqm-stream,
   .sqm-stream-fast {
     animation: none;
+  }
+  .sqm-lane {
+    transition: none;
   }
 }
 </style>

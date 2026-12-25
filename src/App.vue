@@ -24,6 +24,7 @@ const resolvedTheme = ref('light')
 const statusAnnouncement = ref('')
 const activeProject = ref(null)
 const isCommandPaletteOpen = ref(false)
+const isMobileMenuOpen = ref(false)
 
 const {
   scrollProgress,
@@ -108,9 +109,9 @@ watch(lang, (nextLang) => {
 
 let overlayLocked = false
 watch(
-  [() => Boolean(activeProject.value), isCommandPaletteOpen],
-  ([hasDrawer, hasPalette]) => {
-    const shouldLock = hasDrawer || hasPalette
+  [() => Boolean(activeProject.value), isCommandPaletteOpen, isMobileMenuOpen],
+  ([hasDrawer, hasPalette, hasMobileMenu]) => {
+    const shouldLock = hasDrawer || hasPalette || hasMobileMenu
     if (shouldLock && !overlayLocked) {
       lockScroll()
       overlayLocked = true
@@ -181,6 +182,7 @@ onUnmounted(() => {
     @applyTheme="handleApplyTheme"
     @toggleLang="toggleLang"
     @openCmdPalette="isCommandPaletteOpen = true"
+    @mobileMenuChange="(open) => { isMobileMenuOpen = open }"
   />
 
   <main id="main-content" tabindex="-1" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-focus)]">

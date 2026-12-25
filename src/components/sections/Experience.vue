@@ -12,7 +12,7 @@ const props = defineProps({
   profile: { type: Object, required: true }
 })
 
-const { prefersReducedMotion } = useScrollMotion()
+const { prefersReducedMotion, refreshScrollTriggers } = useScrollMotion()
 const sectionRef = ref(null)
 const activeItemIndex = ref(0)
 let mm = null
@@ -77,14 +77,15 @@ const setupMotion = () => {
 
       if (cardBody) {
         gsap.from(cardBody, {
-          y: 16,
-          duration: 0.45,
+          y: 14,
+          duration: 0.42,
           ease: 'power2.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: item,
             start: 'top 86%',
-            once: true
+            once: true,
+            fastScrollEnd: true
           }
         })
       }
@@ -115,6 +116,7 @@ watch(
   async () => {
     await nextTick()
     setupMotion()
+    refreshScrollTriggers()
   }
 )
 
@@ -143,6 +145,7 @@ onUnmounted(() => {
           </span>
           <div
             v-if="prefersReducedMotion"
+            aria-hidden="true"
             class="font-mono text-4xl font-extrabold tracking-tight text-[var(--ink-primary)] tabular-nums"
           >
             {{ uniqueYears[activeYearIndex] }}
@@ -150,7 +153,7 @@ onUnmounted(() => {
           <div
             v-else
             class="h-[46px] overflow-hidden font-mono text-4xl font-extrabold tracking-tight text-[var(--ink-primary)] tabular-nums"
-            aria-live="polite"
+            aria-hidden="true"
           >
             <div
               class="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"

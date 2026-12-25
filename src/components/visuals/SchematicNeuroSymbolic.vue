@@ -105,7 +105,7 @@ const labels = computed(() =>
         :stroke="scenario === 'veto' ? 'var(--accent-primary)' : 'var(--accent-verify)'"
         stroke-width="2.5"
         stroke-dasharray="7 9"
-        :class="['neuro-flow', { 'is-paused': !isVisible }]"
+        :class="['neuro-flow', 'neuro-smooth', { 'is-paused': !isVisible }]"
       />
 
       <!-- Stage 1 -->
@@ -123,13 +123,14 @@ const labels = computed(() =>
         width="112"
         height="84"
         rx="10"
+        class="neuro-smooth"
         :fill="scenario === 'veto' ? 'var(--accent-primary)' : 'var(--accent-verify)'"
       />
       <text
         x="332"
         y="71"
         text-anchor="middle"
-        :class="scenario === 'veto' ? 'fill-[var(--ink-on-accent)] font-mono text-[10px] font-bold' : 'fill-[var(--ink-on-verify)] font-mono text-[10px] font-bold'"
+        :class="['neuro-smooth', scenario === 'veto' ? 'fill-[var(--ink-on-accent)] font-mono text-[10px] font-bold' : 'fill-[var(--ink-on-verify)] font-mono text-[10px] font-bold']"
       >
         {{ scenario === 'veto' ? labels.stage3Veto : labels.stage3Pass }}
       </text>
@@ -137,7 +138,7 @@ const labels = computed(() =>
         x="332"
         y="92"
         text-anchor="middle"
-        :class="scenario === 'veto' ? 'fill-[var(--ink-on-accent)] font-mono text-[9px] font-medium' : 'fill-[var(--ink-on-verify)] font-mono text-[9px] font-medium'"
+        :class="['neuro-smooth', scenario === 'veto' ? 'fill-[var(--ink-on-accent)] font-mono text-[9px] font-medium' : 'fill-[var(--ink-on-verify)] font-mono text-[9px] font-medium']"
       >
         {{ labels.rules }}
       </text>
@@ -152,6 +153,9 @@ const labels = computed(() =>
 .neuro-flow.is-paused {
   animation-play-state: paused;
 }
+.neuro-smooth {
+  transition: fill 220ms ease, stroke 220ms ease;
+}
 
 @keyframes neuro-flow {
   from {
@@ -165,6 +169,9 @@ const labels = computed(() =>
 @media (prefers-reduced-motion: reduce) {
   .neuro-flow {
     animation: none;
+  }
+  .neuro-smooth {
+    transition: none;
   }
 }
 </style>

@@ -37,7 +37,7 @@ onUnmounted(() => {
 
       <nav
         v-if="profile?.contactActions"
-        aria-label="Links"
+        :aria-label="c.footerLinksAria"
         class="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-[var(--ink-muted)]"
       >
         <a

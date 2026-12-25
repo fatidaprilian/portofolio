@@ -9,7 +9,8 @@ const props = defineProps({
   lang: { type: String, default: 'id' },
   compact: { type: Boolean, default: false },
   imgAttr: { type: Boolean, default: false },
-  interactive: { type: Boolean, default: true }
+  interactive: { type: Boolean, default: true },
+  eager: { type: Boolean, default: false }
 })
 
 const schematicComponent = computed(() => {
@@ -33,6 +34,7 @@ const schematicComponent = computed(() => {
     :src="project.screenshot"
     :alt="project.title"
     class="w-full h-full object-cover will-change-transform"
+    :loading="eager ? 'eager' : 'lazy'"
     decoding="async"
   />
   <component

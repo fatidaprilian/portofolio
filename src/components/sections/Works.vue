@@ -43,13 +43,19 @@ const isWideFeature = (index) =>
 let cmdTimer = null
 let mm = null
 
-const switchViewMode = async (nextMode) => {
+const switchViewMode = (nextMode) => {
   if (viewMode.value === nextMode) return
   if (mm) {
     mm.revert()
     mm = null
   }
   viewMode.value = nextMode
+  if (nextMode === 'gallery') {
+    mobileSlideIndex.value = 0
+  }
+}
+
+const onViewModeEntered = async () => {
   await nextTick()
   setupMotion()
   refreshScrollTriggers()
@@ -123,31 +129,37 @@ const setupMotion = () => {
     if (flagship) {
       gsap.from(flagship, {
         y: 14,
-        duration: 0.45,
+        duration: 0.4,
         ease: 'power2.out',
         clearProps: 'transform',
         scrollTrigger: {
           trigger: flagship,
           start: 'top 88%',
-          once: true
+          once: true,
+          fastScrollEnd: true
         }
       })
     }
 
     const cards = root.querySelectorAll('[data-work-card]')
     if (cards.length) {
-      gsap.set(cards, { y: 16 })
+      const revealBatch = (batch) => {
+        gsap.to(batch, {
+          y: 0,
+          duration: 0.38,
+          stagger: 0.05,
+          ease: 'power2.out',
+          clearProps: 'transform'
+        })
+      }
+      gsap.set(cards, { y: 14 })
       ScrollTrigger.batch(cards, {
         start: 'top 88%',
         once: true,
-        onEnter: (batch) => {
-          gsap.to(batch, {
-            y: 0,
-            duration: 0.42,
-            stagger: 0.06,
-            ease: 'power2.out',
-            clearProps: 'transform'
-          })
+        onEnter: revealBatch,
+        onEnterBack: revealBatch,
+        onLeave: (batch) => {
+          gsap.set(batch, { clearProps: 'transform' })
         }
       })
     }
@@ -356,8 +368,10 @@ onUnmounted(() => {
             v-for="(proj, idx) in secondaryProjects"
             :key="`dot-${proj.id}`"
             :class="[
-              'h-1.5 rounded-full transition-[width,background-color] duration-200',
-              mobileSlideIndex === idx ? 'w-4 bg-[var(--accent-primary)]' : 'w-1.5 bg-[var(--border-strong)]'
+              'w-2 h-2 rounded-full transition-[transform,background-color,opacity] duration-200',
+              mobileSlideIndex === idx
+                ? 'scale-100 opacity-100 bg-[var(--accent-primary)]'
+                : 'scale-75 opacity-55 bg-[var(--border-strong)]'
             ]"
           />
         </div>
@@ -386,15 +400,17 @@ onUnmounted(() => {
     </div>
 
     <!-- Gallery Grid (Mobile Scroll-Snap / Desktop 2-Col Balanced Grid) or Index Ledger -->
-    <div
-      ref="mobileCarouselRef"
-      :class="
-        viewMode === 'gallery'
-          ? 'flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 scroll-pl-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 md:gap-6 lg:gap-7'
-          : 'border-y border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]'
-      "
-      @scroll.passive="viewMode === 'gallery' ? onMobileCarouselScroll() : undefined"
-    >
+    <Transition name="works-view" mode="out-in" @after-enter="onViewModeEntered">
+      <div
+        :key="viewMode"
+        ref="mobileCarouselRef"
+        :class="
+          viewMode === 'gallery'
+            ? 'flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 scroll-pl-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 md:gap-6 lg:gap-7'
+            : 'border-y border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]'
+        "
+        @scroll.passive="viewMode === 'gallery' ? onMobileCarouselScroll() : undefined"
+      >
       <article
         v-for="(project, index) in secondaryProjects"
         :key="project.id"
@@ -461,7 +477,8 @@ onUnmounted(() => {
           </div>
         </button>
       </article>
-    </div>
+      </div>
+    </Transition>
 
     <span class="sr-only" role="status" aria-live="polite">
       {{ copiedId ? c.worksCmdCopied : '' }}
@@ -501,3 +518,27 @@ onUnmounted(() => {
     </a>
   </section>
 </template>
+
+<style scoped>
+.works-view-enter-active {
+  transition: opacity 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.works-view-leave-active {
+  transition: opacity 140ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.works-view-enter-from {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+}
+.works-view-leave-to {
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-view-enter-from,
+  .works-view-leave-to {
+    transform: none;
+  }
+}
+</style>

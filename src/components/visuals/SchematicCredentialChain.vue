@@ -109,6 +109,7 @@ const selectStep = (idx) => {
         width="104"
         height="52"
         rx="10"
+        class="chain-node"
         :fill="activeStep === 0 ? 'var(--ink-primary)' : 'var(--surface-panel)'"
         :stroke="activeStep === 0 ? 'var(--ink-primary)' : 'var(--border-strong)'"
         stroke-width="1.5"
@@ -117,7 +118,7 @@ const selectStep = (idx) => {
         x="66"
         y="82"
         text-anchor="middle"
-        :class="activeStep === 0 ? 'fill-[var(--ink-inverse)] font-mono text-[10px] font-bold' : 'fill-[var(--ink-primary)] font-mono text-[10px] font-semibold'"
+        :class="['chain-label', activeStep === 0 ? 'fill-[var(--ink-inverse)] font-mono text-[10px] font-bold' : 'fill-[var(--ink-primary)] font-mono text-[10px] font-semibold']"
       >
         {{ labels.step1 }}
       </text>
@@ -129,6 +130,7 @@ const selectStep = (idx) => {
         width="108"
         height="76"
         rx="10"
+        class="chain-node"
         :fill="activeStep === 1 ? 'var(--ink-primary)' : 'var(--surface-panel)'"
         :stroke="activeStep === 1 ? 'var(--ink-primary)' : 'var(--border-strong)'"
         stroke-width="1.5"
@@ -137,7 +139,7 @@ const selectStep = (idx) => {
         x="200"
         y="73"
         text-anchor="middle"
-        :class="activeStep === 1 ? 'fill-[var(--ink-inverse)] font-mono text-[11px] font-bold' : 'fill-[var(--ink-primary)] font-mono text-[11px] font-bold'"
+        :class="['chain-label', activeStep === 1 ? 'fill-[var(--ink-inverse)] font-mono text-[11px] font-bold' : 'fill-[var(--ink-primary)] font-mono text-[11px] font-bold']"
       >
         {{ labels.step2 }}
       </text>
@@ -145,7 +147,7 @@ const selectStep = (idx) => {
         x="200"
         y="93"
         text-anchor="middle"
-        :class="activeStep === 1 ? 'fill-[var(--ink-inverse)] font-mono text-[9px] font-medium' : 'fill-[var(--ink-muted)] font-mono text-[9px] font-medium'"
+        :class="['chain-label', activeStep === 1 ? 'fill-[var(--ink-inverse)] font-mono text-[9px] font-medium' : 'fill-[var(--ink-muted)] font-mono text-[9px] font-medium']"
       >
         {{ labels.sub2 }}
       </text>
@@ -157,6 +159,7 @@ const selectStep = (idx) => {
         width="104"
         height="52"
         rx="10"
+        class="chain-node"
         :fill="activeStep === 2 ? 'var(--accent-verify)' : 'var(--surface-panel)'"
         :stroke="activeStep === 2 ? 'var(--accent-verify)' : 'var(--border-strong)'"
         stroke-width="1.5"
@@ -165,7 +168,7 @@ const selectStep = (idx) => {
         x="334"
         y="82"
         text-anchor="middle"
-        :class="activeStep === 2 ? 'fill-[var(--ink-on-verify)] font-mono text-[10px] font-bold' : 'fill-[var(--ink-primary)] font-mono text-[10px] font-semibold'"
+        :class="['chain-label', activeStep === 2 ? 'fill-[var(--ink-on-verify)] font-mono text-[10px] font-bold' : 'fill-[var(--ink-primary)] font-mono text-[10px] font-semibold']"
       >
         {{ labels.step3 }}
       </text>
@@ -187,6 +190,12 @@ const selectStep = (idx) => {
 .chain-pulse.is-paused {
   animation-play-state: paused;
 }
+.chain-node {
+  transition: fill 220ms ease, stroke 220ms ease;
+}
+.chain-label {
+  transition: fill 220ms ease;
+}
 
 @keyframes chain-flow {
   from {
@@ -200,6 +209,10 @@ const selectStep = (idx) => {
 @media (prefers-reduced-motion: reduce) {
   .chain-pulse {
     animation: none;
+  }
+  .chain-node,
+  .chain-label {
+    transition: none;
   }
 }
 </style>

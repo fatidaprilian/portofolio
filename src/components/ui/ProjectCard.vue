@@ -104,6 +104,7 @@ const emit = defineEmits(['open', 'copyCmd'])
           v-if="project.installCmd"
           type="button"
           class="inline-flex items-center justify-between gap-2 w-full px-3 py-2 min-h-[44px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] text-[var(--ink-primary)] font-mono text-[11px] font-semibold transition-colors"
+          :aria-label="`${c.worksCopyCmdAria} ${project.installCmd}`"
           @click="emit('copyCmd', project.id, project.installCmd)"
         >
           <span class="inline-flex items-center gap-2 min-w-0">

@@ -12,7 +12,7 @@ const props = defineProps({
   isScrolled: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['goToSection', 'applyTheme', 'toggleLang', 'openCmdPalette'])
+const emit = defineEmits(['goToSection', 'applyTheme', 'toggleLang', 'openCmdPalette', 'mobileMenuChange'])
 const mobileMenuOpen = ref(false)
 const shortcutHint = ref('Ctrl K')
 const navRef = ref(null)
@@ -56,10 +56,12 @@ const updatePillPosition = async () => {
   const left = activeEl.offsetLeft
   const width = activeEl.offsetWidth
   if (width <= 0) return
-  // Base width of indicator element is 100px so scaleX stays strictly GPU-composited.
+  const inset = 12
+  const indicatorWidth = Math.max(12, width - inset * 2)
+  // Base width of indicator element is 100px so scaleX stays strictly GPU-composited without distorting pill corners.
   pillStyle.value = {
     opacity: 1,
-    transform: `translate3d(${left}px, 0, 0) scaleX(${(width / 100).toFixed(4)})`
+    transform: `translate3d(${left + inset}px, 0, 0) scaleX(${(indicatorWidth / 100).toFixed(4)})`
   }
 }
 
@@ -86,6 +88,10 @@ const onKeyDown = (e) => {
 
 watch([() => props.activeSection, () => props.lang], () => {
   updatePillPosition()
+})
+
+watch(mobileMenuOpen, (open) => {
+  emit('mobileMenuChange', open)
 })
 
 onMounted(() => {
@@ -118,6 +124,9 @@ onMounted(() => {
 
 onUnmounted(() => {
   isMounted = false
+  if (mobileMenuOpen.value) {
+    emit('mobileMenuChange', false)
+  }
   window.removeEventListener('keydown', onKeyDown)
   if (resizeObserver) {
     resizeObserver.disconnect()
@@ -151,7 +160,7 @@ onUnmounted(() => {
     >
       <span
         aria-hidden="true"
-        class="absolute top-1 bottom-1 left-0 w-[100px] rounded-full bg-[var(--surface-subtle)] origin-left transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
+        class="nav-active-indicator absolute bottom-[5px] left-0 h-[2px] w-[100px] bg-[var(--accent-primary)] origin-left transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
         :style="pillStyle"
       />
       <button
@@ -220,19 +229,22 @@ onUnmounted(() => {
     />
 
     <!-- Mobile Navigation Backdrop -->
-    <div
-      v-if="mobileMenuOpen"
-      class="lg:hidden fixed inset-0 top-full h-[100dvh] bg-black/40 backdrop-blur-[2px] z-40"
-      aria-hidden="true"
-      @click="mobileMenuOpen = false"
-    />
+    <Transition name="nav-backdrop">
+      <div
+        v-if="mobileMenuOpen"
+        class="lg:hidden fixed inset-0 top-full h-[100dvh] bg-black/40 backdrop-blur-[2px] z-40"
+        aria-hidden="true"
+        @click="mobileMenuOpen = false"
+      />
+    </Transition>
 
     <!-- Mobile Navigation Panel -->
-    <div
-      v-if="mobileMenuOpen"
-      id="mobile-nav-panel"
-      class="lg:hidden absolute top-full left-0 right-0 bg-[var(--canvas-bg)] border-b border-[var(--border-hairline)] shadow-[var(--shadow-float)] px-4 pt-3 pb-4 flex flex-col gap-3 z-50 max-h-[calc(100dvh-65px)] overflow-y-auto overscroll-contain"
-    >
+    <Transition name="nav-panel">
+      <div
+        v-if="mobileMenuOpen"
+        id="mobile-nav-panel"
+        class="lg:hidden absolute top-full left-0 right-0 bg-[var(--canvas-bg)] border-b border-[var(--border-hairline)] shadow-[var(--shadow-float)] px-4 pt-3 pb-4 flex flex-col gap-3 z-50 max-h-[calc(100dvh-65px)] overflow-y-auto overscroll-contain"
+      >
       <nav
         class="flex flex-col divide-y divide-[var(--border-hairline)] rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-panel)] overflow-hidden"
         :aria-label="c.navAriaLabel"
@@ -311,6 +323,38 @@ onUnmounted(() => {
           </button>
         </div>
       </div>
-    </div>
+      </div>
+    </Transition>
   </header>
 </template>
+
+<style scoped>
+.nav-backdrop-enter-active,
+.nav-backdrop-leave-active {
+  transition: opacity 180ms ease;
+}
+.nav-backdrop-enter-from,
+.nav-backdrop-leave-to {
+  opacity: 0;
+}
+
+.nav-panel-enter-active,
+.nav-panel-leave-active {
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-panel-enter-from,
+.nav-panel-leave-to {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel-enter-from,
+  .nav-panel-leave-to {
+    transform: none;
+  }
+  .nav-active-indicator {
+    transition: none;
+  }
+}
+</style>

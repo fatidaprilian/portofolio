@@ -42,15 +42,16 @@ onMounted(() => {
     const rows = sectionRef.value.querySelectorAll('[data-skill-row]')
     if (!rows.length) return
     gsap.from(rows, {
-      y: 14,
+      y: 12,
       duration: 0.4,
-      stagger: 0.07,
+      stagger: 0.06,
       ease: 'power2.out',
       clearProps: 'transform',
       scrollTrigger: {
         trigger: sectionRef.value,
         start: 'top 84%',
-        once: true
+        once: true,
+        fastScrollEnd: true
       }
     })
   })
@@ -80,12 +81,12 @@ onUnmounted(() => {
       <div class="md:col-span-3 text-right">{{ c.skillsColProof }}</div>
     </div>
 
-    <ol class="flex flex-col gap-3 md:block md:border-y md:border-t-0 md:border-[var(--border-hairline)] md:divide-y md:divide-[var(--border-hairline)]">
+    <ol class="border-y md:border-t-0 border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
       <li
         v-for="(item, idx) in layers"
         :key="item.id"
         data-skill-row
-        class="group relative studio-panel p-4 md:bg-transparent md:border-0 md:shadow-none md:rounded-none md:py-6 md:px-3 md:-mx-3 md:grid md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center hover:bg-[var(--surface-subtle)]/55 transition-colors flex flex-col"
+        class="group relative py-5 md:py-6 md:px-3 md:-mx-3 flex flex-col md:grid md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center hover:bg-[var(--surface-subtle)]/55 transition-colors"
       >
         <span
           aria-hidden="true"

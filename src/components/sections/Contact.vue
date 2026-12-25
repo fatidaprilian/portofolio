@@ -137,14 +137,15 @@ onMounted(() => {
       if (blocks.length) {
         gsap.from(blocks, {
           y: 14,
-          duration: 0.45,
-          stagger: 0.09,
+          duration: 0.42,
+          stagger: 0.08,
           ease: 'power2.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: sectionRef.value,
             start: 'top 84%',
-            once: true
+            once: true,
+            fastScrollEnd: true
           }
         })
       }

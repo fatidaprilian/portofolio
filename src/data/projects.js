@@ -6,7 +6,7 @@ const projectSource = [
     type: 'featured',
     link: 'https://jakartascootershop.com',
     liveUrl: 'https://jakartascootershop.com',
-    screenshot: '/vespasite.png',
+    screenshot: '/vespasite.jpg',
     architectureSpecs: {
       id: [
         { value: 'Real-Time', label: 'Integrasi Accurate ERP' },

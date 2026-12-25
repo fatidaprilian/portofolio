@@ -101,6 +101,7 @@ const bindHeroCardTilt = () => {
     wrap.removeEventListener('pointermove', onMove)
     wrap.removeEventListener('pointerleave', onLeave)
     wrap.removeEventListener('pointercancel', onLeave)
+    gsap.set(stage, { clearProps: 'transform' })
   })
 }
 

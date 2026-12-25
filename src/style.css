@@ -11,6 +11,7 @@
     --surface-subtle: #EFEDE7;
     --surface-sunken: #E6E3DA;
     --surface-glass: rgba(247, 246, 242, 0.86);
+    --nav-active-bg: rgba(20, 20, 19, 0.06);
 
     --border-hairline: rgba(20, 20, 19, 0.11);
     --border-strong: rgba(20, 20, 19, 0.24);
@@ -66,6 +67,7 @@
     --surface-subtle: #1D1D21;
     --surface-sunken: #08080A;
     --surface-glass: rgba(13, 13, 15, 0.84);
+    --nav-active-bg: rgba(255, 255, 255, 0.09);
 
     --border-hairline: rgba(255, 255, 255, 0.10);
     --border-strong: rgba(255, 255, 255, 0.22);
@@ -352,16 +354,19 @@
     font-size: 13.5px;
     font-weight: 600;
     color: var(--ink-muted);
-    transition: color 150ms ease;
+    transition: color 150ms ease, background-color 150ms ease;
     cursor: pointer;
     position: relative;
     padding: 7px 12px;
     border-radius: 9999px;
     z-index: 1;
   }
-  .nav-link:hover,
+  .nav-link:hover {
+    color: var(--ink-primary);
+  }
   .nav-link.is-active {
     color: var(--ink-primary);
+    background-color: var(--nav-active-bg);
   }
 
   .timeline-spine-track {
