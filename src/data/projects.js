@@ -60,7 +60,7 @@ const projectSource = [
     type: 'featured',
     link: 'https://github.com/fatidaprilian/Agentic-Senior-Core',
     liveUrl: 'https://www.npmjs.com/package/@ryuenn3123/agentic-senior-core',
-    screenshot: '/agenticsenior.png',
+    screenshot: '/agenticsenior.jpg',
     installCmd: 'npx @ryuenn3123/agentic-senior-core',
     flagshipMetrics: {
       id: [
