@@ -48,3 +48,5 @@ keyboard-audit-plan.js
 # agentic-senior-core: local runtime artifacts
 .agent-context/state/token-saver/
 .agent-context/state/token-optimization-report.json
+
+resume.tex
