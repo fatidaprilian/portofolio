@@ -1,6 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { useElementVisibility } from '@vueuse/core'
+import { computed } from 'vue'
 
 const props = defineProps({
   lang: { type: String, default: 'id' },
@@ -8,170 +7,115 @@ const props = defineProps({
   interactive: { type: Boolean, default: true }
 })
 
-const hostRef = ref(null)
-const isVisible = useElementVisibility(hostRef)
-const scenario = ref('veto') // 'veto' | 'pass'
-
 const labels = computed(() =>
   props.lang === 'en'
     ? {
         badge: 'JTIIK SINTA 2',
-        togglePass: 'Normal Signal',
-        toggleVeto: 'Test Risk Veto',
+        meta: '444 Vetoes · Unseen Test Data',
+        aria: 'Neuro-symbolic trading architecture: Hybrid LR-LSTM to 5-action DQN to symbolic veto layer',
         stage1: 'Hybrid LR–LSTM',
+        sub1: 'price forecast',
         stage2: 'DQN (5 Actions)',
-        stage3Veto: 'VETO ACTIVE',
-        stage3Pass: 'ORDER PASSED',
+        sub2: 'buy/sell/hold',
+        stage3: 'Symbolic Veto',
         rules: 'ATR · RSI · SMA',
-        stats: '-9.3 ETH · -10.5 XRP Max Drawdown'
+        stats: [
+          { asset: 'ETH', value: '-9.3 pp', sub: 'vs. DQN' },
+          { asset: 'XRP', value: '-10.5 pp', sub: 'vs. DQN' },
+          { asset: 'BTC', value: '-32.8% vs -30.5%', sub: 'no gain' }
+        ]
       }
     : {
         badge: 'JTIIK SINTA 2',
-        togglePass: 'Sinyal Normal',
-        toggleVeto: 'Uji Veto Risiko',
+        meta: '444 Veto · Data Uji Tak Terlihat',
+        aria: 'Arsitektur trading neuro-simbolik: Hybrid LR-LSTM ke DQN 5 aksi ke lapisan veto simbolik',
         stage1: 'Hybrid LR–LSTM',
-        stage2: 'Agen DQN (5 Aksi)',
-        stage3Veto: 'VETO AKTIF',
-        stage3Pass: 'AKSI LOLOS',
+        sub1: 'prediksi harga',
+        stage2: 'DQN (5 Aksi)',
+        sub2: 'beli/jual/hold',
+        stage3: 'Symbolic Veto',
         rules: 'ATR · RSI · SMA',
-        stats: 'Drawdown -9,3 ETH · -10,5 XRP'
+        stats: [
+          { asset: 'ETH', value: '-9.3 pp', sub: 'vs. DQN' },
+          { asset: 'XRP', value: '-10.5 pp', sub: 'vs. DQN' },
+          { asset: 'BTC', value: '-32.8% vs -30.5%', sub: 'belum membaik' }
+        ]
       }
 )
 </script>
 
 <template>
-  <div
-    ref="hostRef"
-    class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-3 sm:p-5 gap-2.5 select-none"
-  >
-    <!-- Header Strip Outside SVG -->
+  <div class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-3.5 sm:p-5 gap-2.5 select-none">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)]">
         {{ labels.badge }}
       </span>
-
-      <div
-        v-if="interactive && !compact"
-        class="inline-flex items-center p-0.5 rounded-full bg-[var(--surface-panel)] border border-[var(--border-hairline)]"
-        role="group"
-        :aria-label="labels.badge"
-        @click.stop
-      >
-        <button
-          type="button"
-          :aria-pressed="scenario === 'pass'"
-          :class="[
-            'min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-[10px] font-semibold transition-colors',
-            scenario === 'pass'
-              ? 'bg-[var(--accent-verify)] text-[var(--ink-on-verify)]'
-              : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-          ]"
-          @click.stop="scenario = 'pass'"
-        >
-          {{ labels.togglePass }}
-        </button>
-        <button
-          type="button"
-          :aria-pressed="scenario === 'veto'"
-          :class="[
-            'min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-[10px] font-semibold transition-colors',
-            scenario === 'veto'
-              ? 'bg-[var(--accent-primary)] text-[var(--ink-on-accent)]'
-              : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-          ]"
-          @click.stop="scenario = 'veto'"
-        >
-          {{ labels.toggleVeto }}
-        </button>
-      </div>
-
-      <span v-else class="font-mono text-[10px] font-semibold text-[var(--accent-verify-text)]">
-        {{ labels.stats }}
+      <span v-if="!compact" class="font-mono text-[10px] font-medium text-[var(--ink-muted)]">
+        {{ labels.meta }}
       </span>
     </div>
 
     <svg
-      viewBox="0 0 400 156"
+      viewBox="0 0 400 92"
       class="w-full h-auto my-auto"
       role="img"
-      :aria-label="labels.stats"
+      :aria-label="labels.aria"
     >
-      <line x1="70" y1="78" x2="330" y2="78" stroke="var(--border-strong)" stroke-width="1.5" />
-      <line
-        x1="70"
-        y1="78"
-        x2="330"
-        y2="78"
-        :stroke="scenario === 'veto' ? 'var(--accent-primary)' : 'var(--accent-verify)'"
-        stroke-width="2.5"
-        stroke-dasharray="7 9"
-        :class="['neuro-flow', 'neuro-smooth', { 'is-paused': !isVisible }]"
-      />
+      <defs>
+        <marker
+          id="neuro-arrow"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--border-strong)" />
+        </marker>
+      </defs>
+
+      <!-- Connectors -->
+      <line x1="122" y1="46" x2="138" y2="46" stroke="var(--border-strong)" stroke-width="1.5" marker-end="url(#neuro-arrow)" />
+      <line x1="256" y1="46" x2="272" y2="46" stroke="var(--border-strong)" stroke-width="1.5" marker-end="url(#neuro-arrow)" />
 
       <!-- Stage 1 -->
-      <rect x="12" y="52" width="108" height="52" rx="10" fill="var(--surface-panel)" stroke="var(--border-strong)" stroke-width="1.5" />
-      <text x="66" y="82" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-semibold">{{ labels.stage1 }}</text>
+      <rect x="8" y="16" width="112" height="60" rx="10" fill="var(--surface-panel)" stroke="var(--border-strong)" stroke-width="1.25" />
+      <text x="64" y="42" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">
+        {{ labels.stage1 }}
+      </text>
+      <text x="64" y="59" text-anchor="middle" class="fill-[var(--ink-muted)] font-mono text-[9px] font-medium">
+        {{ labels.sub1 }}
+      </text>
 
       <!-- Stage 2 -->
-      <rect x="142" y="52" width="112" height="52" rx="10" fill="var(--surface-panel)" stroke="var(--border-strong)" stroke-width="1.5" />
-      <text x="198" y="82" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-semibold">{{ labels.stage2 }}</text>
-
-      <!-- Stage 3 Veto Gate -->
-      <rect
-        x="276"
-        y="36"
-        width="112"
-        height="84"
-        rx="10"
-        class="neuro-smooth"
-        :fill="scenario === 'veto' ? 'var(--accent-primary)' : 'var(--accent-verify)'"
-      />
-      <text
-        x="332"
-        y="71"
-        text-anchor="middle"
-        :class="['neuro-smooth', scenario === 'veto' ? 'fill-[var(--ink-on-accent)] font-mono text-[10px] font-bold' : 'fill-[var(--ink-on-verify)] font-mono text-[10px] font-bold']"
-      >
-        {{ scenario === 'veto' ? labels.stage3Veto : labels.stage3Pass }}
+      <rect x="140" y="16" width="114" height="60" rx="10" fill="var(--surface-panel)" stroke="var(--border-strong)" stroke-width="1.25" />
+      <text x="197" y="42" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">
+        {{ labels.stage2 }}
       </text>
-      <text
-        x="332"
-        y="92"
-        text-anchor="middle"
-        :class="['neuro-smooth', scenario === 'veto' ? 'fill-[var(--ink-on-accent)] font-mono text-[9px] font-medium' : 'fill-[var(--ink-on-verify)] font-mono text-[9px] font-medium']"
-      >
+      <text x="197" y="59" text-anchor="middle" class="fill-[var(--ink-muted)] font-mono text-[9px] font-medium">
+        {{ labels.sub2 }}
+      </text>
+
+      <!-- Stage 3 -->
+      <rect x="274" y="12" width="118" height="68" rx="10" fill="var(--accent-primary)" />
+      <text x="333" y="41" text-anchor="middle" class="fill-[var(--ink-on-accent)] font-mono text-[10px] font-bold">
+        {{ labels.stage3 }}
+      </text>
+      <text x="333" y="59" text-anchor="middle" class="fill-[var(--ink-on-accent)] font-mono text-[9px] font-medium">
         {{ labels.rules }}
       </text>
     </svg>
+
+    <dl class="grid grid-cols-3 border-t border-[var(--border-hairline)] pt-2.5 gap-2">
+      <div v-for="stat in labels.stats" :key="stat.asset" class="min-w-0">
+        <dt class="font-mono text-[10px] font-semibold text-[var(--ink-muted)] leading-tight">
+          {{ stat.asset }} · {{ stat.sub }}
+        </dt>
+        <dd class="font-mono text-[11px] sm:text-xs font-bold tabular-nums text-[var(--ink-primary)] mt-0.5 truncate">
+          {{ stat.value }}
+        </dd>
+      </div>
+    </dl>
   </div>
 </template>
-
-<style scoped>
-.neuro-flow {
-  animation: neuro-flow 1.6s linear infinite;
-}
-.neuro-flow.is-paused {
-  animation-play-state: paused;
-}
-.neuro-smooth {
-  transition: fill 220ms ease, stroke 220ms ease;
-}
-
-@keyframes neuro-flow {
-  from {
-    stroke-dashoffset: 32;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .neuro-flow {
-    animation: none;
-  }
-  .neuro-smooth {
-    transition: none;
-  }
-}
-</style>

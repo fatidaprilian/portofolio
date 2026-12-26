@@ -17,7 +17,7 @@ let mm = null
 const techMap = {
   'frontend-craft': ['Next.js', 'Vue 3', 'React', 'TypeScript', 'Tailwind CSS', 'GSAP'],
   'backend-distributed': ['NestJS', 'Laravel', 'FastAPI', 'PostgreSQL', 'Prisma', 'Redis', 'Webhooks'],
-  'systems-kernel': ['Go', 'OpenWrt', 'Linux tc', 'SQM QoS', 'Embedded Linux'],
+  'systems-kernel': ['Go', 'PID Control', 'EWMA Filtering', 'Prometheus', 'OpenWrt (Target)'],
   'ai-agentic': ['TypeScript', 'Multi-Host Plugins', 'Prompt Protocols', 'AST Tooling', 'Engineering Rulesets']
 }
 

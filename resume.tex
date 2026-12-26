@@ -1,6 +1,7 @@
 %-------------------------
 % Resume — Farid Eka Aprilian
-% ATS-friendly version: single column, standard section names, Times-family font.
+% Master Hybrid Version: Junior SWE (Full-Time) & Internship
+% Single page, single column, standard headings, ATS-safe text layer.
 %------------------------
 
 \documentclass[letterpaper,11pt]{article}
@@ -30,147 +31,159 @@
 \addtolength{\topmargin}{-.5in}
 \addtolength{\textheight}{1.0in}
 
+\hypersetup{pdftitle={Farid Eka Aprilian - Resume}, pdfauthor={Farid Eka Aprilian}}
 \urlstyle{same}
 
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
 
+% Section heading: uniform spacing before (7pt) and after (4pt) the rule
 \titleformat{\section}{
-  \vspace{-2pt}\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
+  \raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
 
 \pdfgentounicode=1
 
 \newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
+  \item\small{#1}
 }
 
+% Heading rows use \linewidth so the right-aligned dates reach the right margin
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+  \item
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-5pt}
+    \end{tabular*}\vspace{-2pt}
 }
 
 \newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & #2 \\
-    \end{tabular*}\vspace{-5pt}
+  \item
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+      \small#1 & \small#2 \\
+    \end{tabular*}\vspace{-2pt}
 }
 
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+% All list spacing is controlled here (enumitem)
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=4pt, topsep=0pt, parsep=0pt, partopsep=0pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=0pt, topsep=0pt, parsep=2pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{1pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, itemsep=1.5pt, topsep=2pt, parsep=0pt, partopsep=0pt, label=$\vcenter{\hbox{\tiny$\bullet$}}$]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
 
 \begin{document}
 
-\begin{center}
-    \textbf{\Huge Farid Eka Aprilian} \\ \vspace{4pt}
-    \small +62-851-5546-1126 $|$ \href{mailto:faridaprilian214@gmail.com}{faridaprilian214@gmail.com} \\ \vspace{2pt}
-    \href{https://faridekaaprilian.vercel.app/}{Portfolio: faridekaaprilian.vercel.app} $|$
-    \href{https://github.com/fatidaprilian}{GitHub: github.com/fatidaprilian} $|$
-    \href{https://www.linkedin.com/in/farid-aprilian/}{LinkedIn: linkedin.com/in/farid-aprilian}
-\end{center}
+%-----------CONTACT-----------
+\textbf{\LARGE Farid Eka Aprilian}\\[2pt]
+\small Bogor, Indonesia $|$ +62 851-5546-1126 $|$ \href{mailto:faridaprilian214@gmail.com}{faridaprilian214@gmail.com} $|$
+\href{https://faridekaaprilian.dev/}{Portfolio: faridekaaprilian.dev}\\[1pt]
+\href{https://github.com/fatidaprilian}{GitHub: github.com/fatidaprilian} $|$
+\href{https://www.linkedin.com/in/farid-aprilian/}{LinkedIn: linkedin.com/in/farid-aprilian}
 
 %-----------SUMMARY-----------
 \section{Summary}
-  \small{Final-year Information Technology student (GPA 3.98/4.00) who builds full projects end to end: frontend in Next.js and React, backend in NestJS and Laravel, data in PostgreSQL, shipped with Docker. Maintainer of an open-source npm package now used inside 20+ different AI coding tools, with real users outside my own computer. Comfortable opening up someone else's code, connecting it to an API, and turning a blank database into a working demo. Looking for a Software Engineering Internship where I can write code that goes into production, not just a school assignment.}
+  \begin{itemize}[leftmargin=0.15in, label={}, topsep=0pt, itemsep=0pt, parsep=0pt, partopsep=0pt]
+    \small{\item{Full-Stack Developer and final-year Information Technology student (GPA 3.98/4.00) building production web applications in TypeScript, PHP, and Python. Currently interning at PT Mitra Solusi Telematika (TMT Group); available for full-time Junior Software Engineer roles starting June 2027.}}
+  \end{itemize}
 
-%-----------EDUCATION-----------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Universitas Bina Sarana Informatika (UBSI)}{Depok, Indonesia}
-      % TODO: cek ulang nomor semester saat ini sesuai kalender akademik kamu
-      {Bachelor's Degree in Information Technology (S1) $|$ GPA: 3.98 / 4.00}{Sept. 2023 -- Present}
-      \resumeItemListStart
-        \resumeItem{Semester 7. Coursework: Data Structures, Database Systems, Software Engineering, Cryptography, Image Processing.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
-
-%-----------CERTIFICATIONS-----------
-\section{Certifications \& Courses}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {PCAP: Programming Essentials in Python}{Indonesia}
-      {Cisco Networking Academy \& OpenEDG Python Institute}{July 2024}
-    \resumeSubheading
-      {BNSP Professional Certification (Analyst Scheme)}{Indonesia}
-      {In progress $|$ Live assessment: July 29, 2026}{}
-  \resumeSubHeadingListEnd
-
-%-----------PROJECTS-----------
-\section{Projects}
-    \resumeSubHeadingListStart
-
-      \resumeProjectHeading
-          {\textbf{Agentic Senior Core} (\emph{Creator \& Maintainer}) $|$
-          \href{https://www.npmjs.com/package/@ryuenn3123/agentic-senior-core}{npm} $|$
-          \href{https://github.com/fatidaprilian/Agentic-Senior-Core}{GitHub}}{2026}
-          \resumeItemListStart
-            \resumeItem{Open-source plugin that gives AI coding agents (Claude Code, Cursor, Codex, Copilot, and 20+ other hosts) a shared set of engineering rules, so they stop over-building simple requests.}
-            \resumeItem{Published as \texttt{@ryuenn3123/agentic-senior-core} on npm. Internal benchmarks show 30\% fewer tokens and 42\% lower cost on complex coding tasks versus no rules at all.}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Vespa Storefront} (\emph{Fullstack E-commerce \& ERP Integration}) $|$
-          \href{https://github.com/fatidaprilian/ecommercevespa-client}{GitHub}}{2026}
-          \resumeItemListStart
-            \resumeItem{Built a 3-service e-commerce platform (NestJS, Next.js, Docker) that syncs orders and pricing automatically with the store's Accurate accounting system, removing manual data entry between the two.}
-            \resumeItem{Wired up the Midtrans Snap payment integration so the charged amount is always computed from the server-stored order total rather than client input, closing off price manipulation at checkout by design.}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
-          {\textbf{Digital Credential Platform} (\emph{Solo Developer}) $|$
-          \href{https://github.com/fatidaprilian/digital-credential-platform}{GitHub}}{2025}
-          \resumeItemListStart
-            \resumeItem{Designed and built a platform for issuing certificates as NFTs, with wallet-based login for credential holders and a separate JWT login for institutions.}
-            \resumeItem{Stored certificate records on the Polygon blockchain instead of a database alone, so an employer could verify one directly on-chain without needing to contact us. Backend ran on NestJS, Prisma, and PostgreSQL, with certificate files stored on IPFS.}
-          \resumeItemListEnd
-
-    \resumeSubHeadingListEnd
+%-----------SKILLS-----------
+\section{Technical Skills}
+  \begin{itemize}[leftmargin=0.15in, label={}, topsep=0pt, itemsep=0pt, parsep=0pt, partopsep=0pt]
+    \small{\item{
+     \textbf{Languages}{: TypeScript, JavaScript, Python, PHP, SQL, HTML/CSS} \\
+     \textbf{Frameworks \& Libraries}{: Next.js, React, NestJS, Node.js, Laravel, FastAPI, Jest, Tailwind CSS} \\
+     \textbf{Databases \& Infrastructure}{: PostgreSQL, MySQL, Prisma, Redis, Docker, Git, Linux} \\
+     \textbf{Other}{: REST API design, Model Context Protocol (MCP), LLM integration, ERP/payment integrations} \\
+     \textbf{Spoken Languages}{: Indonesian (Native), English (Reading \& Written Communication)}
+    }}
+  \end{itemize}
 
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {Freelance Web Developer}{Indonesia (Remote)}
-      {Team of 3}{Sept. 2025 -- Dec. 2025}
+      {Software Developer Intern}{Indonesia}
+      {PT Mitra Solusi Telematika (TMT Group)}{Dec 2026 -- Present}
       \resumeItemListStart
-        \resumeItem{Developed the Next.js storefront and checkout flow for a production e-commerce site and connected it to the backend API.}
-        \resumeItem{Used Git to coordinate with two other developers and hit every milestone across the 3-month contract.}
+        \resumeItem{Joined the internal business systems team for a 6-month internship; currently onboarding into the codebase, development environment, and engineering workflows.}
       \resumeItemListEnd
 
     \resumeSubheading
-      {Web \& Content Intern}{Indonesia}
-      {Agronesia}{2022 (3 Months)}
+      {Web Development Intern}{Cibinong, Bogor, Indonesia}
+      {Department of Communication and Informatics, Bogor Regency (Diskominfo)}{Oct 2026 -- Nov 2026}
       \resumeItemListStart
-        \resumeItem{Built product landing pages with HTML and CSS and produced marketing content for the company's social media.}
+        \resumeItem{Rebuilt an internal evaluation web app (Laravel, PHP, Tailwind CSS, Alpine.js, Chart.js) by reverse-engineering legacy scoring logic with minimal documentation; hardened session security and input validation, and fixed PDF report layouts.}
+        \resumeItem{Separated category/division weights from indicator weights consistently across UI, validation, and automated tests, iterating on the interface from direct stakeholder feedback.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Back-End AI Engineering Intern}{Remote (Casper, WY, US)}
+      {FlyRank Corp. $|$ \href{https://internship.flyrank.ai/verify?id=FR-D11-7A4B0-C12F9\&first\_name=Farid}{Credential: FR-D11-7A4B0-C12F9}}{Aug 2026 -- Nov 2026}
+      \resumeItemListStart
+        \resumeItem{Built backend REST APIs integrating Claude API and OpenRouter with strict JSON schema validation, automated prompt evaluation harnesses, and AES-256-GCM encrypted API key storage.}
+        \resumeItem{Implemented background job pipelines, PDF report generation, and Model Context Protocol (MCP) tooling across two backend capstones.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Freelance Full-Stack Web Developer}{Indonesia (Remote)}
+      {Jakarta Scooter Shop (Client Project, Team of 3) $|$ \href{https://jakartascootershop.com}{Live Site}}{Sep 2025 -- Dec 2025}
+      \resumeItemListStart
+        \resumeItem{Built and deployed a live online store for a Vespa parts seller serving workshops, resellers, and retail buyers nationwide, using Next.js, NestJS, PostgreSQL, Redis, Docker, and Jest.}
+        \resumeItem{Integrated Accurate Online accounting/ERP (two-way sync, reseller price tiers), Midtrans Snap payments, and Biteship shipping rates.}
+        \resumeItem{Designed the system with two teammates (flowcharts, database ERD) before implementing the backend and database; coordinated code through Git.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
 
-%-----------PROGRAMMING SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Languages}{: TypeScript, JavaScript, Python, PHP, SQL} \\
-     \textbf{Frameworks \& Libraries}{: Next.js, React, NestJS, Laravel, FastAPI, Vitest, Tailwind CSS} \\
-     \textbf{Databases \& Infrastructure}{: PostgreSQL, MySQL, Prisma, Docker, Git, Linux} \\
-     \textbf{Other}{: REST API design and integration} \\
-     \textbf{Spoken Languages}{: Indonesian (Native), English (Reading \& Written Communication)}
-    }}
-  \end{itemize}
+%-----------PROJECTS-----------
+\section{Projects}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{Agentic Senior Core} (\emph{Creator \& Maintainer}) $|$ Node.js, TypeScript $|$
+      \href{https://www.npmjs.com/package/@ryuenn3123/agentic-senior-core}{npm} $|$
+      \href{https://github.com/fatidaprilian/Agentic-Senior-Core}{GitHub}}{Jan 2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{Built an open-source CLI and rule package providing shared engineering rules and lifecycle hooks across 20+ AI coding tools (Claude Code, Cursor, Copilot) to reduce over-engineering on routine coding tasks.}
+        \resumeItem{In controlled n=5 benchmarks vs. baseline runs without rules, cut prompt tokens by 45.1\% and lines of code by 31.5\% on crud-refactor, and lowered billed cost by 38.8\% on noisy log triage.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Neuro-Symbolic AI Trading} $|$ Python, Hybrid LR-LSTM, DQN $|$
+      \href{https://github.com/fatidaprilian/NeuroSymbolicAITrading}{GitHub}}{Aug 2026}
+      \resumeItemListStart
+        \resumeItem{Built a crypto trading simulator combining a Hybrid LR-LSTM price forecaster, a 5-action Deep Q-Network (DQN) agent, and deterministic symbolic rules (ATR, RSI, SMA) that veto high-risk buy signals.}
+        \resumeItem{Cut max drawdown vs. pure DQN by 9.3 percentage points on unseen ETH and 10.5 on XRP (BTC did not improve); paper accepted in JTIIK (SINTA 2 accredited journal, Universitas Brawijaya).}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Bina Sarana Informatika University (UBSI)}{Depok, Indonesia}
+      {Bachelor's Degree in Information Technology (S1) $|$ GPA: 3.98 / 4.00}{Sep 2023 -- Expected 2027}
+      \resumeItemListStart
+        \resumeItem{Semester 7. Coursework: Data Structures, Database Systems, Software Engineering, Cryptography.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {BNSP Professional Certification (Analyst Scheme, SKM-2019-62010-02)}{Indonesia}
+      {Indonesia's National Professional Certification Authority $|$ Declared Competent, certificate being issued}{Jul 2026}
+    \resumeSubheading
+      {PCAP: Programming Essentials in Python}{Indonesia}
+      {Cisco Networking Academy \& OpenEDG Python Institute}{Jul 2024}
+  \resumeSubHeadingListEnd
 
 \end{document}

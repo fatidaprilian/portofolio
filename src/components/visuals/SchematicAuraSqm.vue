@@ -1,6 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { useElementVisibility } from '@vueuse/core'
+import { computed } from 'vue'
 
 const props = defineProps({
   lang: { type: String, default: 'id' },
@@ -8,168 +7,110 @@ const props = defineProps({
   interactive: { type: Boolean, default: true }
 })
 
-const hostRef = ref(null)
-const isVisible = useElementVisibility(hostRef)
-const mode = ref('shaped') // 'shaped' | 'raw'
-
 const labels = computed(() =>
   props.lang === 'en'
     ? {
-        badge: 'LINUX TC + GO DAEMON',
-        toggleRaw: 'Raw Queue',
-        toggleShaped: 'Aura SQM',
-        congestedTitle: 'Unshaped Queue · Bufferbloat Spike',
-        shapedTitle: 'Aura SQM · Deterministic Pacing',
-        metric: 'Low Router CPU Overhead'
+        badge: 'GO SIMULATOR · PID LOOP',
+        meta: 'aurasim · /metrics',
+        aria: 'Aura SQM offline simulator pipeline: ICMP probe to EWMA filter to PID loop to in-memory shaper',
+        steps: [
+          { title: 'Probe ICMP', sub: 'scripted RTT' },
+          { title: 'EWMA Filter', sub: 'outlier trim' },
+          { title: 'PID Loop', sub: 'rate delta' },
+          { title: 'Memory Shaper', sub: 'in-memory' }
+        ],
+        note: 'Target OpenWrt CAKE · In-memory shaper (hardware validation pending)'
       }
     : {
-        badge: 'LINUX TC + DAEMON GO',
-        toggleRaw: 'Antrean Mentah',
-        toggleShaped: 'Aura SQM',
-        congestedTitle: 'Antrean Mentah · Lonjakan Bufferbloat',
-        shapedTitle: 'Aura SQM · Aliran Teratur',
-        metric: 'Beban CPU Router Minimal'
+        badge: 'SIMULATOR GO · LOOP PID',
+        meta: 'aurasim · /metrics',
+        aria: 'Alur simulator offline Aura SQM: probe ICMP ke filter EWMA ke loop PID ke shaper in-memory',
+        steps: [
+          { title: 'Probe ICMP', sub: 'RTT simulasi' },
+          { title: 'Filter EWMA', sub: 'buang outlier' },
+          { title: 'Loop PID', sub: 'koreksi rate' },
+          { title: 'Shaper Memori', sub: 'in-memory' }
+        ],
+        note: 'Target OpenWrt CAKE · Shaper in-memory (validasi hardware menyusul)'
       }
 )
 </script>
 
 <template>
-  <div
-    ref="hostRef"
-    class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-3 sm:p-5 gap-2.5 select-none"
-  >
-    <!-- Header Strip Outside SVG -->
+  <div class="w-full h-full bg-[var(--surface-subtle)] flex flex-col justify-between p-3.5 sm:p-5 gap-2.5 select-none">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <span class="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-panel)] text-[var(--ink-primary)]">
         {{ labels.badge }}
       </span>
-
-      <div
-        v-if="interactive && !compact"
-        class="inline-flex items-center p-0.5 rounded-full bg-[var(--surface-panel)] border border-[var(--border-hairline)]"
-        role="group"
-        :aria-label="labels.badge"
-        @click.stop
-      >
-        <button
-          type="button"
-          :aria-pressed="mode === 'raw'"
-          :class="[
-            'min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-[10px] font-semibold transition-colors',
-            mode === 'raw'
-              ? 'bg-[var(--accent-primary)] text-[var(--ink-on-accent)]'
-              : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-          ]"
-          @click.stop="mode = 'raw'"
-        >
-          {{ labels.toggleRaw }}
-        </button>
-        <button
-          type="button"
-          :aria-pressed="mode === 'shaped'"
-          :class="[
-            'min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded-full font-mono text-[11px] sm:text-[10px] font-semibold transition-colors',
-            mode === 'shaped'
-              ? 'bg-[var(--accent-verify)] text-[var(--ink-on-verify)]'
-              : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-          ]"
-          @click.stop="mode = 'shaped'"
-        >
-          {{ labels.toggleShaped }}
-        </button>
-      </div>
-
-      <span v-else-if="!compact" class="font-mono text-[10px] font-semibold text-[var(--accent-verify-text)]">
-        {{ labels.metric }}
+      <span v-if="!compact" class="font-mono text-[10px] font-medium text-[var(--ink-muted)]">
+        {{ labels.meta }}
       </span>
     </div>
 
     <svg
-      viewBox="0 0 400 156"
+      viewBox="0 0 400 132"
       class="w-full h-auto my-auto"
       role="img"
-      :aria-label="mode === 'raw' ? labels.congestedTitle : labels.shapedTitle"
+      :aria-label="labels.aria"
     >
-      <!-- Raw Queue Lane -->
-      <g class="sqm-lane" :opacity="mode === 'raw' ? 1 : 0.32">
-        <text x="12" y="24" class="fill-[var(--ink-muted)] font-mono text-[10px] font-semibold">
-          {{ labels.congestedTitle }}
-        </text>
-        <line x1="12" y1="44" x2="388" y2="44" stroke="var(--border-strong)" stroke-width="1.5" />
-        <rect x="24" y="35" width="26" height="18" rx="4" fill="var(--accent-primary)" />
-        <rect x="54" y="35" width="32" height="18" rx="4" fill="var(--accent-primary)" />
-        <rect x="90" y="35" width="24" height="18" rx="4" fill="var(--accent-warn)" />
-        <rect x="118" y="35" width="36" height="18" rx="4" fill="var(--accent-primary)" />
-        <line
-          x1="162"
-          y1="44"
-          x2="306"
-          y2="44"
-          stroke="var(--accent-primary)"
-          stroke-width="2"
-          stroke-dasharray="5 7"
-          :class="['sqm-stream-fast', { 'is-paused': !isVisible || mode !== 'raw' }]"
-        />
-        <rect x="312" y="32" width="68" height="24" rx="6" fill="var(--surface-panel)" stroke="var(--accent-primary)" stroke-width="1.5" />
-        <text x="346" y="48" text-anchor="middle" class="fill-[var(--accent-primary-text)] font-mono text-[10px] font-bold">DROP</text>
-      </g>
+      <defs>
+        <marker
+          id="aura-arrow"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--border-strong)" />
+        </marker>
+      </defs>
 
-      <!-- Aura SQM Shaped Lane -->
-      <g class="sqm-lane" :opacity="mode === 'shaped' ? 1 : 0.35">
-        <text x="12" y="98" class="fill-[var(--ink-primary)] font-mono text-[10px] font-semibold">
-          {{ labels.shapedTitle }}
-        </text>
-        <line x1="12" y1="122" x2="388" y2="122" stroke="var(--border-strong)" stroke-width="1.5" />
-        <line
-          x1="12"
-          y1="122"
-          x2="388"
-          y2="122"
-          stroke="var(--accent-verify)"
-          stroke-width="3"
-          stroke-dasharray="14 14"
-          :class="['sqm-stream', { 'is-paused': !isVisible || mode !== 'shaped' }]"
-        />
-        <rect x="150" y="106" width="100" height="32" rx="8" fill="var(--accent-verify)" />
-        <text x="200" y="126" text-anchor="middle" class="fill-[var(--ink-on-verify)] font-mono text-[11px] font-bold">
-          tc · fq_codel
-        </text>
-      </g>
+      <!-- Connectors -->
+      <line x1="94" y1="66" x2="108" y2="66" stroke="var(--border-strong)" stroke-width="1.5" marker-end="url(#aura-arrow)" />
+      <line x1="194" y1="66" x2="208" y2="66" stroke="var(--border-strong)" stroke-width="1.5" marker-end="url(#aura-arrow)" />
+      <line x1="294" y1="66" x2="308" y2="66" stroke="var(--border-strong)" stroke-width="1.5" marker-end="url(#aura-arrow)" />
+
+      <!-- Node 1 -->
+      <rect x="8" y="34" width="84" height="64" rx="10" fill="var(--surface-panel)" stroke="var(--border-strong)" stroke-width="1.25" />
+      <text x="50" y="61" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">
+        {{ labels.steps[0].title }}
+      </text>
+      <text x="50" y="79" text-anchor="middle" class="fill-[var(--ink-muted)] font-mono text-[9px] font-medium">
+        {{ labels.steps[0].sub }}
+      </text>
+
+      <!-- Node 2 -->
+      <rect x="110" y="34" width="84" height="64" rx="10" fill="var(--surface-panel)" stroke="var(--border-strong)" stroke-width="1.25" />
+      <text x="152" y="61" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">
+        {{ labels.steps[1].title }}
+      </text>
+      <text x="152" y="79" text-anchor="middle" class="fill-[var(--ink-muted)] font-mono text-[9px] font-medium">
+        {{ labels.steps[1].sub }}
+      </text>
+
+      <!-- Node 3 -->
+      <rect x="210" y="34" width="84" height="64" rx="10" fill="var(--surface-panel)" stroke="var(--border-strong)" stroke-width="1.25" />
+      <text x="252" y="61" text-anchor="middle" class="fill-[var(--ink-primary)] font-mono text-[10px] font-bold">
+        {{ labels.steps[2].title }}
+      </text>
+      <text x="252" y="79" text-anchor="middle" class="fill-[var(--ink-muted)] font-mono text-[9px] font-medium">
+        {{ labels.steps[2].sub }}
+      </text>
+
+      <!-- Node 4 -->
+      <rect x="310" y="34" width="82" height="64" rx="10" fill="var(--accent-verify)" />
+      <text x="351" y="61" text-anchor="middle" class="fill-[var(--ink-on-verify)] font-mono text-[9.5px] font-bold">
+        {{ labels.steps[3].title }}
+      </text>
+      <text x="351" y="79" text-anchor="middle" class="fill-[var(--ink-on-verify)] font-mono text-[9px] font-medium">
+        {{ labels.steps[3].sub }}
+      </text>
     </svg>
+
+    <p v-if="!compact" class="font-mono text-[10.5px] leading-snug text-[var(--ink-muted)] truncate">
+      {{ labels.note }}
+    </p>
   </div>
 </template>
-
-<style scoped>
-.sqm-stream {
-  animation: sqm-flow 1.35s linear infinite;
-}
-.sqm-stream-fast {
-  animation: sqm-flow 0.85s linear infinite;
-}
-.sqm-stream.is-paused,
-.sqm-stream-fast.is-paused {
-  animation-play-state: paused;
-}
-.sqm-lane {
-  transition: opacity 220ms ease;
-}
-
-@keyframes sqm-flow {
-  from {
-    stroke-dashoffset: 56;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sqm-stream,
-  .sqm-stream-fast {
-    animation: none;
-  }
-  .sqm-lane {
-    transition: none;
-  }
-}
-</style>

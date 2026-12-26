@@ -7,7 +7,7 @@ Personal portfolio website for Farid Eka Aprilian (`faridekaaprilian.dev`), buil
 - **Framework:** Vue 3 (`^3.4.0`, Composition API with `<script setup>`)
 - **Build Tool:** Vite (`^5.0.0`) with `@vitejs/plugin-vue`
 - **Styling:** Tailwind CSS (`^3.4.1`), PostCSS, Autoprefixer, and CSS custom properties in `src/style.css`
-- **Motion & Scroll:** GSAP (`^3.15.0`) and Lenis (`@studio-freight/lenis ^1.0.42`)
+- **Motion & Scroll:** GSAP (`^3.15.0`) and Lenis (`lenis ^1.3.32`)
 - **Utilities & Icons:** `@vueuse/core` and `lucide-vue-next`
 - **Typography:** `@fontsource-variable/inter`, `@fontsource-variable/jetbrains-mono`, and `@fontsource-variable/fraunces`
 
@@ -15,11 +15,12 @@ Personal portfolio website for Farid Eka Aprilian (`faridekaaprilian.dev`), buil
 
 - `src/App.vue`: Root shell managing theme (`auto`, `light`, `dark`), language (`id`, `en`), scroll orchestration, `SpecDrawer`, and `CommandPalette`.
 - `src/components/layout/`: `Navbar.vue` and `Footer.vue`.
-- `src/components/sections/`: `Hero.vue`, `KineticMarquee.vue`, `About.vue`, `Works.vue`, `Skills.vue`, `Experience.vue`, and `Contact.vue`.
-- `src/components/ui/`: `CommandPalette.vue` and `SpecDrawer.vue`.
+- `src/components/sections/`: `Hero.vue`, `About.vue`, `Works.vue`, `Skills.vue`, `Experience.vue`, and `Contact.vue`.
+- `src/components/ui/`: `CommandPalette.vue`, `ProjectCard.vue`, and `SpecDrawer.vue`.
 - `src/components/visuals/`: `ProjectVisual.vue`, `SchematicAuraSqm.vue`, `SchematicCredentialChain.vue`, and `SchematicNeuroSymbolic.vue`.
-- `src/composables/`: `useScrollMotion.js`, `useThemeTransition.js`, and `useMagnetic.js`.
+- `src/composables/`: `useScrollMotion.js` and `useThemeTransition.js`.
 - `src/data/`: `careerProfile.js`, `projects.js`, and `locales.js`.
+- `scripts/prerender.mjs`: Prerenders the built app into `dist/index.html` during `npm run build`.
 - `scripts/sync-github-avatar.mjs`: Syncs the local GitHub avatar asset into `public/avatar-github.jpg` and `public/avatar-meta.json`.
 
 ## Local Development

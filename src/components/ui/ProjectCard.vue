@@ -38,24 +38,23 @@ const emit = defineEmits(['open', 'copyCmd'])
       </div>
 
       <button
-        v-if="project.screenshot"
         type="button"
         data-work-frame
-        class="group w-full aspect-video rounded-[10px] overflow-hidden border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-[var(--surface-subtle)] block cursor-pointer transition-colors"
+        :class="[
+          'group w-full rounded-[10px] overflow-hidden border border-[var(--border-hairline)] hover:border-[var(--border-strong)] bg-[var(--surface-subtle)] block text-left cursor-pointer transition-colors',
+          project.screenshot ? 'aspect-video' : 'min-h-[220px] sm:aspect-video'
+        ]"
         :aria-label="`${c.worksViewDetailsAria} ${project.title}`"
         @click="emit('open', project)"
       >
-        <div class="w-full h-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]">
+        <div
+          v-if="project.screenshot"
+          class="w-full h-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+        >
           <ProjectVisual :project="project" :lang="lang" imgAttr compact />
         </div>
+        <ProjectVisual v-else :project="project" :lang="lang" />
       </button>
-      <div
-        v-else
-        data-work-frame
-        class="w-full min-h-[220px] sm:aspect-video rounded-[10px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-subtle)]"
-      >
-        <ProjectVisual :project="project" :lang="lang" />
-      </div>
     </div>
 
     <div

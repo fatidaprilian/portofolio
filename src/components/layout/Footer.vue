@@ -1,7 +1,5 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
 import { ArrowUp } from 'lucide-vue-next'
-import { bindMagnetic } from '../../composables/useMagnetic'
 
 defineProps({
   c: { type: Object, required: true },
@@ -10,19 +8,6 @@ defineProps({
 })
 
 const emit = defineEmits(['scrollToTop'])
-const topBtnRef = ref(null)
-
-let cleanupMagnetic = null
-
-onMounted(() => {
-  if (topBtnRef.value) {
-    cleanupMagnetic = bindMagnetic(topBtnRef.value, { strength: 0.22, maxOffset: 5 })
-  }
-})
-
-onUnmounted(() => {
-  if (cleanupMagnetic) cleanupMagnetic()
-})
 </script>
 
 <template>
@@ -68,7 +53,6 @@ onUnmounted(() => {
       </nav>
 
       <button
-        ref="topBtnRef"
         type="button"
         class="btn-studio-secondary min-h-[44px] sm:min-h-[38px] px-4 py-2 font-mono text-xs font-semibold"
         @click="emit('scrollToTop')"

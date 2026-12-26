@@ -37,8 +37,6 @@
     --accent-warn: #B45309;
     --accent-warn-soft: rgba(180, 83, 9, 0.12);
 
-    --grain-opacity: 0.025;
-
     --status-success-bg: #ECFDF5;
     --status-success-text: #065F46;
     --status-success-border: #10B981;
@@ -93,8 +91,6 @@
     --accent-warn: #FBBF24;
     --accent-warn-soft: rgba(251, 191, 36, 0.14);
 
-    --grain-opacity: 0.03;
-
     --status-success-bg: #052E22;
     --status-success-text: #A7F3D0;
     --status-success-border: #34D399;
@@ -133,21 +129,6 @@
     font-size: 15px;
     line-height: 1.55;
     position: relative;
-  }
-
-  /* Subtle matte paper-grain texture for tactile warmth without visual noise */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-    opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 180px 180px;
   }
 
   h1, h2, h3, h4, p, blockquote, figure {

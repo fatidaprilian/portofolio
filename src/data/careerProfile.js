@@ -1,6 +1,6 @@
 const careerProfileSource = {
   id: {
-    location: 'Depok / Jakarta, Indonesia (WIB / UTC+7)',
+    location: 'Bogor, Indonesia (WIB / UTC+7)',
     contactActions: {
       emailLabel: 'Email',
       emailValue: 'faridaprilian214@gmail.com',
@@ -15,6 +15,15 @@ const careerProfileSource = {
     },
     timelineLabel: 'Linimasa Pengalaman',
     timelineItems: [
+      {
+        period: 'Des. 2026 – Sekarang',
+        title: 'Software Developer Intern',
+        role: 'PT Mitra Solusi Telematika (TMT Group)',
+        description:
+          'Menjalani program magang 6 bulan di tim sistem bisnis internal; saat ini dalam tahap onboarding lingkungan pengembangan dan alur kerja rekayasa perusahaan.',
+        technologies: [],
+        impact: 'Sedang Berjalan'
+      },
       {
         period: 'Okt. 2026 – Nov. 2026',
         title: 'Web Development Intern',
@@ -31,8 +40,8 @@ const careerProfileSource = {
         description:
           'Mengembangkan arsitektur backend, integrasi LLM dan tooling, serta evaluasi model skala produksi dalam program magang AI global terverifikasi.',
         technologies: ['Python', 'FastAPI', 'REST API', 'AI Tooling', 'Docker', 'PostgreSQL'],
-        impact: 'Terverifikasi (FR-D1-FBE8F-0F92A)',
-        url: 'https://internship.flyrank.ai/verify?id=FR-D1-FBE8F-0F92A&first_name=Farid'
+        impact: 'Terverifikasi (FR-D11-7A4B0-C12F9)',
+        url: 'https://internship.flyrank.ai/verify?id=FR-D11-7A4B0-C12F9&first_name=Farid'
       },
       {
         period: 'Sept. 2025 – Des. 2025',
@@ -80,7 +89,7 @@ const careerProfileSource = {
     ]
   },
   en: {
-    location: 'Depok / Jakarta, Indonesia (WIB / UTC+7)',
+    location: 'Bogor, Indonesia (WIB / UTC+7)',
     contactActions: {
       emailLabel: 'Email',
       emailValue: 'faridaprilian214@gmail.com',
@@ -95,6 +104,15 @@ const careerProfileSource = {
     },
     timelineLabel: 'Experience Timeline',
     timelineItems: [
+      {
+        period: 'Dec. 2026 – Present',
+        title: 'Software Developer Intern',
+        role: 'PT Mitra Solusi Telematika (TMT Group)',
+        description:
+          'Completing a 6-month internship on the internal business systems team; currently onboarding into the development environment and engineering workflows.',
+        technologies: [],
+        impact: 'Ongoing'
+      },
       {
         period: 'Oct. 2026 – Nov. 2026',
         title: 'Web Development Intern',
@@ -111,8 +129,8 @@ const careerProfileSource = {
         description:
           'Engineered backend architectures, LLM/tooling integrations, and production-grade model evaluation pipelines in a globally verified AI internship.',
         technologies: ['Python', 'FastAPI', 'REST API', 'AI Tooling', 'Docker', 'PostgreSQL'],
-        impact: 'Verified (FR-D1-FBE8F-0F92A)',
-        url: 'https://internship.flyrank.ai/verify?id=FR-D1-FBE8F-0F92A&first_name=Farid'
+        impact: 'Verified (FR-D11-7A4B0-C12F9)',
+        url: 'https://internship.flyrank.ai/verify?id=FR-D11-7A4B0-C12F9&first_name=Farid'
       },
       {
         period: 'Sept. 2025 – Dec. 2025',

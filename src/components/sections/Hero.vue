@@ -3,7 +3,6 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { ArrowDown } from 'lucide-vue-next'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
-import { bindMagnetic } from '../../composables/useMagnetic'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -14,13 +13,8 @@ defineProps({
 const emit = defineEmits(['goToSection'])
 
 const sectionRef = ref(null)
-const cardWrapRef = ref(null)
-const cardStageRef = ref(null)
-const primaryCtaRef = ref(null)
-const secondaryCtaRef = ref(null)
 
 let mm = null
-let cleanups = []
 
 const playEntrance = () => {
   if (!sectionRef.value) return
@@ -68,52 +62,8 @@ const playEntrance = () => {
   })
 }
 
-const bindHeroCardTilt = () => {
-  if (typeof window === 'undefined' || !cardWrapRef.value || !cardStageRef.value) return
-  const isFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-  const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (!isFine || isReduced) return
-
-  const stage = cardStageRef.value
-  const wrap = cardWrapRef.value
-
-  const rxTo = gsap.quickTo(stage, 'rotationX', { duration: 0.35, ease: 'power3.out' })
-  const ryTo = gsap.quickTo(stage, 'rotationY', { duration: 0.35, ease: 'power3.out' })
-
-  const onMove = (e) => {
-    const rect = wrap.getBoundingClientRect()
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2
-    rxTo(-ny * 4.5)
-    ryTo(nx * 4.5)
-  }
-
-  const onLeave = () => {
-    rxTo(0)
-    ryTo(0)
-  }
-
-  wrap.addEventListener('pointermove', onMove)
-  wrap.addEventListener('pointerleave', onLeave)
-  wrap.addEventListener('pointercancel', onLeave)
-
-  cleanups.push(() => {
-    wrap.removeEventListener('pointermove', onMove)
-    wrap.removeEventListener('pointerleave', onLeave)
-    wrap.removeEventListener('pointercancel', onLeave)
-    gsap.set(stage, { clearProps: 'transform' })
-  })
-}
-
 onMounted(() => {
   playEntrance()
-  bindHeroCardTilt()
-  if (primaryCtaRef.value) {
-    cleanups.push(bindMagnetic(primaryCtaRef.value, { strength: 0.2, maxOffset: 6 }))
-  }
-  if (secondaryCtaRef.value) {
-    cleanups.push(bindMagnetic(secondaryCtaRef.value, { strength: 0.2, maxOffset: 6 }))
-  }
 })
 
 onUnmounted(() => {
@@ -121,8 +71,6 @@ onUnmounted(() => {
     mm.revert()
     mm = null
   }
-  cleanups.forEach((fn) => fn())
-  cleanups = []
 })
 </script>
 
@@ -184,7 +132,6 @@ onUnmounted(() => {
 
           <div data-hero-actions class="flex flex-col min-[420px]:flex-row flex-wrap gap-3 items-stretch min-[420px]:items-center w-full sm:w-auto">
             <button
-              ref="primaryCtaRef"
               type="button"
               class="btn-studio-primary justify-center flex-1 sm:flex-none text-sm sm:text-[15px] py-3 px-6 min-h-[44px]"
               @click="emit('goToSection', 'works')"
@@ -194,7 +141,6 @@ onUnmounted(() => {
             </button>
 
             <button
-              ref="secondaryCtaRef"
               type="button"
               class="btn-studio-secondary justify-center flex-1 sm:flex-none text-sm sm:text-[15px] py-3 px-6 min-h-[44px]"
               @click="emit('goToSection', 'contact')"
@@ -211,32 +157,20 @@ onUnmounted(() => {
             class="w-full max-w-[356px]"
           >
             <div data-hero-artboard-scroll>
-              <div
-                ref="cardWrapRef"
-                class="relative w-full"
-                style="perspective: 1100px;"
-              >
-                <div
-                  ref="cardStageRef"
-                  class="relative"
-                  style="transform-style: preserve-3d;"
-                >
-                  <figure class="studio-panel p-2.5 overflow-hidden">
-                    <div class="w-full aspect-[4/4.35] rounded-[10px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-subtle)]">
-                      <img
-                        src="/avatar-github.jpg"
-                        alt="Farid Eka Aprilian"
-                        class="w-full h-full object-cover"
-                        fetchpriority="high"
-                      />
-                    </div>
-                    <figcaption class="px-1.5 pt-2.5 pb-0.5 flex items-baseline justify-between gap-3 font-mono text-[11px] text-[var(--ink-muted)]">
-                      <span class="font-medium text-[var(--ink-primary)] truncate">Farid Eka Aprilian</span>
-                      <span class="shrink-0 tabular-nums">{{ c.heroCaptionLocation }}</span>
-                    </figcaption>
-                  </figure>
+              <figure class="studio-panel p-2.5 overflow-hidden">
+                <div class="w-full aspect-[4/4.35] rounded-[10px] overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-subtle)]">
+                  <img
+                    src="/avatar-github.jpg"
+                    alt="Farid Eka Aprilian"
+                    class="w-full h-full object-cover"
+                    fetchpriority="high"
+                  />
                 </div>
-              </div>
+                <figcaption class="px-1.5 pt-2.5 pb-0.5 flex items-baseline justify-between gap-3 font-mono text-[11px] text-[var(--ink-muted)]">
+                  <span class="font-medium text-[var(--ink-primary)] truncate">Farid Eka Aprilian</span>
+                  <span class="shrink-0 tabular-nums">{{ c.heroCaptionLocation }}</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>

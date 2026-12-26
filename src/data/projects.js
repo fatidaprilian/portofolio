@@ -64,14 +64,14 @@ const projectSource = [
     installCmd: 'npx @ryuenn3123/agentic-senior-core',
     flagshipMetrics: {
       id: [
-        { value: '-30%', label: 'Konsumsi Token' },
-        { value: '-42%', label: 'Biaya Eksekusi' },
-        { value: '20+', label: 'Alat AI Coding' }
+        { value: '-45.1%', label: 'Prompt Token (crud-refactor, n=5)' },
+        { value: '-31.5%', label: 'Baris Kode / LOC (n=5)' },
+        { value: '20+', label: 'Host AI Coding' }
       ],
       en: [
-        { value: '-30%', label: 'Token Usage' },
-        { value: '-42%', label: 'Compute Cost' },
-        { value: '20+', label: 'AI Coding Tools' }
+        { value: '-45.1%', label: 'Prompt Tokens (crud-refactor, n=5)' },
+        { value: '-31.5%', label: 'Lines of Code (n=5)' },
+        { value: '20+', label: 'AI Coding Hosts' }
       ]
     },
     role: {
@@ -85,25 +85,25 @@ const projectSource = [
     keyPoints: {
       id: [
         'Dipublikasikan sebagai @ryuenn3123/agentic-senior-core di npm',
-        'Digunakan di 20+ alat AI coding dengan pengguna nyata',
-        'Benchmark internal: 30% lebih sedikit token & 42% lebih hemat biaya'
+        'Mendukung 20+ host dan editor AI coding',
+        'Benchmark n=5: -45,1% prompt token & -31,5% LOC (crud-refactor); -38,8% biaya pada triage log'
       ],
       en: [
         'Published as @ryuenn3123/agentic-senior-core on npm',
-        'Used inside 20+ different AI coding tools',
-        'Internal benchmarks: 30% fewer tokens & 42% lower cost'
+        'Supports 20+ AI coding hosts and editors',
+        'n=5 benchmarks: -45.1% prompt tokens & -31.5% LOC (crud-refactor); -38.8% cost on log triage'
       ]
     },
     caseStudy: {
       id: {
         constraint: 'AI coding agent sering membangun kode berlebihan dan memboroskan token pada instruksi sederhana.',
         decision: 'Menyusun aturan rekayasa terstruktur (Agentic Senior Core) yang dapat dimuat dan dijalankan oleh 20+ lingkungan AI coding.',
-        outcome: 'Mengurangi konsumsi token hingga 30% dan menghemat biaya hingga 42% pada tugas pengkodean kompleks.'
+        outcome: 'Pada benchmark terkontrol (n=5), menekan prompt token sebesar 45,1% dan LOC sebesar 31,5% pada tugas crud-refactor, serta memangkas biaya 38,8% pada skenario triage log bernois.'
       },
       en: {
         constraint: 'AI coding agents frequently over-engineer simple requests and waste excessive tokens.',
         decision: 'Designed a shared set of engineering rules (Agentic Senior Core) compatible across 20+ AI coding environments.',
-        outcome: 'Reduced token consumption by 30% and lowered cost by 42% on complex coding tasks.'
+        outcome: 'In controlled n=5 benchmarks, reduced prompt tokens by 45.1% and LOC by 31.5% on crud-refactor, and cut billed cost by 38.8% on noisy log triage.'
       }
     },
     tags: ['TypeScript', 'npm Package', 'AI Architecture', 'Open Source']
@@ -199,30 +199,38 @@ const projectSource = [
     schematic: 'aura-sqm',
     link: 'https://github.com/fatidaprilian/aura-sqm',
     role: {
-      id: 'Kendali Lalu Lintas Jaringan',
-      en: 'Network Traffic Control'
+      id: 'Simulator SQM & Loop Kontrol Go',
+      en: 'Go SQM Control-Loop Simulator'
     },
     summary: {
-      id: 'Sistem kendali lalu lintas jaringan dinamis berbasis Golang yang dirancang untuk optimasi bandwidth dan pengurangan latensi di lingkungan OpenWrt.',
-      en: 'A dynamic network traffic control system built in Go, designed for bandwidth optimization and latency reduction in OpenWrt environments.'
+      id: 'Scaffold daemon dan simulator offline Smart Queue Management (SQM) berbasis Go dengan filter latensi EWMA/outlier, loop kontrol PID, shaper in-memory, dan endpoint metrik Prometheus untuk target router OpenWrt.',
+      en: 'Go Smart Queue Management (SQM) scaffold and offline simulator featuring EWMA/outlier latency filtering, a PID control loop, an in-memory shaper, and a Prometheus metrics endpoint targeting OpenWrt routers.'
     },
     keyPoints: {
-      id: ['Optimasi SQM berbasis Go', 'Interaksi kernel tc langsung', 'Ringan untuk hardware embedded'],
-      en: ['Go-based SQM optimization', 'Direct kernel tc interaction', 'Lightweight for embedded hardware']
+      id: [
+        'Loop kontrol PID & filter latensi EWMA/outlier berbasis Go',
+        'Simulator offline (aurasim) dengan MemoryController & metrik Prometheus',
+        'Validasi konfigurasi & unit test; backend CAKE/netlink menunggu validasi hardware'
+      ],
+      en: [
+        'Go PID control loop with EWMA and outlier latency filtering',
+        'Offline simulator (aurasim) with MemoryController & Prometheus metrics',
+        'Config validation & unit tests; OpenWrt CAKE/netlink backend pending hardware validation'
+      ]
     },
     caseStudy: {
       id: {
-        constraint: 'Perangkat tertanam OpenWrt memiliki keterbatasan CPU dan RAM untuk menjalankan logika kendali lalu lintas.',
-        decision: 'Mengembangkan daemon Go dengan beban sumber daya rendah yang berinteraksi langsung dengan subsistem tc kernel Linux.',
-        outcome: 'Mengurangi latensi jaringan secara signifikan tanpa membebani CPU router.'
+        constraint: 'Merancang logika adaptasi bandwidth SQM untuk router OpenWrt berdaya rendah (MT7621, 128 MB RAM) agar bisa diuji deterministik sebelum menyentuh qdisc perangkat asli.',
+        decision: 'Membangun mesin simulasi dan loop kontrol PID berbasis Go lengkap dengan filter EWMA/outlier, shaper in-memory, validasi konfigurasi, unit test, serta endpoint Prometheus /metrics.',
+        outcome: 'Simulator offline berhasil memvalidasi respons penurunan dan pemulihan rate secara deterministik terhadap lonjakan latensi; integrasi backend OpenWrt CAKE/netlink dijadwalkan setelah validasi hardware.'
       },
       en: {
-        constraint: 'Embedded OpenWrt hardware has limited CPU/RAM resources for executing traffic control logic.',
-        decision: 'Developed a low-overhead Go-based daemon interacting directly with the Linux kernel tc subsystem.',
-        outcome: 'Significantly reduced network latency and bufferbloat without router CPU overhead.'
+        constraint: 'Designing adaptive SQM rate-control logic for resource-constrained OpenWrt routers (MT7621, 128 MB RAM) that can be verified deterministically before modifying live router qdisc state.',
+        decision: 'Built a Go simulation engine and PID control loop with EWMA/outlier filtering, an in-memory shaper, config validation, unit tests, and a Prometheus /metrics endpoint.',
+        outcome: 'Offline simulator validates deterministic rate backoff and recovery under scripted latency spikes; native OpenWrt CAKE/netlink writes are queued pending target hardware validation.'
       }
     },
-    tags: ['Go', 'Networking', 'OpenWrt', 'Linux Kernel']
+    tags: ['Go', 'PID Control', 'SQM Simulator', 'Prometheus', 'OpenWrt (Target)']
   },
   {
     title: 'Neuro-Symbolic AI Trading',
@@ -255,12 +263,12 @@ const projectSource = [
       id: {
         constraint: 'Agen DQN murni sensitif terhadap desain reward dan cenderung overtrading saat pasar turun berkepanjangan.',
         decision: 'Menggabungkan prediksi Hybrid LR–LSTM, agen DQN, dan lapisan pengaman simbolik berbasis ATR, RSI, serta SMA sebagai mekanisme veto yang tidak dapat ditimpa.',
-        outcome: 'Menekan max drawdown 9,3 poin di ETH dan 10,5 poin di XRP dibanding baseline DQN murni; makalah riset diterima di JTIIK (SINTA 2).'
+        outcome: 'Menekan max drawdown 9,3 poin di ETH dan 10,5 poin di XRP dibanding baseline DQN murni (444 veto; drawdown BTC belum membaik). Makalah riset diterima di JTIIK (SINTA 2).'
       },
       en: {
         constraint: 'Pure DQN agents are sensitive to reward design and tend to overtrade during prolonged bearish markets.',
         decision: 'Combined Hybrid LR–LSTM forecasting, a DQN agent, and a symbolic safety net built on ATR, RSI, and SMA as an un-overrideable veto layer.',
-        outcome: 'Reduced maximum drawdown by 9.3 points on ETH and 10.5 on XRP versus the pure DQN baseline; paper accepted in JTIIK (SINTA 2).'
+        outcome: 'Reduced max drawdown by 9.3 points on ETH and 10.5 points on XRP versus the pure DQN baseline (444 vetoes; BTC drawdown did not improve). Paper accepted in JTIIK (SINTA 2).'
       }
     },
     tags: ['Python', 'Hybrid LR–LSTM', 'DQN', 'Reinforcement Learning', 'Research']

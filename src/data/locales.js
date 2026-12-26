@@ -4,7 +4,7 @@ export const copy = {
     coverHeadline: ['Farid Eka Aprilian', 'Software & Systems Engineer'],
     coverBody:
       'Membangun aplikasi web skala produksi, integrasi backend ERP, dan tooling untuk AI coding agent.',
-    heroCaptionLocation: 'Depok / Jakarta · UTC+7',
+    heroCaptionLocation: 'Bogor, Indonesia · UTC+7',
     ctaView: 'Lihat Proyek',
     ctaContact: 'Hubungi Saya',
     ctaDownloadCv: 'Unduh CV',
@@ -25,7 +25,7 @@ export const copy = {
     themeActiveAnnouncement: 'Tema {theme} aktif',
     themeCycleAria: 'Ubah tema tampilan (saat ini: {theme})',
 
-    availabilityStatus: 'Sedang magang · Terbuka untuk kolaborasi & peluang pasca-magang',
+    availabilityStatus: 'Magang di TMT Group · Siap full-time mulai Juni 2027',
     viewModeList: 'Indeks',
     viewModeGrid: 'Galeri',
     cmdPrompt: 'Cari proyek, keahlian, atau bagian halaman...',
@@ -50,13 +50,13 @@ export const copy = {
 
     aboutTitle: 'Tentang Saya',
     aboutBodyP1:
-      'Saya software engineer di Depok/Jakarta. Sehari-hari saya mengerjakan arsitektur backend, pemodelan basis data, integrasi ERP dan webhook, serta antarmuka web yang responsif.',
+      'Saya software engineer di Bogor, Indonesia. Sehari-hari saya mengerjakan arsitektur backend, pemodelan basis data, integrasi ERP dan webhook, serta antarmuka web yang responsif.',
     aboutBodyP2:
-      'Di luar pekerjaan klien, saya memelihara paket open-source untuk membantu AI coding agent bekerja dengan aturan rekayasa yang konsisten, serta bereksperimen dengan daemon jaringan Linux dan riset AI.',
+      'Di luar pekerjaan klien, saya memelihara paket open-source untuk membantu AI coding agent bekerja dengan aturan rekayasa yang konsisten, serta bereksperimen dengan simulator kendali trafik jaringan Go dan riset AI.',
 
     highlightsTitle: 'Sekilas Profil',
     highlights: [
-      { label: 'Domisili', value: 'Depok / Jakarta, Indonesia' },
+      { label: 'Domisili', value: 'Bogor, Indonesia' },
       { label: 'Pendidikan', value: 'S1 Teknologi Informasi — UBSI Depok (IPK 3.98)' },
       { label: 'Fokus Utama', value: 'Full-Stack Web, Backend Terdistribusi & AI Tooling' },
       { label: 'Open Source', value: 'Pembuat @ryuenn3123/agentic-senior-core' }
@@ -70,7 +70,7 @@ export const copy = {
     worksSlideNext: 'Proyek berikutnya',
     ctaDetails: 'Baca Studi Kasus',
     worksViewDetailsAria: 'Baca studi kasus',
-    worksMoreReposBadge: '20+ Repositori',
+    worksMoreReposBadge: '50+ Repositori',
     moreProjectsTitle: 'Lihat Proyek Lainnya di GitHub',
     moreProjectsSubtitle: 'Eksperimen kode, skrip otomasi, dan proyek open-source lainnya di GitHub.',
     moreProjectsCta: 'Buka GitHub',
@@ -99,7 +99,7 @@ export const copy = {
       {
         id: 'systems-kernel',
         title: 'Sistem & Jaringan',
-        focus: 'Daemon ringan & kendali trafik kernel',
+        focus: 'Simulator SQM, loop kontrol PID, dan filter latensi Go',
         proofProjectId: 'aura-sqm',
         proofProjectTitle: 'Aura SQM'
       },
@@ -120,7 +120,7 @@ export const copy = {
     contactTitle: 'Hubungi Saya',
     contactMeetingSub: 'Diskusi teknis 30 menit',
     contactBody:
-      'Sedang menjalani magang; terbuka untuk kolaborasi proyek dan peluang full-time setelah magang.',
+      'Sedang menjalani magang di PT Mitra Solusi Telematika (TMT Group); terbuka untuk kolaborasi proyek dan peluang full-time mulai Juni 2027.',
     contactGithubLabel: 'Profil GitHub (@fatidaprilian)',
     contactLinkedinLabel: 'Profil LinkedIn (farid-aprilian)',
     contactCopyEmailAction: 'Salin Email',
@@ -166,7 +166,7 @@ export const copy = {
     coverHeadline: ['Farid Eka Aprilian', 'Software & Systems Engineer'],
     coverBody:
       'Building production web applications, backend ERP integrations, and tooling for AI coding agents.',
-    heroCaptionLocation: 'Depok / Jakarta · UTC+7',
+    heroCaptionLocation: 'Bogor, Indonesia · UTC+7',
     ctaView: 'View Projects',
     ctaContact: 'Get in Touch',
     ctaDownloadCv: 'Download CV',
@@ -187,7 +187,7 @@ export const copy = {
     themeActiveAnnouncement: '{theme} theme active',
     themeCycleAria: 'Switch display theme (current: {theme})',
 
-    availabilityStatus: 'Currently interning · Open to collaborations & post-internship roles',
+    availabilityStatus: 'Interning at TMT Group · Open to full-time roles from June 2027',
     viewModeList: 'Index',
     viewModeGrid: 'Gallery',
     cmdPrompt: 'Search projects, skills, or sections...',
@@ -212,13 +212,13 @@ export const copy = {
 
     aboutTitle: 'About',
     aboutBodyP1:
-      'I am a software engineer based in Depok/Jakarta, working across backend architecture, database modeling, ERP and webhook integrations, and responsive web interfaces.',
+      'I am a software engineer based in Bogor, Indonesia, working across backend architecture, database modeling, ERP and webhook integrations, and responsive web interfaces.',
     aboutBodyP2:
-      'Outside client projects, I maintain an open-source ruleset for AI coding agents and explore Linux networking daemons and applied AI research.',
+      'Outside client projects, I maintain an open-source ruleset for AI coding agents and build Go network traffic-control simulators alongside applied AI research.',
 
     highlightsTitle: 'Quick Profile',
     highlights: [
-      { label: 'Location', value: 'Depok / Jakarta, Indonesia' },
+      { label: 'Location', value: 'Bogor, Indonesia' },
       { label: 'Education', value: 'B.S. Information Technology — UBSI Depok (GPA 3.98)' },
       { label: 'Core Focus', value: 'Full-Stack Web, Distributed Backend & AI Tooling' },
       { label: 'Open Source', value: 'Author @ryuenn3123/agentic-senior-core' }
@@ -232,7 +232,7 @@ export const copy = {
     worksSlideNext: 'Next project',
     ctaDetails: 'Read Case Study',
     worksViewDetailsAria: 'Read case study for',
-    worksMoreReposBadge: '20+ Repos',
+    worksMoreReposBadge: '50+ Repos',
     moreProjectsTitle: 'Explore More Projects on GitHub',
     moreProjectsSubtitle: 'Other open-source projects, experiments, and scripts on GitHub.',
     moreProjectsCta: 'Open GitHub',
@@ -261,7 +261,7 @@ export const copy = {
       {
         id: 'systems-kernel',
         title: 'Systems & Networking',
-        focus: 'Low-overhead daemons & kernel traffic control',
+        focus: 'Go SQM simulators, PID control loops & latency filtering',
         proofProjectId: 'aura-sqm',
         proofProjectTitle: 'Aura SQM'
       },
@@ -282,7 +282,7 @@ export const copy = {
     contactTitle: 'Get in Touch',
     contactMeetingSub: '30 min technical consultation',
     contactBody:
-      'Currently completing an internship; open to project collaborations and full-time roles post-internship.',
+      'Currently interning at PT Mitra Solusi Telematika (TMT Group); open to project collaborations and full-time roles starting June 2027.',
     contactGithubLabel: 'GitHub Profile (@fatidaprilian)',
     contactLinkedinLabel: 'LinkedIn Profile (farid-aprilian)',
     contactCopyEmailAction: 'Copy Email',
